@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 316: spill/reload provenance of the eight load words
+
+`Intel/TlaPRepackSpill.lean` shows that the PC 1367 load supplying the eight
+non-half-up A words reads `ss[a0.2][r2:1-0xF800]`, the same scratch slot
+written by the PC 566 store of `r10:4`: `store566_spec`, `load1367_spec` and
+`load1367_store566_roundtrip`. The eight words are spill/reload data, not
+half-up results.
+
 ## Stage 315: the first depth-2 value chain
 
 `Intel/TlaPExpChain2.lean` resolves the lane offsets of a double-add chain:
@@ -4521,4 +4529,5 @@ lake build Intel
 312. Stage 312: the mad value chain.
 313. Stage 313: add-depth census.
 314. Stage 314: consolidated status.
-315. Stage 315 (this PR): the first depth-2 value chain.
+315. Stage 315: the first depth-2 value chain.
+316. Stage 316 (this PR): spill/reload provenance of the eight load words.
