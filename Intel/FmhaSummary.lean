@@ -35,6 +35,7 @@ public import Intel.TlaPRepackProv
 public import Intel.TlaPRepackProvA
 public import Intel.TlaPRepackProvSrc
 public import Intel.TlaPRepackProvFull
+public import Intel.TlaPRepackProvChain
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -634,6 +635,26 @@ theorem fmha_prepackprovfull_summary : FmhaPRepackProvFullSummary :=
    prefillAllAddSourceProvs_addHigh, prefillAllAddSourceProvs_other,
    prefillAllAddSourceProvs_pcs⟩
 
+/-- Producer chain of the 264 A-window add sources: 82 earlier adds,
+174 exp outputs, 8 mad outputs. -/
+def FmhaPRepackProvChainSummary : Prop :=
+  aWordSourceProvs.length = 264 ∧
+  (aWordSourceProvs.filter (fun p => match p with
+    | .addHigh _ _ _ => true | _ => false)).length = 82 ∧
+  (aWordSourceProvs.filter (fun p => match p with
+    | .other _ => true | _ => false)).length = 182 ∧
+  (aWordSourceProvs.filter (fun p => match p with
+    | .other pc => prefillAExpPcs.contains pc | _ => false)).length = 174 ∧
+  (aWordSourceProvs.filter (fun p => match p with
+    | .other pc => pc == 1313 | _ => false)).length = 8 ∧
+  (aWordSourceProvs.filterMap (fun p => match p with
+    | .other pc => some pc | _ => none)).all
+      (fun pc => prefillAExpPcs.contains pc || pc == 1313) = true
+
+theorem fmha_prepackprovchain_summary : FmhaPRepackProvChainSummary :=
+  ⟨aWordSourceProvs_length, aWordSourceProvs_addHigh, aWordSourceProvs_other,
+   aWordSourceProvs_exp, aWordSourceProvs_mad, aWordSourceProvs_pcs⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -650,7 +671,8 @@ theorem fmha_prefill_summary :
     FmhaWordPv30Summary ∧ FmhaHalfUlpBinadeSummary ∧ FmhaHalfUlpBitsSummary ∧
     FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary ∧ FmhaHalfUpSpecialSummary ∧
     FmhaPRepackProvSummary ∧ FmhaPRepackProvASummary ∧
-    FmhaPRepackProvSrcSummary ∧ FmhaPRepackProvFullSummary :=
+    FmhaPRepackProvSrcSummary ∧ FmhaPRepackProvFullSummary ∧
+    FmhaPRepackProvChainSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -665,7 +687,8 @@ theorem fmha_prefill_summary :
    fmha_wordhalfup_summary, fmha_wordpv30_summary, fmha_halfulpbinade_summary,
    fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary,
    fmha_halfupspecial_summary, fmha_prepackprov_summary, fmha_prepackprova_summary,
-   fmha_prepackprovsrc_summary, fmha_prepackprovfull_summary⟩
+   fmha_prepackprovsrc_summary, fmha_prepackprovfull_summary,
+   fmha_prepackprovchain_summary⟩
 
 
 end IntelGpu
