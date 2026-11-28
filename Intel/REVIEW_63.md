@@ -33,8 +33,8 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (250 jobs) and `Tools/check_axioms.py --all`
-  (2670 theorems, 931 documented exceptions at stage 310).
+  `lake build Intel` (251 jobs) and `Tools/check_axioms.py --all`
+  (2674 theorems, 931 documented exceptions at stage 311).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -333,6 +333,7 @@ from `Classical.choose` in the racing-store model.
 | 308 | #314 | parsed exp producers |
 | 309 | #315 | exp -> add -> repack value chain |
 | 310 | #316 | generic chain and instances |
+| 311 | #317 | simple-chain census |
 
-The stack is intentionally one PR per stage (#64-#316), as requested. The
+The stack is intentionally one PR per stage (#64-#317), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

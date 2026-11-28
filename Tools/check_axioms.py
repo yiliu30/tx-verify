@@ -800,6 +800,11 @@ KNOWN = {
     "IntelGpu.prefillSimpleChains_specs": {"Classical.choice"},
     "IntelGpu.prefillSimpleChains_pcs": {"Classical.choice"},
     "IntelGpu.fmha_pexpchainall_summary": {"Classical.choice"},
+    # Stage 311: simple-chain census.
+    "IntelGpu.simpleExpChainCount": {"Classical.choice"},
+    "IntelGpu.simpleExpChain_value": {"Classical.choice"},
+    "IntelGpu.simpleMadChainCount": {"Classical.choice"},
+    "IntelGpu.fmha_pexpchaincensus_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3474,6 +3479,10 @@ THEOREMS = [
     ("Intel.TlaPExpChainAll", "IntelGpu.prefillSimpleChains_specs"),
     ("Intel.TlaPExpChainAll", "IntelGpu.prefillSimpleChains_pcs"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pexpchainall_summary"),
+    ("Intel.TlaPExpChainCensus", "IntelGpu.simpleExpChainCount"),
+    ("Intel.TlaPExpChainCensus", "IntelGpu.simpleExpChain_value"),
+    ("Intel.TlaPExpChainCensus", "IntelGpu.simpleMadChainCount"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pexpchaincensus_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
