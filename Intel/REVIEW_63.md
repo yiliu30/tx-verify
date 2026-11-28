@@ -33,8 +33,8 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (246 jobs) and `Tools/check_axioms.py --all`
-  (2645 theorems, 925 documented exceptions at stage 306).
+  `lake build Intel` (247 jobs) and `Tools/check_axioms.py --all`
+  (2652 theorems, 925 documented exceptions at stage 307).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -329,6 +329,7 @@ from `Classical.choose` in the racing-store model.
 | 304 | #310 | coordinates of the non-half-up A words |
 | 305 | #311 | sources of the 32 half-up adds |
 | 306 | #312 | full producer census of the half-up block |
+| 307 | #313 | producer chain of the A window |
 
-The stack is intentionally one PR per stage (#64-#312), as requested. The
+The stack is intentionally one PR per stage (#64-#313), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

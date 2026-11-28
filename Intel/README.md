@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 307: producer chain of the A window
+
+`Intel/TlaPRepackProvChain.lean` traces the **source** of each A-window
+half-up add through the 1269-1399 event list. The 264 add sources split into
+82 earlier `addHigh` results, 174 `math.exp` outputs at PCs 1303/1307/1308/
+1316/1318/1320/1321/1323/1327/1332/1334/1375, and 8 outputs of the PC 1313
+mad. The eight load-written words of stage 303 are outside this chain.
+
 ## Stage 306: full producer census of the half-up block
 
 `Intel/TlaPRepackProvFull.lean` prepends the 67 writer events of PCs
@@ -4436,4 +4444,5 @@ lake build Intel
 303. Stage 303: last-writer provenance of the P window.
 304. Stage 304: coordinates of the non-half-up A words.
 305. Stage 305: sources of the 32 half-up adds.
-306. Stage 306 (this PR): full producer census of the half-up block.
+306. Stage 306: full producer census of the half-up block.
+307. Stage 307 (this PR): producer chain of the A window.
