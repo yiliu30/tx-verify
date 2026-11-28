@@ -33,8 +33,8 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (260 jobs) and `Tools/check_axioms.py --all`
-  (2717 theorems, 947 documented exceptions at stage 322).
+  `lake build Intel` (261 jobs) and `Tools/check_axioms.py --all`
+  (2723 theorems, 953 documented exceptions at stage 323).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -345,6 +345,7 @@ from `Classical.choose` in the racing-store model.
 | 320 | #326 | causal LSE conformance |
 | 321 | #327 | KV-loop iteration count |
 | 322 | #328 | physical pv98 group over repacked A |
+| 323 | #329 | generic PV group over repacked A |
 
-The stack is intentionally one PR per stage (#64-#328), as requested. The
+The stack is intentionally one PR per stage (#64-#329), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
