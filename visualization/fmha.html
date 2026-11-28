@@ -151,6 +151,7 @@
     <tr><td>312</td><td>#318</td><td>mad value chain</td></tr>
     <tr><td>313</td><td>#319</td><td>add-depth census</td></tr>
     <tr><td>314</td><td>#320</td><td>consolidated status</td></tr>
+    <tr><td>315</td><td>#321</td><td>first depth-2 value chain</td></tr>
   </table>
 </section>
 
@@ -200,6 +201,7 @@
     <tr><td>56 simple exp chains + 8 mad chains</td><td><code>simpleExpChainCount</code>, <code>simpleExpChain_value</code>, <code>simpleMadChainCount</code></td></tr>
     <tr><td>PC 1313 mad &rarr; 1387 add &rarr; 1393 repack value form</td><td><code>pMad1313_value</code>, <code>mad1313_add1387_mov1393</code></td></tr>
     <tr><td>A window: 8 load, 182 depth-1, 50 depth-2, 32 depth-3 adds</td><td><code>prefillADepths_zero</code>, <code>prefillADepths_one</code>, <code>prefillADepths_two</code>, <code>prefillADepths_three</code></td></tr>
+    <tr><td>Depth-2 chain exp 1330 &rarr; 1352 &rarr; 1384 &rarr; 1394 &rarr; 1399</td><td><code>exp1330_add1352_add1384_mov1394_mov1399</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

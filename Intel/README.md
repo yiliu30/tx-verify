@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 315: the first depth-2 value chain
+
+`Intel/TlaPExpChain2.lean` resolves the lane offsets of a double-add chain:
+exp 1330 -> add 1352 -> add 1384 -> repack 1394 -> repack 1399, ending at
+`(r16, word 8)`. The final word is
+`((expFun (rf 10 1) + 0x8000) + 0x8000) >>> 16`. This is the first
+depth-2 value form; the remaining depth-2/3 chains follow the same pattern
+with different offsets.
+
 ## Stage 314: consolidated status
 
 The proposal section 8 and the HTML gap table now reflect the stage-313
@@ -4511,4 +4520,5 @@ lake build Intel
 311. Stage 311: simple-chain census.
 312. Stage 312: the mad value chain.
 313. Stage 313: add-depth census.
-314. Stage 314 (this PR): consolidated status.
+314. Stage 314: consolidated status.
+315. Stage 315 (this PR): the first depth-2 value chain.
