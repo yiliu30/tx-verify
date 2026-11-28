@@ -25,6 +25,7 @@ public import Intel.TlaPRepackA
 public import Intel.TlaPRepackPv
 public import Intel.TlaPRepackPvAll
 public import Intel.TlaPRepackHalfUp
+public import Intel.TlaPRepackPv30
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -445,6 +446,19 @@ def FmhaWordHalfUpSummary : Prop :=
 theorem fmha_wordhalfup_summary : FmhaWordHalfUpSummary :=
   ⟨prefillHalfUpAdds_length, prefillHalfUpAdds_cover, prefillPvATrace_halfUp⟩
 
+/-- The eight B=30 PV atoms read the V window restored at PC 1402. -/
+def FmhaWordPv30Summary : Prop :=
+  ((List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha pvMachine pvLoadSlice).state.regs 30 k n == 128)) = true) ∧
+  ((List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha (runFmha pvMachine pvLoadSlice) pvSlice).state.regs 30 k n == 128)) = true) ∧
+  ((pvDpas.filter (fun d => d.srcB = 30)).all (fun d =>
+      (List.range 16).all (fun k => (List.range 8).all (fun n =>
+        readB16 (runFmha (runFmha pvMachine pvLoadSlice) pvSlice).state.regs d.srcB k n == 128))) = true)
+
+theorem fmha_wordpv30_summary : FmhaWordPv30Summary :=
+  ⟨pv_vload30_values, pv_vload30_survives, pvDpas_B30_V⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -457,7 +471,8 @@ theorem fmha_prefill_summary :
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
-    FmhaWordPvSummary ∧ FmhaWordPvAllSummary ∧ FmhaWordHalfUpSummary :=
+    FmhaWordPvSummary ∧ FmhaWordPvAllSummary ∧ FmhaWordHalfUpSummary ∧
+    FmhaWordPv30Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -469,7 +484,7 @@ theorem fmha_prefill_summary :
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
-   fmha_wordhalfup_summary⟩
+   fmha_wordhalfup_summary, fmha_wordpv30_summary⟩
 
 
 end IntelGpu
