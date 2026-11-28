@@ -693,6 +693,11 @@ KNOWN = {
     "IntelGpu.prefillHalfUpAdds_eq": {"Classical.choice"},
     "IntelGpu.prefillHalfUpAdds_length": {"Classical.choice"},
     "IntelGpu.fmha_wordhalfup_summary": {"Classical.choice"},
+    # Stage 297: the loaded V window at r30.
+    "IntelGpu.pv_vload30_values": {"Classical.choice"},
+    "IntelGpu.pv_vload30_survives": {"Classical.choice"},
+    "IntelGpu.pvDpas_B30_V": {"Classical.choice"},
+    "IntelGpu.fmha_wordpv30_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3270,6 +3275,10 @@ THEOREMS = [
     ("Intel.TlaPRepackHalfUp", "IntelGpu.prefillHalfUpAdds_cover"),
     ("Intel.TlaPRepackHalfUp", "IntelGpu.prefillPvATrace_halfUp"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_wordhalfup_summary"),
+    ("Intel.TlaPRepackPv30", "IntelGpu.pv_vload30_values"),
+    ("Intel.TlaPRepackPv30", "IntelGpu.pv_vload30_survives"),
+    ("Intel.TlaPRepackPv30", "IntelGpu.pvDpas_B30_V"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_wordpv30_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),

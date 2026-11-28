@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 297: the loaded V window at `r30`
+
+The repack writes `r30` (the move based at 29 covers `r29` and `r30`), but
+the eight B=30 PV atoms read it as V. `Intel/TlaPRepackPv30.lean` proves the
+V load at PC 1402 restores `r30..r45` with the packed BF16 1.0 pattern
+(`pv_vload30_values`), the value survives the 1403-1455 slice
+(`pv_vload30_survives`), and all eight B=30 atoms read it
+(`pvDpas_B30_V`). This closes the B split of stage 295 on the concrete V
+pattern.
+
 ## Stage 296: half-up provenance of the repack sources
 
 `Intel/TlaPRepackHalfUp.lean` decodes the 32 `add 0x8000:uw` instructions of
@@ -4331,4 +4341,5 @@ lake build Intel
 293. Stage 293: the repacked window through the physical A reader.
 294. Stage 294: the first PV atom over the repacked window.
 295. Stage 295: every PV A window.
-296. Stage 296 (this PR): half-up provenance of the repack sources.
+296. Stage 296: half-up provenance of the repack sources.
+297. Stage 297 (this PR): the loaded V window at `r30`.
