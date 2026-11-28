@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 296: half-up provenance of the repack sources
+
+`Intel/TlaPRepackHalfUp.lean` decodes the 32 `add 0x8000:uw` instructions of
+the prefill dump (`prefillHalfUpAdds`, `prefillHalfUpAdds_length`) and proves
+that every word read by the repack comes from a register covered by one of
+their 16-dword destination windows (`prefillPvATrace_halfUp`). Together with
+the odd-word census of stage 291 and `add8000_rounds`, this identifies the
+A-window words as half-up rounding candidates. The interleaved add/move order
+still has to be composed.
+
 ## Stage 295: every PV A window
 
 `Intel/TlaPRepackPvAll.lean` lifts the A-side bridge to all 32 PV atoms. Each
@@ -4320,4 +4330,5 @@ lake build Intel
 292. Stage 292: dispatching the P `:uw` repack.
 293. Stage 293: the repacked window through the physical A reader.
 294. Stage 294: the first PV atom over the repacked window.
-295. Stage 295 (this PR): every PV A window.
+295. Stage 295: every PV A window.
+296. Stage 296 (this PR): half-up provenance of the repack sources.
