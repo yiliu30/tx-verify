@@ -22,6 +22,7 @@ public import Intel.TlaJoin
 public import Intel.TlaPRepack
 public import Intel.TlaPRepackExec
 public import Intel.TlaPRepackA
+public import Intel.TlaPRepackPv
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -394,6 +395,27 @@ def FmhaWordAReadSummary : Prop :=
 theorem fmha_wordaread_summary : FmhaWordAReadSummary :=
   ⟨pRepackDword_eq, readA16_pRunReg, pvA_rows_in_window⟩
 
+/-- The first PV atom over the repacked A window and the untouched V window. -/
+def FmhaWordPvSummary : Prop :=
+  pvDpas.head? = some pvFirst ∧
+  (∀ (rf : RegFile) (d : FmhaDpas) (m n : Nat),
+    14 ≤ d.srcA + m → d.srcA + m ≤ 30 → 31 ≤ d.srcB →
+    physSlab (pRunReg rf prefillPWordMoveList) d m n =
+      dpasSlab 16
+        (fun k m' => bf16Half (pRepackDword rf (8 * (d.srcA + m' - 14) + k / 2)) k)
+        (fun k n' => readB16 rf d.srcB k n') m n) ∧
+  (∀ (rf : RegFile) (m n : Nat), m < 8 → n < 8 →
+    physSlab (pRunReg rf prefillPWordMoveList) pvFirst m n =
+      dpasSlab 16
+        (fun k m' => bf16Half (packBf16Words
+          (gWordAt rf (prefillPvATrace.getD (2 * (8 * (22 + m' - 14) + k / 2)) 0))
+          (gWordAt rf (prefillPvATrace.getD
+            (2 * (8 * (22 + m' - 14) + k / 2) + 1) 0))) k)
+        (fun k n' => readB16 rf 54 k n') m n)
+
+theorem fmha_wordpv_summary : FmhaWordPvSummary :=
+  ⟨pvFirst_head, physSlab_pRunReg, pvFirst_physSlab_table⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -405,7 +427,8 @@ theorem fmha_prefill_summary :
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
-    FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary :=
+    FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
+    FmhaWordPvSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -416,7 +439,7 @@ theorem fmha_prefill_summary :
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
-   fmha_wordaread_summary⟩
+   fmha_wordaread_summary, fmha_wordpv_summary⟩
 
 
 end IntelGpu
