@@ -76,4 +76,35 @@ theorem pv_vwindow_persists :
         canonMachine.state.regs (30 + i) e)) = true := by
   decide
 
+/-- A nonzero V pattern: every memory lane is the packed BF16 pair `(1.0, 1.0)`. -/
+def pvMem : TlaMem := ⟨fun _ _ => 0x3F803F80⟩
+
+/-- The concrete machine for the V dataflow check. -/
+def pvMachine : TlaFullMachine := { canonMachine with mem := pvMem }
+
+/-- The two V loads at PCs 1401/1402. -/
+def pvLoadSlice : List TlaInstr :=
+  (fmhaPrefillPc.filter (fun p => 1401 ≤ p.1 ∧ p.1 ≤ 1402)).map (fun p => p.2)
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 8000000 in
+/-- The V loads fill every physical B lane with BF16 1.0 (`128` in the slab
+encoding) for both `r46` and `r54`. -/
+theorem pv_vload_values :
+    (List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha pvMachine pvLoadSlice).state.regs 46 k n == 128)) = true ∧
+    (List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha pvMachine pvLoadSlice).state.regs 54 k n == 128)) = true := by
+  constructor <;> decide
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 8000000 in
+/-- The values survive the 1403-1455 slice for both B bases. -/
+theorem pv_vload_survives :
+    (List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha (runFmha pvMachine pvLoadSlice) pvSlice).state.regs 46 k n == 128)) = true ∧
+    (List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha (runFmha pvMachine pvLoadSlice) pvSlice).state.regs 54 k n == 128)) = true := by
+  constructor <;> decide
+
 end IntelGpu

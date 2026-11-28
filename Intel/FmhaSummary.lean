@@ -192,17 +192,31 @@ def FmhaWindowSummary : Prop :=
 theorem fmha_window_summary : FmhaWindowSummary :=
   ⟨pv_vwindow_untouched, pv_vwindow_persists⟩
 
+/-- Concrete V dataflow: BF16-1.0 values load and survive to the PV DPAS. -/
+def FmhaVDataflowSummary : Prop :=
+  ((List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha pvMachine pvLoadSlice).state.regs 46 k n == 128)) = true ∧
+   (List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha pvMachine pvLoadSlice).state.regs 54 k n == 128)) = true) ∧
+  ((List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha (runFmha pvMachine pvLoadSlice) pvSlice).state.regs 46 k n == 128)) = true ∧
+   (List.range 16).all (fun k => (List.range 8).all (fun n =>
+      readB16 (runFmha (runFmha pvMachine pvLoadSlice) pvSlice).state.regs 54 k n == 128)) = true)
+
+theorem fmha_vdataflow_summary : FmhaVDataflowSummary :=
+  ⟨pv_vload_values, pv_vload_survives⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
     FmhaConvertSummary ∧ FmhaExecSummary ∧ FmhaPvCensusSummary ∧
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
-    FmhaWindowSummary :=
+    FmhaWindowSummary ∧ FmhaVDataflowSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
-   fmha_vload_summary, fmha_window_summary⟩
+   fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary⟩
 
 end IntelGpu
