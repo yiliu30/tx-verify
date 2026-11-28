@@ -10,6 +10,7 @@ public import Intel.TlaFmhaSchedule
 public import Intel.FmhaLseCoverage
 public import Intel.MufuSamples
 public import Intel.TlaFmhaPhys
+public import Intel.TlaFmhaWindow
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -180,16 +181,28 @@ def FmhaVLoadSummary : Prop :=
 theorem fmha_vload_summary : FmhaVLoadSummary :=
   ⟨parseLoad1401, parseLoad1402⟩
 
+/-- The V window `r30..r61` survives from the loads to the first PV DPAS. -/
+def FmhaWindowSummary : Prop :=
+  (fmhaPrefillPc.filter (fun p => 1403 ≤ p.1 ∧ p.1 ≤ 1455)).all
+      (fun p => framesWindow p.2 30 62) = true ∧
+  (List.range 32).all (fun i => (List.range 8).all (fun e =>
+      (runFmha canonMachine pvSlice).state.regs (30 + i) e ==
+        canonMachine.state.regs (30 + i) e)) = true
+
+theorem fmha_window_summary : FmhaWindowSummary :=
+  ⟨pv_vwindow_untouched, pv_vwindow_persists⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
     FmhaConvertSummary ∧ FmhaExecSummary ∧ FmhaPvCensusSummary ∧
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
-    FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary :=
+    FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
+    FmhaWindowSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
-   fmha_vload_summary⟩
+   fmha_vload_summary, fmha_window_summary⟩
 
 end IntelGpu
