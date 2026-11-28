@@ -131,6 +131,7 @@
     <tr><td>292</td><td>#298</td><td>word-move dispatcher and machine-level A-window run</td></tr>
     <tr><td>293</td><td>#299</td><td>repacked dwords through the physical <code>readA16</code></td></tr>
     <tr><td>294</td><td>#300</td><td>first PV atom over the repacked window</td></tr>
+    <tr><td>295</td><td>#301</td><td>all 32 PV A windows inside the repack</td></tr>
   </table>
 </section>
 
@@ -161,6 +162,7 @@
     <tr><td>Dispatcher executes the 16 real moves as the <code>pRunReg</code> block</td><td><code>runFmha_prefillPWord</code>, <code>runFmha_prefillPvA</code></td></tr>
     <tr><td>Physical A reads inside <code>r14..r30</code> are the packed table dwords</td><td><code>pRepackDword_eq</code>, <code>readA16_pRunReg</code></td></tr>
     <tr><td>First PV atom: A from the repacked table, B from untouched <code>r54</code></td><td><code>pvFirst_physSlab_table</code>, <code>readB16_pRunReg_frame</code></td></tr>
+    <tr><td>All PV atoms: four-register A windows inside <code>r14..r29</code></td><td><code>pvDpas_A_in_window</code>, <code>readA16_pvDpas</code>, <code>physSlab_pvDpas</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>
