@@ -9,6 +9,7 @@ public import Intel.TlaFmhaDpasBase
 public import Intel.TlaBfnExec
 public import Intel.TlaLoadPhase
 public import Intel.TlaControlDecode
+public import Intel.TlaWordMove
 
 @[expose] public section
 
@@ -43,6 +44,7 @@ inductive TlaCtl where
 /-- The instruction classes of the dispatcher. -/
 inductive TlaOp where
   | dpas (d : TlaDpas)
+  | wordMov (m : PWordMove)
   | mov (mv : TlaMov)
   | alu (a : TlaAlu)
   | b2d (b : TlaBlock2d)
@@ -61,6 +63,9 @@ inductive TlaOp where
 
 /-- Classify a decoded instruction, first matching parser wins. -/
 def classifyOp (i : TlaInstr) : TlaOp :=
+  match parsePWordMove i with
+  | some m => .wordMov m
+  | none =>
   match i with
   | .plain "join" _ => .sync
   | _ =>
@@ -122,6 +127,8 @@ def tlaStepWith (classify : TlaInstr → TlaOp) (m : TlaFullMachine) (i : TlaIns
   match classify i with
   | .dpas d =>
       some ({ m with state := { m.state with regs := tlaDpasStepOf d m.state.regs } }, .next)
+  | .wordMov wm =>
+      some ({ m with state := { m.state with regs := pMoveReg m.state.regs wm } }, .next)
   | .mov mv =>
       some ({ m with state := { m.state with regs := tlaMovStep m.state.regs mv } }, .next)
   | .alu a =>
@@ -153,6 +160,16 @@ theorem tlaStep?_dpas (m : TlaFullMachine) (i : TlaInstr) (d : TlaDpas)
     tlaStep? m i =
       some ({ m with state := { m.state with regs := tlaDpasStepOf d m.state.regs } }, .next) := by
   simp [tlaStep?, tlaStepWith, h]
+
+theorem tlaStep?_wordMov (m : TlaFullMachine) (i : TlaInstr) (wm : PWordMove)
+    (h : classifyOp i = .wordMov wm) :
+    tlaStep? m i =
+      some ({ m with state := { m.state with regs := pMoveReg m.state.regs wm } }, .next) := by
+  simp [tlaStep?, tlaStepWith, h]
+
+theorem classifyOp_wordMov (i : TlaInstr) (wm : PWordMove)
+    (h : parsePWordMove i = some wm) : classifyOp i = .wordMov wm := by
+  simp [classifyOp, h]
 
 theorem tlaStep?_mov (m : TlaFullMachine) (i : TlaInstr) (mv : TlaMov)
     (h : classifyOp i = .mov mv) :

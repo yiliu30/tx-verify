@@ -2841,6 +2841,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 292: dispatching the P `:uw` repack
+
+`Intel/TlaWordMove.lean` gives the register-file step of a `(32|M0)` word
+move: `pMoveReg` writes the two destination registers, `gWordAt` bridges the
+word and register views, and `gWordAt_pMoveReg`/`gWordAt_pRunReg` prove the
+block agrees with the word-state trace. `TlaDispatch` adds the `.wordMov`
+class ahead of the generic move parser (`classifyOp_wordMov`,
+`tlaStep?_wordMov`), and `Intel/TlaPRepackExec.lean` runs the sixteen real
+prefill instructions through the FMHA dispatcher:
+`runFmha_prefillPWord` shows the resulting register file is exactly the
+`pRunReg` block and `runFmha_prefillPvA` specializes the 256-word A-window
+table to machine execution.
+
 ## Stage 291: the P `:uw` repack window
 
 `Intel/TlaPRepack.lean` fixes the word-level reading of the sixteen
@@ -4274,4 +4287,5 @@ lake build Intel
 288. Stage 288: the loop's initial counter.
 289. Stage 289: half-ulp core bound.
 290. Stage 290: `join` reconvergence.
-291. Stage 291 (this PR): the P `:uw` repack window.
+291. Stage 291: the P `:uw` repack window.
+292. Stage 292 (this PR): dispatching the P `:uw` repack.
