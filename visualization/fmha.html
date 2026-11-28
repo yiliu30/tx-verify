@@ -127,6 +127,7 @@
     <tr><td>288</td><td>#294</td><td>initial tile counter from the prologue</td></tr>
     <tr><td>289</td><td>#295</td><td>half-ulp core bound for the P rounding</td></tr>
     <tr><td>290</td><td>#296</td><td><code>join</code> reconvergence (LSE-only, 16 sites)</td></tr>
+    <tr><td>291</td><td>#297</td><td>P <code>:uw</code> repack: exact A-window mapping</td></tr>
   </table>
 </section>
 
@@ -153,6 +154,7 @@
     <tr><td>PV DPAS-only chain = initial + slab sum (all 16 groups)</td><td><code>fmhaAtomRun_fixed_acc</code>, <code>pvGroup_sum_of_mem</code></td></tr>
     <tr><td>Half-ulp bound on the P significand rounding</td><td><code>halfUpRoundBits_upper</code>, <code>halfUpRoundBits_lower</code></td></tr>
     <tr><td>16 LSE <code>join</code>s are identity steps; prefill has none</td><td><code>tlaStep?_join</code>, <code>lseJoins_length</code>, <code>fmhaJoin_count</code></td></tr>
+    <tr><td>P repack: 16 moves, 256-word A window traced to high halves of rounded registers</td><td><code>prefillPvATrace_eq</code>, <code>prefillPvATrace_rounded</code>, <code>pvDpas_srcA_repx</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

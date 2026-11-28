@@ -19,6 +19,7 @@ public import Intel.FmhaLoop
 public import Intel.FmhaLoopTail
 public import Intel.FmhaLoopCounter
 public import Intel.TlaJoin
+public import Intel.TlaPRepack
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -349,6 +350,19 @@ def FmhaJoinSummary : Prop :=
 theorem fmha_join_summary : FmhaJoinSummary :=
   ⟨lseJoins_length, fmhaJoin_count, tlaStep?_join⟩
 
+/-- The P `:uw` repack: 16 moves per dump, exact A-window mapping, and the
+DPAS A bases it feeds. -/
+def FmhaWordRepackSummary : Prop :=
+  prefillPWordMoves.length = 16 ∧ lsePWordMoves.length = 16 ∧
+  (∀ (st : WordState) (i : Nat), i < 256 →
+    pRun st prefillPWordMoveList (14 * 16 + i) = st (prefillPvATrace.getD i 0)) ∧
+  prefillPvATrace.all pvASourceOK = true ∧
+  pvDpas.all (fun d => d.srcA = 14 || d.srcA = 18 || d.srcA = 22 || d.srcA = 26) = true
+
+theorem fmha_wordrepack_summary : FmhaWordRepackSummary :=
+  ⟨prefillPWordMoves_length, lsePWordMoves_length, pRun_prefillPvA,
+   prefillPvATrace_rounded, pvDpas_srcA_repx⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -359,7 +373,8 @@ theorem fmha_prefill_summary :
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
-    FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary :=
+    FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
+    FmhaWordRepackSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -369,6 +384,6 @@ theorem fmha_prefill_summary :
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
-   fmha_join_summary⟩
+   fmha_join_summary, fmha_wordrepack_summary⟩
 
 end IntelGpu
