@@ -39,4 +39,20 @@ theorem tlaStepFmha?_fmhaDpas (m : TlaFullMachine) (i : TlaInstr) (d : FmhaDpas)
         .next) := by
   simp [tlaStepFmha?, tlaStepWith, h]
 
+theorem classifyFmha_wordMov (i : TlaInstr) (wm : PWordMove)
+    (h : parsePWordMove i = some wm) : classifyFmha i = .wordMov wm := by
+  cases i with
+  | label name => simp [parsePWordMove] at h
+  | predicated opcode operands =>
+      simp only [classifyFmha, parseFmhaDpas]
+      exact classifyOp_wordMov (.predicated opcode operands) wm h
+  | dpas a b c d e f => simp [parsePWordMove] at h
+  | plain opcode operands => simp [parsePWordMove] at h
+
+theorem tlaStepFmha?_wordMov (m : TlaFullMachine) (i : TlaInstr) (wm : PWordMove)
+    (h : classifyFmha i = .wordMov wm) :
+    tlaStepFmha? m i =
+      some ({ m with state := { m.state with regs := pMoveReg m.state.regs wm } }, .next) := by
+  simp [tlaStepFmha?, tlaStepWith, h]
+
 end IntelGpu

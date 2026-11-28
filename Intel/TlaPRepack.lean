@@ -3,6 +3,7 @@ module
 
 public import Intel.FmhaPrefillCoverage
 public import Intel.FmhaLseCoverage
+public import Intel.TlaWordMove
 public import Intel.TlaFmhaPv
 
 @[expose] public section
@@ -10,58 +11,22 @@ public import Intel.TlaFmhaPv
 /-!
 # The P `:uw` repack window
 
-Between the half-up `add 0x8000` instructions and the PV DPAS phase, both
-FMHA dumps execute sixteen
+Both FMHA dumps execute sixteen
 
 ```
 (W) mov (32|M0) rD.0<1>:uw rS.1<2;1,0>:uw
 ```
 
-instructions. A 32-byte GRF holds sixteen 16-bit words, so one move reads
-four registers (32 words at stride two, i.e. the high halves of 32 dwords)
-and writes two registers (32 consecutive words). The high half of each dword
-is the BF16 result of the half-up addition.
-
-This module fixes the word-level reading of that family, proves the generic
-read/write laws of one move, and computes the exact window mapping of the
-sixteen-move block: the final contents of `r14..r29`, the four DPAS A
-operands of the PV phase, are a machine-checked table of source words. Every
-entry of that table is an odd word (a high half) of a rounded register.
+instructions between the half-up additions and the PV DPAS phase. The
+decoder, the word-indexed state and the register-file step live in
+`Intel/TlaWordMove.lean`. This module records the dump-specific census
+(prefill PCs 1361-1399, LSE 1323-1351) and computes the exact window mapping
+of the sixteen-move prefill block: the final contents of `r14..r29`, the four
+DPAS A operands of the PV phase, are a machine-checked table of source words.
+Every entry of that table is an odd word (a high half) of a rounded register.
 -/
 
 namespace IntelGpu
-
-/-- A word-level repack move: destination base register and source base
-register. -/
-structure PWordMove where
-  dst : Nat
-  src : Nat
-  deriving Repr, DecidableEq
-
-/-- The operand ends in `:uw`. -/
-def isUwSuffix (s : String) : Bool :=
-  afterColon s.toList == some ['u', 'w']
-
-/-- Decode the `(32|M0)` word repack form. The destination is
-`rD.0<1>:uw` and the source is `rS.1<2;1,0>:uw`. -/
-def parsePWordMove : TlaInstr → Option PWordMove
-  | .predicated "(W) mov" (e :: d :: s :: _) =>
-      if e == "(32|M0)" && isUwSuffix d && isUwSuffix s then
-        match parseTlaDst d, parseTlaSrc s with
-        | some (.reg g), some (.reg gs) =>
-            if g.col = 0 ∧ g.vstride = 1 ∧ g.width = 1 ∧ g.hstride = 1 ∧
-               gs.col = 1 ∧ gs.vstride = 2 ∧ gs.width = 1 ∧ gs.hstride = 0 then
-              some ⟨g.num, gs.num⟩
-            else none
-        | _, _ => none
-      else none
-  | _ => none
-
-/-- Worked example: the first prefill move, PC 1361. -/
-theorem parsePWordMove_first :
-    parsePWordMove (.predicated "(W) mov"
-      ["(32|M0)", "r28.0<1>:uw", "r24.1<2;1,0>:uw"]) = some ⟨28, 24⟩ := by
-  decide
 
 /-- The repack moves of the prefill dump. -/
 def prefillPWordMoves : List PWordMove :=
@@ -125,57 +90,6 @@ theorem lsePWordMovePcs_eq :
        1348, 1349, 1350, 1351] := by
   decide
 
-/-- A word-indexed register file: `reg * 16 + word`, sixteen words per
-32-byte GRF. -/
-abbrev WordState := Nat → Word
-
-/-- The source word index of destination word `g` under one move, or `g`
-itself when the move does not write it. -/
-def PWordMove.stepIndex (m : PWordMove) (g : Nat) : Nat :=
-  if m.dst * 16 ≤ g ∧ g < m.dst * 16 + 32 then
-    m.src * 16 + 1 + 2 * (g - m.dst * 16)
-  else g
-
-/-- Execute one move on a word-indexed register file. -/
-def PWordMove.step (st : WordState) (m : PWordMove) : WordState :=
-  fun g => st (m.stepIndex g)
-
-/-- Execute a block of moves in program order. -/
-def pRun (st : WordState) : List PWordMove → WordState
-  | [] => st
-  | m :: ms => pRun (m.step st) ms
-
-/-- The inverse index map of a block: where a final word came from. -/
-def pTrace : List PWordMove → Nat → Nat
-  | [], g => g
-  | m :: ms, g => m.stepIndex (pTrace ms g)
-
-/-- Reading a final word equals reading its traced source word. -/
-theorem pRun_read (st : WordState) (ms : List PWordMove) (g : Nat) :
-    pRun st ms g = st (pTrace ms g) := by
-  induction ms generalizing st g with
-  | nil => rfl
-  | cons m ms ih =>
-      simp [pRun, pTrace, PWordMove.step, ih]
-
-/-- A single move writes destination word `l` from source word `2*l+1`. -/
-theorem pRun_one_read (st : WordState) (m : PWordMove) (l : Nat) (hl : l < 32) :
-    pRun st [m] (m.dst * 16 + l) = st (m.src * 16 + 1 + 2 * l) := by
-  have h1 : m.dst * 16 ≤ m.dst * 16 + l := Nat.le_add_right _ _
-  have h2 : m.dst * 16 + l < m.dst * 16 + 32 := by omega
-  show st (m.stepIndex (m.dst * 16 + l)) = st (m.src * 16 + 1 + 2 * l)
-  unfold PWordMove.stepIndex
-  rw [if_pos ⟨h1, h2⟩, Nat.add_sub_cancel_left]
-
-/-- A single move leaves every other word untouched. -/
-theorem pRun_one_frame (st : WordState) (m : PWordMove) (g : Nat)
-    (h : g < m.dst * 16 ∨ m.dst * 16 + 32 ≤ g) :
-    pRun st [m] g = st g := by
-  have hnot : ¬ (m.dst * 16 ≤ g ∧ g < m.dst * 16 + 32) := by omega
-  show st (m.stepIndex g) = st g
-  unfold PWordMove.stepIndex
-  rw [if_neg hnot]
-
 /-- The exact source word of every word of the final A window `r14..r29`
 after the sixteen prefill moves. -/
 def prefillPvATrace : List Nat := [
@@ -223,13 +137,15 @@ theorem prefillPvATrace_eq :
       prefillPvATrace := by
   decide
 
+theorem prefillPvATrace_getD (i : Nat) (hi : i < 256) :
+    pTrace prefillPWordMoveList (14 * 16 + i) = prefillPvATrace.getD i 0 := by
+  have h := congrArg (fun xs => xs.getD i 0) prefillPvATrace_eq
+  simpa [List.getD, hi] using h
+
 /-- Every word of the final A window comes from the traced source word. -/
 theorem pRun_prefillPvA (st : WordState) (i : Nat) (hi : i < 256) :
     pRun st prefillPWordMoveList (14 * 16 + i) = st (prefillPvATrace.getD i 0) := by
-  have h := congrArg (fun xs => xs.getD i 0) prefillPvATrace_eq
-  have h' : pTrace prefillPWordMoveList (14 * 16 + i) = prefillPvATrace.getD i 0 := by
-    simpa [List.getD, hi] using h
-  rw [pRun_read, h']
+  rw [pRun_read, prefillPvATrace_getD i hi]
 
 /-- A source word is a high half of a register written by the half-up adds. -/
 def pvASourceOK (g : Nat) : Bool :=
