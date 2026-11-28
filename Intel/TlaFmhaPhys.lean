@@ -230,12 +230,18 @@ theorem readB16_writeWindow_sub (rf : RegFile) (base b : Nat) (e : Exec) (f : Na
 
 /-- The Q-side A load at PC 1004 (`r10:4`). -/
 def load1004 : TlaBlock2d :=
-  ⟨"(W) load.ugm.d32x64t.a32", ⟨1, 0, true⟩, "r10:4", "ss[a0.2][r2:1-0x10000]"⟩
+  ⟨"(W) load.ugm.d32x64t.a32", ⟨32, 0, true⟩, "r10:4", "ss[a0.2][r2:1-0x10000]"⟩
 
 set_option maxRecDepth 1000000 in
 theorem parseLoad1004 :
     (fmhaParsedAt 1004).bind parseTlaBlock2dInstr = some load1004 := by
   decide
+
+theorem load1004_active (m k : Nat) (hm : m < 4) (hk : k < 16) :
+    load1004.exec.elementActive (m * 8 + k / 2) = true := by
+  unfold load1004 Exec.elementActive Exec.laneForElement Exec.laneActive
+  simp
+  omega
 
 /-- PC 1004 fills four physical A rows starting at `r10`. -/
 theorem load1004_feeds_physA (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
@@ -254,7 +260,7 @@ theorem load1004_feeds_physA (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
 
 /-- The V load at PC 1401 (`r46:16`). -/
 def load1401 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r46:16", "[r10:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r46:16", "[r10:1]"⟩
 
 set_option maxRecDepth 1000000 in
 theorem parseLoad1401 :
@@ -263,12 +269,24 @@ theorem parseLoad1401 :
 
 /-- The V load at PC 1402 (`r30:16`). -/
 def load1402 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r30:16", "[r11:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r30:16", "[r11:1]"⟩
 
 set_option maxRecDepth 1000000 in
 theorem parseLoad1402 :
     (fmhaParsedAt 1402).bind parseTlaBlock2dPlain = some load1402 := by
   decide
+
+theorem load1401_active (n k : Nat) (hn : n < 8) (hk : k < 16) :
+    load1401.exec.elementActive (n * 8 + k / 2) = true := by
+  unfold load1401 Exec.elementActive Exec.laneForElement Exec.laneActive
+  simp
+  omega
+
+theorem load1402_active (n k : Nat) (hn : n < 8) (hk : k < 16) :
+    load1402.exec.elementActive (n * 8 + k / 2) = true := by
+  unfold load1402 Exec.elementActive Exec.laneForElement Exec.laneActive
+  simp
+  omega
 
 theorem load1402_feeds_B30 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
     (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨30, 16⟩ load1402 = some p)

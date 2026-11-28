@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 276: block2d region semantics
+
+Block2d instructions print `(1|M0)` (scalar exec, no mask), but the region
+transfer covers the whole `rN:M` window. `TlaBlock2d.fixExec` expands the
+no-mask exec size to the window lane count at parse time, so `writeWindow`
+activates every region lane; real masks are left unchanged. This fixes a
+model bug that made `(1|M0)` loads write only lane 0, and makes the physical
+load bridges usable (`load1004_active`, `load1401_active`,
+`load1402_active`, `load1543_active`).
+
 ## Stage 275: V-window persistence
 
 `Intel/TlaFmhaWindow.lean` proves the V tile `r30..r61` is untouched between
@@ -4129,4 +4139,5 @@ lake build Intel
 272. Stage 272: hardware conformance breadth.
 273. Stage 273: physical 8x8x16 BF16 layout.
 274. Stage 274: PV V-load coverage.
-275. Stage 275 (this PR): V-window persistence.
+275. Stage 275: V-window persistence.
+276. Stage 276 (this PR): block2d region semantics.

@@ -133,6 +133,7 @@ theorem parseTlaAddr_flat_pos :
       some ⟨"flat", 0, 0, 5, 1, 0x4A0, false⟩ := by decide
 
 set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
 /-- Every block2d address operand parses. -/
 theorem realTlaGemmBlock2d_addr_parse :
     realTlaGemmBlock2d.all (fun b => (parseTlaAddr b.addr).isSome) = true := by

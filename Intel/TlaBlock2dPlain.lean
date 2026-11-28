@@ -41,14 +41,14 @@ address. -/
 def parseTlaBlock2dPlain : TlaInstr → Option TlaBlock2d
   | .plain op (e :: a :: b :: _) =>
       if isPlainB2dOp op then
-        (parseTlaExec e).map (fun ex => ⟨op, ex, a, b⟩)
+        (parseTlaExec e).map (fun ex => (⟨op, ex, a, b⟩ : TlaBlock2d).fixExec)
       else none
   | _ => none
 
 theorem parseTlaBlock2dPlain_example :
     parseTlaBlock2dPlain (.plain "load_block2d.ugm.d16v.a64"
       ["(1|M0)", "r64:16", "[r7:1]", "{I@2,$3}"]) =
-      some ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r64:16", "[r7:1]"⟩ := by
+      some ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r64:16", "[r7:1]"⟩ := by
   decide
 
 /-- The data-register window `rN:M`, if the operand has that shape. -/

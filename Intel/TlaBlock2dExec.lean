@@ -306,18 +306,21 @@ def TlaBlock2d.spaceKind (b : TlaBlock2d) : Option TlaSpace :=
   (parseTlaAddr b.addr).map TlaAddr.kind
 
 set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
 /-- 384 block2d operands use the shared-memory form. -/
 theorem realTlaGemmBlock2d_ss_count :
     (realTlaGemmBlock2d.filter (fun b => b.spaceKind = some .ss)).length = 384 := by
   decide
 
 set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
 /-- 4 block2d operands use the binding-table form. -/
 theorem realTlaGemmBlock2d_bti_count :
     (realTlaGemmBlock2d.filter (fun b => b.spaceKind = some .bti)).length = 4 := by
   decide
 
 set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
 /-- 5 block2d operands use the flat form. -/
 theorem realTlaGemmBlock2d_flat_count :
     (realTlaGemmBlock2d.filter (fun b => b.spaceKind = some .flat)).length = 5 := by
