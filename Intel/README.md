@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 289: half-ulp core bound
+
+`Intel/FmhaHalfUlp.lean` proves the exact-integer core of the P conversion
+error: on the 24-bit significand, the half-up rounded value stays within
+half an ulp (`halfUpRoundBits_upper`/`_lower`) and is 16-bit aligned
+(`halfUpRoundBits_low_zero`). The exponent scaling and the carry to the next
+binade remain.
+
 ## Stage 288: the loop's initial counter
 
 The tile counter is initialized in the prologue at PC 39, `r1.10 = r10.0 +
@@ -4243,4 +4251,5 @@ lake build Intel
 285. Stage 285: the KV-tile loop.
 286. Stage 286: the loop tail.
 287. Stage 287: loop counter and bound.
-288. Stage 288 (this PR): the loop's initial counter.
+288. Stage 288: the loop's initial counter.
+289. Stage 289 (this PR): half-ulp core bound.

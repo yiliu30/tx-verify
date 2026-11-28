@@ -631,6 +631,11 @@ KNOWN = {
     "IntelGpu.parseFmhaLoopInit": {"Classical.choice"},
     "IntelGpu.fmhaLoopInit_value": {"Classical.choice"},
     "IntelGpu.fmha_loopinit_summary": {"Classical.choice"},
+    # Stage 289: half-ulp core.
+    "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
+    "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
+    "IntelGpu.halfUpRoundBits_low_zero": {"Classical.choice"},
+    "IntelGpu.fmha_halfulp_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3128,6 +3133,10 @@ THEOREMS = [
     ("Intel.FmhaLoopCounter", "IntelGpu.parseFmhaLoopInit"),
     ("Intel.FmhaLoopCounter", "IntelGpu.fmhaLoopInit_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_loopinit_summary"),
+    ("Intel.FmhaHalfUlp", "IntelGpu.halfUpRoundBits_upper"),
+    ("Intel.FmhaHalfUlp", "IntelGpu.halfUpRoundBits_lower"),
+    ("Intel.FmhaHalfUlp", "IntelGpu.halfUpRoundBits_low_zero"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_halfulp_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
