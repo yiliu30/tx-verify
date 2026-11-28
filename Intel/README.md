@@ -2841,6 +2841,12 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 325: the eight B=30 atoms in the V state
+
+`Intel/TlaFmhaPvB30.lean` evaluates the B side of the eight B=30 PV atoms in
+the concrete V-load state: each one is the constant-128 slab
+(`pvB30Atoms_slab`). The A side remains the repacked or loaded window.
+
 ## Stage 324: all B-above PV groups
 
 `Intel/TlaFmhaPvGroups.lean` covers the eight PV accumulator groups whose B
@@ -4603,4 +4609,5 @@ lake build Intel
 321. Stage 321: KV-loop iteration count.
 322. Stage 322: a physical PV group over the repacked A window.
 323. Stage 323: generic PV group over the repacked A window.
-324. Stage 324 (this PR): all B-above PV groups.
+324. Stage 324: all B-above PV groups.
+325. Stage 325 (this PR): the eight B=30 atoms in the V state.
