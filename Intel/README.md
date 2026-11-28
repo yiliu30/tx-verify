@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 322: a physical PV group over the repacked A window
+
+`Intel/TlaFmhaPv98.lean` composes the physical DPAS run of the `pv98` group
+(two atoms, B bases 54/38, A bases 22/14) with the repacked A window.
+`pv98_phys_sum_repacked` proves the `r98` accumulator after the group is the
+initial block plus the two physical slabs, each A read coming from
+`pRepackDword` for rows `m < 4`.
+
 ## Stage 321: KV-loop iteration count
 
 `Intel/FmhaLoopCount.lean` proves the exact number of loop-body executions
@@ -4577,4 +4585,5 @@ lake build Intel
 318. Stage 318: short-window flat/global bridge.
 319. Stage 319: the 16-lane views diverge.
 320. Stage 320: causal LSE conformance.
-321. Stage 321 (this PR): KV-loop iteration count.
+321. Stage 321: KV-loop iteration count.
+322. Stage 322 (this PR): a physical PV group over the repacked A window.
