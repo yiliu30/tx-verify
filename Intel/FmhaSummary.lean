@@ -38,6 +38,7 @@ public import Intel.TlaPRepackProvFull
 public import Intel.TlaPRepackProvChain
 public import Intel.TlaPRepackProvSpec
 public import Intel.TlaPExpChain
+public import Intel.TlaPExpChainAll
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -684,6 +685,30 @@ def FmhaPExpChainSummary : Prop :=
 theorem fmha_pexpchain_summary : FmhaPExpChainSummary :=
   ⟨exp1375_add1378_mov1381, exp1375_add1378_mov1381_bf16⟩
 
+/-- The generic exp -> add -> move chain and its four parsed instances. -/
+def FmhaPExpChainAllSummary : Prop :=
+  (∀ (model : MufuModel) (rf : RegFile) (eDst eSrc aDst mDst l : Nat), l < 16 →
+    gWordAt (pMoveReg (pAddStep (pExpStep model rf eDst eSrc) aDst eDst) ⟨mDst, aDst⟩)
+        (mDst * 16 + l) =
+      (model.expFun (rf (eSrc + l / 8) (l % 8)) + 0x8000) >>> 16) ∧
+  (∀ (model : MufuModel) (rf : RegFile) (l : Nat), l < 16 →
+    gWordAt (pMoveReg (pAddStep (pExpStep model rf 29 41) 30 29) ⟨14, 30⟩) (14 * 16 + l) =
+      (model.expFun (rf (41 + l / 8) (l % 8)) + 0x8000) >>> 16) ∧
+  (∀ (model : MufuModel) (rf : RegFile) (l : Nat), l < 16 →
+    gWordAt (pMoveReg (pAddStep (pExpStep model rf 44 8) 14 44) ⟨21, 14⟩) (21 * 16 + l) =
+      (model.expFun (rf (8 + l / 8) (l % 8)) + 0x8000) >>> 16) ∧
+  (∀ (model : MufuModel) (rf : RegFile) (l : Nat), l < 16 →
+    gWordAt (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) (25 * 16 + l) =
+      (model.expFun (rf (10 + l / 8) (l % 8)) + 0x8000) >>> 16) ∧
+  [(1375, 7, 7), (1318, 29, 41), (1323, 44, 8), (1308, 45, 10)].all
+    (fun p => prefillAExpSpecs.contains ⟨p.1, p.2.1, p.2.2⟩) = true ∧
+  (([1378, 1388, 1376, 1379].all (fun pc => prefillHalfUpAddPcs.contains pc) &&
+    [1381, 1394, 1389, 1390].all (fun pc => prefillPWordMovePcs.contains pc)) = true)
+
+theorem fmha_pexpchainall_summary : FmhaPExpChainAllSummary :=
+  ⟨exp_add_move_chain, exp1318_add1388_mov1394, exp1323_add1376_mov1389,
+   exp1308_add1379_mov1390, prefillSimpleChains_specs, prefillSimpleChains_pcs⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -702,7 +727,7 @@ theorem fmha_prefill_summary :
     FmhaPRepackProvSummary ∧ FmhaPRepackProvASummary ∧
     FmhaPRepackProvSrcSummary ∧ FmhaPRepackProvFullSummary ∧
     FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary ∧
-    FmhaPExpChainSummary :=
+    FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -718,7 +743,8 @@ theorem fmha_prefill_summary :
    fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary,
    fmha_halfupspecial_summary, fmha_prepackprov_summary, fmha_prepackprova_summary,
    fmha_prepackprovsrc_summary, fmha_prepackprovfull_summary,
-   fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary⟩
+   fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary,
+   fmha_pexpchainall_summary⟩
 
 
 end IntelGpu
