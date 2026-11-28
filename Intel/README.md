@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 318: short-window flat/global bridge
+
+`Intel/TlaGlobalViewFlat.lean` defines the flat writer and proves that for
+windows of at most eight lanes it equals the global writer
+(`flatWrite_eq_gWrite_of_le8`), with the flat read/frame laws and
+`flatRead_eq_gRead_of_lt8`. This covers scalar and 8-lane instructions;
+16-lane windows are where the views diverge.
+
 ## Stage 317: global register-view layer
 
 `Intel/TlaGlobalView.lean` adds the generic global reader/writer:
@@ -4540,4 +4548,5 @@ lake build Intel
 314. Stage 314: consolidated status.
 315. Stage 315: the first depth-2 value chain.
 316. Stage 316: spill/reload provenance of the eight load words.
-317. Stage 317 (this PR): global register-view layer.
+317. Stage 317: global register-view layer.
+318. Stage 318 (this PR): short-window flat/global bridge.

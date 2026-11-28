@@ -154,6 +154,7 @@
     <tr><td>315</td><td>#321</td><td>first depth-2 value chain</td></tr>
     <tr><td>316</td><td>#322</td><td>spill/reload provenance of the 8 load words</td></tr>
     <tr><td>317</td><td>#323</td><td>global register-view layer</td></tr>
+    <tr><td>318</td><td>#324</td><td>short-window flat/global bridge</td></tr>
   </table>
 </section>
 
@@ -206,6 +207,7 @@
     <tr><td>Depth-2 chain exp 1330 &rarr; 1352 &rarr; 1384 &rarr; 1394 &rarr; 1399</td><td><code>exp1330_add1352_add1384_mov1394_mov1399</code></td></tr>
     <tr><td>PC 566 store / PC 1367 load share scratch 0xF800</td><td><code>store566_spec</code>, <code>load1367_spec</code>, <code>load1367_store566_roundtrip</code></td></tr>
     <tr><td>Global reader/writer laws; <code>pExpStep</code>/<code>pAddStep</code> as <code>gWrite</code></td><td><code>gWrite_read</code>, <code>gWrite_frame</code>, <code>pExpStep_eq_gWrite</code>, <code>pAddStep_eq_gWrite</code></td></tr>
+    <tr><td>Flat and global views agree for windows of at most 8 lanes</td><td><code>flatWrite_eq_gWrite_of_le8</code>, <code>flatRead_eq_gRead_of_lt8</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

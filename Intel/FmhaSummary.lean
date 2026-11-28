@@ -45,6 +45,7 @@ public import Intel.TlaPRepackDepth
 public import Intel.TlaPExpChain2
 public import Intel.TlaPRepackSpill
 public import Intel.TlaGlobalView
+public import Intel.TlaGlobalViewFlat
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -809,6 +810,20 @@ theorem fmha_globalview_summary : FmhaGlobalViewSummary :=
   ⟨gWrite_read, gWrite_frame, gRead_first8, gRead_cross,
    pExpStep_eq_gWrite, pAddStep_eq_gWrite⟩
 
+/-- Flat and global views agree on windows of at most eight lanes. -/
+def FmhaGlobalViewFlatSummary : Prop :=
+  (∀ (rf : RegFile) (base lanes lane : Nat) (f : Nat → Word),
+    lane < lanes → flatWrite rf base lanes f base lane = f lane) ∧
+  (∀ (rf : RegFile) (base lanes r e : Nat) (f : Nat → Word),
+    r ≠ base ∨ lanes ≤ e → flatWrite rf base lanes f r e = rf r e) ∧
+  (∀ (rf : RegFile) (base lanes : Nat) (f : Nat → Word),
+    lanes ≤ 8 → flatWrite rf base lanes f = gWrite rf base lanes f) ∧
+  (∀ (rf : RegFile) (base lane : Nat), lane < 8 → rf base lane = gRead rf base lane)
+
+theorem fmha_globalviewflat_summary : FmhaGlobalViewFlatSummary :=
+  ⟨flatWrite_read, flatWrite_frame, flatWrite_eq_gWrite_of_le8,
+   flatRead_eq_gRead_of_lt8⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -829,7 +844,7 @@ theorem fmha_prefill_summary :
     FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary ∧
     FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary ∧ FmhaPExpChainCensusSummary ∧
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
-    FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary :=
+    FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -848,7 +863,7 @@ theorem fmha_prefill_summary :
    fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary,
    fmha_pexpchainall_summary, fmha_pexpchaincensus_summary, fmha_pexpchainmad_summary,
    fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
-   fmha_globalview_summary⟩
+   fmha_globalview_summary, fmha_globalviewflat_summary⟩
 
 
 end IntelGpu
