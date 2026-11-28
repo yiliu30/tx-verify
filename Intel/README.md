@@ -2841,6 +2841,13 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 279: QK K-tile coverage
+
+The QK K operands at bases 10/22/30 are each covered by one 8-register load:
+`readB16_writeWindow8`, `load1034_feeds_B10`, `load1065_feeds_B30` and
+`load1078_feeds_B22`. Together with the Q-side A rows, all B operands of the
+first QK phase are covered.
+
 ## Stage 278: Q-side A-row feeds
 
 The 4-register Q loads fill slices of the 8-row physical A tiles:
@@ -4159,4 +4166,5 @@ lake build Intel
 275. Stage 275: V-window persistence.
 276. Stage 276: block2d region semantics.
 277. Stage 277: concrete V dataflow.
-278. Stage 278 (this PR): Q-side A-row feeds.
+278. Stage 278: Q-side A-row feeds.
+279. Stage 279 (this PR): QK K-tile coverage.

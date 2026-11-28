@@ -215,18 +215,28 @@ def FmhaALoadSummary : Prop :=
 theorem fmha_aload_summary : FmhaALoadSummary :=
   ⟨parseLoad992, parseLoad1010, parseLoad1023⟩
 
+/-- The QK K-tile loads at PCs 1034/1065/1078. -/
+def FmhaQkBSummary : Prop :=
+  (fmhaParsedAt 1034).bind parseTlaBlock2dPlain = some load1034 ∧
+  (fmhaParsedAt 1065).bind parseTlaBlock2dPlain = some load1065 ∧
+  (fmhaParsedAt 1078).bind parseTlaBlock2dPlain = some load1078
+
+theorem fmha_qkb_summary : FmhaQkBSummary :=
+  ⟨parseLoad1034, parseLoad1065, parseLoad1078⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
     FmhaConvertSummary ∧ FmhaExecSummary ∧ FmhaPvCensusSummary ∧
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
-    FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary :=
+    FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
+    FmhaQkBSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
-   fmha_aload_summary⟩
+   fmha_aload_summary, fmha_qkb_summary⟩
 
 end IntelGpu
