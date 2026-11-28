@@ -46,7 +46,7 @@ theorem store13_readTileC (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
 
 /-- The epilogue store at PC 2116. -/
 def store2116 : TlaBlock2d :=
-  ⟨"store_block2d.ugm.d32.a64", ⟨1, 0, true⟩, "r13:8", "[r4:1]"⟩
+  ⟨"store_block2d.ugm.d32.a64", ⟨64, 0, true⟩, "r13:8", "[r4:1]"⟩
 
 set_option maxRecDepth 100000 in
 theorem parseStore2116 :

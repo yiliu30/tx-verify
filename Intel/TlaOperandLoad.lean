@@ -54,23 +54,23 @@ theorem loadWindow_feeds_readTileA (st : TlaState) (mem : TlaMem) (bti : Nat →
 
 /-- The first B-window load at PC 979. -/
 def load979 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r64:16", "[r7:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r64:16", "[r7:1]"⟩
 
 /-- The second B-window load at PC 983. -/
 def load983 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r80:16", "[r7:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r80:16", "[r7:1]"⟩
 
 /-- The A-window load at PC 986. -/
 def load986 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16.a64", ⟨1, 0, true⟩, "r30:31", "[r11:1]"⟩
+  ⟨"load_block2d.ugm.d16.a64", ⟨248, 0, true⟩, "r30:31", "[r11:1]"⟩
 
 /-- The third B-window load at PC 987. -/
 def load987 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r96:16", "[r7:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r96:16", "[r7:1]"⟩
 
 /-- The fourth B-window load at PC 990. -/
 def load990 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r112:16", "[r7:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r112:16", "[r7:1]"⟩
 
 set_option maxRecDepth 100000 in
 theorem parseLoad979 : (progInstrAt 979).bind parseTlaBlock2dPlain = some load979 := by

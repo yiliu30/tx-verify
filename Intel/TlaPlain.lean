@@ -75,7 +75,7 @@ def isPlainStoreOp (op : String) : Bool :=
 def parseTlaBlock2dPlainStore : TlaInstr → Option TlaBlock2d
   | .plain op (e :: a :: b :: _) =>
       if isPlainStoreOp op then
-        (parseTlaExec e).map (fun ex => ⟨op, ex, b, a⟩)
+        (parseTlaExec e).map (fun ex => (⟨op, ex, b, a⟩ : TlaBlock2d).fixExec)
       else none
   | _ => none
 
@@ -146,7 +146,7 @@ set_option maxRecDepth 100000 in
 /-- PC 1646 decodes to a `r15:8` block2d store at `[r4:1]`. -/
 theorem parseTlaBlock2dPlainStore_1646 :
     (progInstrAt 1646).bind parseTlaBlock2dPlainStore =
-      some ⟨"store_block2d.ugm.d32.a64", ⟨1, 0, true⟩, "r15:8", "[r4:1]"⟩ := by
+      some ⟨"store_block2d.ugm.d32.a64", ⟨64, 0, true⟩, "r15:8", "[r4:1]"⟩ := by
   decide
 
 /-- The plain multiply at PC 1622 has the usual ALU semantics. -/

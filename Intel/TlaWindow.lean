@@ -278,14 +278,14 @@ set_option maxRecDepth 100000 in
 /-- PC 1394 decodes to the `r21:4` store. -/
 theorem blockAccStore21_parsed :
     ((blockInstrs.find? (fun p => p.1 = 1394)).map (fun p => p.2)).bind parseTlaBlock2dInstr =
-      some ⟨"(W) store.ugm.d32x64t.a32", ⟨1, 0, true⟩, "r21:4",
+      some ⟨"(W) store.ugm.d32x64t.a32", ⟨32, 0, true⟩, "r21:4",
         "ss[a0.2][r2:1-0xF900]"⟩ := by decide
 
 set_option maxRecDepth 100000 in
 /-- PC 1395 decodes to the `r25:4` store. -/
 theorem blockAccStore25_parsed :
     ((blockInstrs.find? (fun p => p.1 = 1395)).map (fun p => p.2)).bind parseTlaBlock2dInstr =
-      some ⟨"(W) store.ugm.d32x64t.a32", ⟨1, 0, true⟩, "r25:4",
+      some ⟨"(W) store.ugm.d32x64t.a32", ⟨32, 0, true⟩, "r25:4",
         "ss[a0.2][r2:1-0xF800]"⟩ := by decide
 
 theorem window21_covers (m n : Nat) (hm : m < 4) (hn : n < 8) :

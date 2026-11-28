@@ -46,12 +46,19 @@ theorem loadWindow_feeds_bf16ReadA (st : TlaState) (mem : TlaMem) (bti : Nat →
 
 /-- The V load at PC 1543 (`r46:16`). -/
 def load1543 : TlaBlock2d :=
-  ⟨"load_block2d.ugm.d16v.a64", ⟨1, 0, true⟩, "r46:16", "[r10:1]"⟩
+  ⟨"load_block2d.ugm.d16v.a64", ⟨128, 0, true⟩, "r46:16", "[r10:1]"⟩
 
 set_option maxRecDepth 1000000 in
 theorem parseLoad1543 :
     (fmhaParsedAt 1543).bind parseTlaBlock2dPlain = some load1543 := by
   decide
+
+/-- The fixed block2d exec makes every PC-1543 lane active. -/
+theorem load1543_active (n k : Nat) (hn : n < 8) (hk : k < 16) :
+    load1543.exec.elementActive (n * 8 + k / 2) = true := by
+  unfold load1543 Exec.elementActive Exec.laneForElement Exec.laneActive
+  simp
+  omega
 
 /-- PC 1543 feeds the `r46` BF16 B tile. -/
 theorem load1543_feeds_bf16B (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
