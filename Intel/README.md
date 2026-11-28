@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 301: the subnormal half-ulp bound
+
+`Intel/FmhaHalfUlpSub.lean` covers subnormal inputs. Their value is `2*m` at
+the `2^-150` scale, so `fp32SubScaled` doubles the significand;
+`fp32SubScaled_halfUlp` proves the two-sided bound at `2^16` (half a BF16
+subnormal ulp) for both signs, `bf16Subnormal_halfUlp` specializes it to the
+word-level fraction (`fpSubSigBV`, no implicit bit), and
+`fp32SubScaled_zero` handles zero. Infinities and NaNs are excluded.
+
 ## Stage 300: the machine `add 0x8000`
 
 `Intel/FmhaHalfUpAdd.lean` connects the bound to the ALU step.
@@ -4374,4 +4383,5 @@ lake build Intel
 297. Stage 297: the loaded V window at `r30`.
 298. Stage 298: the exponent-scaled half-ulp bound.
 299. Stage 299: the FP32 word behind the half-ulp bound.
-300. Stage 300 (this PR): the machine `add 0x8000`.
+300. Stage 300: the machine `add 0x8000`.
+301. Stage 301 (this PR): the subnormal half-ulp bound.

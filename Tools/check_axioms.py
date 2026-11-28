@@ -725,6 +725,11 @@ KNOWN = {
     "IntelGpu.add8000_high_eq": {"Classical.choice"},
     "IntelGpu.add8000_high_bound": {"Classical.choice"},
     "IntelGpu.fmha_halfupadd_summary": {"Classical.choice"},
+    # Stage 301: subnormal half-ulp bound.
+    "IntelGpu.fp32SubScaled_halfUlp": {"Classical.choice"},
+    "IntelGpu.bf16Subnormal_halfUlp": {"Classical.choice"},
+    "IntelGpu.fp32SubScaled_zero": {"Classical.choice"},
+    "IntelGpu.fmha_halfulpsub_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3334,6 +3339,10 @@ THEOREMS = [
     ("Intel.FmhaHalfUpAdd", "IntelGpu.add8000_high_eq"),
     ("Intel.FmhaHalfUpAdd", "IntelGpu.add8000_high_bound"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_halfupadd_summary"),
+    ("Intel.FmhaHalfUlpSub", "IntelGpu.fp32SubScaled_halfUlp"),
+    ("Intel.FmhaHalfUlpSub", "IntelGpu.bf16Subnormal_halfUlp"),
+    ("Intel.FmhaHalfUlpSub", "IntelGpu.fp32SubScaled_zero"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_halfulpsub_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
