@@ -2841,6 +2841,13 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 285: the KV-tile loop
+
+The prefill has one back edge: PC 1684 `(W) jmpi _0_035` targets the label
+at PC 959. The loop body `959..1684` is 726 statements and contains all 32
+QK^T atoms, 32 PV atoms and the 33 `math.exp` forms; PC 1680 is the
+conditional exit to label `_0_034` at 1685.
+
 ## Stage 284: control-flow census
 
 `Intel/FmhaCfg.lean` records the prefill control flow: 19 labels, 11 `jmpi`
@@ -4209,4 +4216,5 @@ lake build Intel
 281. Stage 281: the P conversion is half-up, not RNE.
 282. Stage 282: the add-0x8000 instruction.
 283. Stage 283: 16-bit word view.
-284. Stage 284 (this PR): control-flow census.
+284. Stage 284: control-flow census.
+285. Stage 285 (this PR): the KV-tile loop.
