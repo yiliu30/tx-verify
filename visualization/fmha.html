@@ -147,6 +147,7 @@
     <tr><td>308</td><td>#314</td><td>parsed exp producers</td></tr>
     <tr><td>309</td><td>#315</td><td>first exp &rarr; add &rarr; repack value chain</td></tr>
     <tr><td>310</td><td>#316</td><td>generic chain and four instances</td></tr>
+    <tr><td>311</td><td>#317</td><td>simple-chain census (56 exp + 8 mad)</td></tr>
   </table>
 </section>
 
@@ -193,6 +194,7 @@
     <tr><td>12 exp producers parse to their MUFU form</td><td><code>prefillAExpSpecs_parse</code>, <code>TlaMath.value_exp</code></td></tr>
     <tr><td>PC 1375 exp &rarr; 1378 add &rarr; 1381 repack yields the rounded MUFU value</td><td><code>exp1375_add1378_mov1381_bf16</code></td></tr>
     <tr><td>Generic exp &rarr; add &rarr; move chain; four parsed instances</td><td><code>exp_add_move_chain</code>, <code>prefillSimpleChains_pcs</code></td></tr>
+    <tr><td>56 simple exp chains + 8 mad chains</td><td><code>simpleExpChainCount</code>, <code>simpleExpChain_value</code>, <code>simpleMadChainCount</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

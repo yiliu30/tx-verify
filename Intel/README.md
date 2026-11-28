@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 311: simple-chain census
+
+`Intel/TlaPExpChainCensus.lean` computes the simple chains automatically:
+`simpleExpChainParams` finds the 56 A words whose producer is a recorded exp,
+whose add source equals the exp destination, and whose last move reads the
+add destination. `simpleExpChain_value` gives the generic value form for each.
+`simpleMadChainCount` adds the 8 mad chains, for 64 simple chains in total.
+The 194 longer chains remain separate.
+
 ## Stage 310: generic chain and instances
 
 `Intel/TlaPExpChainAll.lean` generalizes the stage-309 chain to arbitrary exp
@@ -4475,4 +4484,5 @@ lake build Intel
 307. Stage 307: producer chain of the A window.
 308. Stage 308: parsed exp producers.
 309. Stage 309: the first exp -> add -> repack value chain.
-310. Stage 310 (this PR): generic chain and instances.
+310. Stage 310: generic chain and instances.
+311. Stage 311 (this PR): simple-chain census.
