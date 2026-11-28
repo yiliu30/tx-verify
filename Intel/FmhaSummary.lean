@@ -47,6 +47,7 @@ public import Intel.TlaPRepackSpill
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
+public import Intel.FmhaLoopCount
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -833,6 +834,13 @@ def FmhaGlobalViewDivergeSummary : Prop :=
 theorem fmha_globalviewdiverge_summary : FmhaGlobalViewDivergeSummary :=
   flatWrite_ne_gWrite_16
 
+/-- The KV loop executes `max 1 (bound - init)` bodies. -/
+def FmhaLoopCountSummary : Prop :=
+  ∀ init bound : Nat, kvBodyCount init bound = max 1 (bound - init)
+
+theorem fmha_loopcount_summary : FmhaLoopCountSummary :=
+  kvBodyCount_eq
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -854,7 +862,7 @@ theorem fmha_prefill_summary :
     FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary ∧ FmhaPExpChainCensusSummary ∧
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
     FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary ∧
-    FmhaGlobalViewDivergeSummary :=
+    FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -873,7 +881,8 @@ theorem fmha_prefill_summary :
    fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary,
    fmha_pexpchainall_summary, fmha_pexpchaincensus_summary, fmha_pexpchainmad_summary,
    fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
-   fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary⟩
+   fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary,
+   fmha_loopcount_summary⟩
 
 
 end IntelGpu

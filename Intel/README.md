@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 321: KV-loop iteration count
+
+`Intel/FmhaLoopCount.lean` proves the exact number of loop-body executions
+from the tail exit condition: starting from counter `init` and bound
+`r1.14 >> 5`, the loop runs `max 1 (bound - init)` bodies
+(`kvBodyCount_eq`, `fmhaLoopBodyCount`). At least one body runs before the
+first exit check.
+
 ## Stage 320: causal LSE conformance
 
 The LSE example was patched with an `FMHAConfig<true, ...>` instantiation and
@@ -4568,4 +4576,5 @@ lake build Intel
 317. Stage 317: global register-view layer.
 318. Stage 318: short-window flat/global bridge.
 319. Stage 319: the 16-lane views diverge.
-320. Stage 320 (this PR): causal LSE conformance.
+320. Stage 320: causal LSE conformance.
+321. Stage 321 (this PR): KV-loop iteration count.

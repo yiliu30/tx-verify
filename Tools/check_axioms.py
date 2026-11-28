@@ -843,6 +843,11 @@ KNOWN = {
     # Stage 319: 16-lane divergence.
     "IntelGpu.flatWrite_ne_gWrite_16": {"Classical.choice"},
     "IntelGpu.fmha_globalviewdiverge_summary": {"Classical.choice"},
+    # Stage 321: KV-loop iteration count.
+    "IntelGpu.kvBodyCount_eq_aux": {"Classical.choice"},
+    "IntelGpu.kvBodyCount_eq": {"Classical.choice"},
+    "IntelGpu.fmhaLoopBodyCount": {"Classical.choice"},
+    "IntelGpu.fmha_loopcount_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3552,6 +3557,10 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fmha_globalviewflat_summary"),
     ("Intel.TlaGlobalViewDiverge", "IntelGpu.flatWrite_ne_gWrite_16"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_globalviewdiverge_summary"),
+    ("Intel.FmhaLoopCount", "IntelGpu.kvBodyCount_eq_aux"),
+    ("Intel.FmhaLoopCount", "IntelGpu.kvBodyCount_eq"),
+    ("Intel.FmhaLoopCount", "IntelGpu.fmhaLoopBodyCount"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_loopcount_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
