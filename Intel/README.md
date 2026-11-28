@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 290: `join` reconvergence
+
+`Intel/TlaJoin.lean` imports the sixteen `join (16|M0) Lxxxxx` instructions
+of the LSE dump (first at PC 1981) and proves the plain prefill dump has none
+(`fmhaJoin_count`). `classifyOp` short-circuits `join` to the `.sync` class,
+and `tlaStep?_join` shows the generic dispatcher leaves the machine untouched.
+Divergence itself remains the `Parked` model of `Intel/Divergence.lean`.
+
 ## Stage 289: half-ulp core bound
 
 `Intel/FmhaHalfUlp.lean` proves the exact-integer core of the P conversion
@@ -4252,4 +4260,5 @@ lake build Intel
 286. Stage 286: the loop tail.
 287. Stage 287: loop counter and bound.
 288. Stage 288: the loop's initial counter.
-289. Stage 289 (this PR): half-ulp core bound.
+289. Stage 289: half-ulp core bound.
+290. Stage 290 (this PR): `join` reconvergence.

@@ -61,6 +61,9 @@ inductive TlaOp where
 
 /-- Classify a decoded instruction, first matching parser wins. -/
 def classifyOp (i : TlaInstr) : TlaOp :=
+  match i with
+  | .plain "join" _ => .sync
+  | _ =>
   match parseTlaDpas i with
   | some d => .dpas d
   | none =>
@@ -111,7 +114,6 @@ def classifyOp (i : TlaInstr) : TlaOp :=
   | .plain "sync.nop" _ => .sync
   | .plain "sync.allrd" _ => .sync
   | .predicated "(W) sync.bar" _ => .sync
-  | .plain "join" _ => .sync
   | _ => .other
 
 /-- Execute one instruction over the machine with an explicit classifier. -/

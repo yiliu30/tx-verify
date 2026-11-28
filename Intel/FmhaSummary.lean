@@ -18,6 +18,7 @@ public import Intel.FmhaCfg
 public import Intel.FmhaLoop
 public import Intel.FmhaLoopTail
 public import Intel.FmhaLoopCounter
+public import Intel.TlaJoin
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -338,6 +339,16 @@ def FmhaHalfUlpSummary : Prop :=
 theorem fmha_halfulp_summary : FmhaHalfUlpSummary :=
   ⟨halfUpRoundBits_upper, halfUpRoundBits_lower, halfUpRoundBits_low_zero⟩
 
+/-- `join` reconvergence: 16 in the LSE dump, none in the prefill dump. -/
+def FmhaJoinSummary : Prop :=
+  lseJoins.length = 16 ∧
+  (fmhaPrefillPc.filter (fun p => (parseTlaJoin p.2).isSome)).length = 0 ∧
+  (∀ m : TlaFullMachine, ∀ ops : List String,
+    tlaStep? m (.plain "join" ops) = some (m, .next))
+
+theorem fmha_join_summary : FmhaJoinSummary :=
+  ⟨lseJoins_length, fmhaJoin_count, tlaStep?_join⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -348,7 +359,7 @@ theorem fmha_prefill_summary :
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
-    FmhaLoopInitSummary ∧ FmhaHalfUlpSummary :=
+    FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -357,6 +368,7 @@ theorem fmha_prefill_summary :
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
-   fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary⟩
+   fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
+   fmha_join_summary⟩
 
 end IntelGpu
