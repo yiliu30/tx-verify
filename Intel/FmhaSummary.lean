@@ -12,6 +12,7 @@ public import Intel.MufuSamples
 public import Intel.TlaFmhaPhys
 public import Intel.TlaFmhaWindow
 public import Intel.TlaBf16HalfUp
+public import Intel.FmhaHalfUlp
 public import Intel.TlaWordView
 public import Intel.FmhaCfg
 public import Intel.FmhaLoop
@@ -328,6 +329,15 @@ def FmhaLoopInitSummary : Prop :=
 theorem fmha_loopinit_summary : FmhaLoopInitSummary :=
   ⟨parseFmhaLoopInit, fmhaLoopInit_value⟩
 
+/-- Half-ulp bound for the P rounding on the 24-bit significand. -/
+def FmhaHalfUlpSummary : Prop :=
+  (∀ m : BitVec 24, halfUpRoundBits m ≤ m.zeroExtend 25 + 0x8000) ∧
+  (∀ m : BitVec 24, m.zeroExtend 25 ≤ halfUpRoundBits m + 0x8000) ∧
+  (∀ m : BitVec 24, halfUpRoundBits m &&& 0xFFFF = 0)
+
+theorem fmha_halfulp_summary : FmhaHalfUlpSummary :=
+  ⟨halfUpRoundBits_upper, halfUpRoundBits_lower, halfUpRoundBits_low_zero⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -338,7 +348,7 @@ theorem fmha_prefill_summary :
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
-    FmhaLoopInitSummary :=
+    FmhaLoopInitSummary ∧ FmhaHalfUlpSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -347,6 +357,6 @@ theorem fmha_prefill_summary :
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
-   fmha_loopcounter_summary, fmha_loopinit_summary⟩
+   fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary⟩
 
 end IntelGpu
