@@ -2841,6 +2841,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 303: last-writer provenance of the P window
+
+`Intel/TlaPRepackProv.lean` transcribes the 64 instructions of PCs 1336-1399
+as add/move/other events and checks the 32 add and 16 move entries against
+the parsed dump lists. `provTrace` walks the reversed events and returns the
+last writer of each word. `prefillA_prov` proves every one of the 272 words
+of `r14..r30` is either a half-up add result or the PC 1367 load:
+`prefillAProv_addHigh_count` gives 264 `addHigh`, and
+`prefillA_other_positions` lists the eight load-written words. This is the
+static P dataflow trace; value composition through the opaque producers is
+the remaining step.
+
 ## Stage 302: Infinity and NaN edge cases
 
 `Intel/FmhaHalfUpSpecial.lean` records the special-value behavior of the
@@ -4395,4 +4407,5 @@ lake build Intel
 299. Stage 299: the FP32 word behind the half-ulp bound.
 300. Stage 300: the machine `add 0x8000`.
 301. Stage 301: the subnormal half-ulp bound.
-302. Stage 302 (this PR): Infinity and NaN edge cases.
+302. Stage 302: Infinity and NaN edge cases.
+303. Stage 303 (this PR): last-writer provenance of the P window.

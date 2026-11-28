@@ -31,6 +31,7 @@ public import Intel.FmhaHalfUlpBits
 public import Intel.FmhaHalfUpAdd
 public import Intel.FmhaHalfUlpSub
 public import Intel.FmhaHalfUpSpecial
+public import Intel.TlaPRepackProv
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -548,6 +549,32 @@ theorem fmha_halfupspecial_summary : FmhaHalfUpSpecialSummary :=
   ⟨bf16RoundHalfUp_posInf, bf16RoundHalfUp_negInf, bf16RoundHalfUp_nan_high,
    bf16RoundHalfUp_nan_payload_lost, bf16RoundHalfUp_nan_wrap⟩
 
+/-- Last-writer provenance of the P slice: 264 of 272 words are half-up
+results and the remaining eight are the PC 1367 load. -/
+def FmhaPRepackProvSummary : Prop :=
+  prefillPEvents.length = 64 ∧
+  (prefillPEvents.filterMap (fun e => match e with
+    | .add _ _ _ => some () | _ => none)).length = 32 ∧
+  (prefillPEvents.filterMap (fun e => match e with
+    | .mov _ _ _ => some () | _ => none)).length = 16 ∧
+  prefillAProv.length = 272 ∧
+  prefillAProv.all (fun p =>
+    match p with
+    | .addHigh _ _ _ => true
+    | .other pc => pc == 1367
+    | _ => false) = true ∧
+  (prefillAProv.filter (fun p => match p with
+    | .addHigh _ _ _ => true | _ => false)).length = 264 ∧
+  (List.range 272).filter (fun i => match prefillAProv.getD i (.init 0 0) with
+    | .other _ => true | _ => false) = [5, 34, 180, 181, 182, 183, 266, 267]
+
+theorem fmha_prepackprov_summary : FmhaPRepackProvSummary :=
+  ⟨prefillPEvents_length,
+   by decide,
+   by decide,
+   prefillAProv_length, prefillA_prov, prefillAProv_addHigh_count,
+   prefillA_other_positions⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -562,7 +589,8 @@ theorem fmha_prefill_summary :
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
     FmhaWordPvSummary ∧ FmhaWordPvAllSummary ∧ FmhaWordHalfUpSummary ∧
     FmhaWordPv30Summary ∧ FmhaHalfUlpBinadeSummary ∧ FmhaHalfUlpBitsSummary ∧
-    FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary ∧ FmhaHalfUpSpecialSummary :=
+    FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary ∧ FmhaHalfUpSpecialSummary ∧
+    FmhaPRepackProvSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -576,7 +604,7 @@ theorem fmha_prefill_summary :
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
    fmha_wordhalfup_summary, fmha_wordpv30_summary, fmha_halfulpbinade_summary,
    fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary,
-   fmha_halfupspecial_summary⟩
+   fmha_halfupspecial_summary, fmha_prepackprov_summary⟩
 
 
 end IntelGpu
