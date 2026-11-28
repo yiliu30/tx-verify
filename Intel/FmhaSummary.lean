@@ -15,6 +15,7 @@ public import Intel.TlaBf16HalfUp
 public import Intel.TlaWordView
 public import Intel.FmhaCfg
 public import Intel.FmhaLoop
+public import Intel.FmhaLoopTail
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -293,6 +294,18 @@ theorem fmha_loop_summary : FmhaLoopSummary :=
   ⟨fmhaLoop_label_035, fmhaLoop_backedge, fmhaLoop_exit,
    fmhaLoop_qk_inside, fmhaLoop_pv_inside, fmhaLoop_exp_inside⟩
 
+/-- The loop tail: exit iff the counter has reached the bound. -/
+def FmhaLoopTailSummary : Prop :=
+  (∀ st : TlaState,
+    (parseTlaCond fmhaExitJmp.predicate).taken st = true ↔ st.flags 3 0 = 0) ∧
+  (∀ st : TlaState, (parseTlaCond fmhaBackJmp.predicate).taken st = true) ∧
+  (∀ st : TlaState,
+    (parseTlaCond fmhaExitJmp.predicate).taken (TlaCmp.step st fmhaLoopCmp) = true ↔
+      ¬ st.regs 1 10 < st.regs 2 2)
+
+theorem fmha_looptail_summary : FmhaLoopTailSummary :=
+  ⟨fmhaExitJmp_taken, fmhaBackJmp_taken, fmhaLoopExit_iff⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -302,7 +315,7 @@ theorem fmha_prefill_summary :
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
-    FmhaLoopSummary :=
+    FmhaLoopSummary ∧ FmhaLoopTailSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -310,6 +323,6 @@ theorem fmha_prefill_summary :
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
-   fmha_cfg_summary, fmha_loop_summary⟩
+   fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary⟩
 
 end IntelGpu
