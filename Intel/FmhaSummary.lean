@@ -32,6 +32,7 @@ public import Intel.FmhaHalfUpAdd
 public import Intel.FmhaHalfUlpSub
 public import Intel.FmhaHalfUpSpecial
 public import Intel.TlaPRepackProv
+public import Intel.TlaPRepackProvA
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -575,6 +576,19 @@ theorem fmha_prepackprov_summary : FmhaPRepackProvSummary :=
    prefillAProv_length, prefillA_prov, prefillAProv_addHigh_count,
    prefillA_other_positions⟩
 
+/-- Coordinates of the eight non-half-up A words relative to the four A4
+operand windows: six inside, two outside. -/
+def FmhaPRepackProvASummary : Prop :=
+  ([5, 34, 180, 181, 182, 183].map a4Coord) =
+      [some (14, 0, 2, 1), some (14, 2, 1, 0), some (22, 3, 2, 0),
+       some (22, 3, 2, 1), some (22, 3, 3, 0), some (22, 3, 3, 1)] ∧
+  ([266, 267].map a4Coord) = [none, none] ∧
+  prefillAOtherPositions.filter (fun i => (a4Coord i).isSome) =
+    [5, 34, 180, 181, 182, 183]
+
+theorem fmha_prepackprova_summary : FmhaPRepackProvASummary :=
+  ⟨prefillA_A4_nonHalfUp, prefillA_outside_A4, prefillA_A4_filter⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -590,7 +604,7 @@ theorem fmha_prefill_summary :
     FmhaWordPvSummary ∧ FmhaWordPvAllSummary ∧ FmhaWordHalfUpSummary ∧
     FmhaWordPv30Summary ∧ FmhaHalfUlpBinadeSummary ∧ FmhaHalfUlpBitsSummary ∧
     FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary ∧ FmhaHalfUpSpecialSummary ∧
-    FmhaPRepackProvSummary :=
+    FmhaPRepackProvSummary ∧ FmhaPRepackProvASummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -604,7 +618,7 @@ theorem fmha_prefill_summary :
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
    fmha_wordhalfup_summary, fmha_wordpv30_summary, fmha_halfulpbinade_summary,
    fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary,
-   fmha_halfupspecial_summary, fmha_prepackprov_summary⟩
+   fmha_halfupspecial_summary, fmha_prepackprov_summary, fmha_prepackprova_summary⟩
 
 
 end IntelGpu

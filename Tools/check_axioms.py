@@ -747,6 +747,11 @@ KNOWN = {
     "IntelGpu.prefillAProv_addHigh_count": {"Classical.choice"},
     "IntelGpu.prefillA_other_positions": {"Classical.choice"},
     "IntelGpu.fmha_prepackprov_summary": {"Classical.choice"},
+    # Stage 304: A4 coordinates of the non-half-up words.
+    "IntelGpu.prefillA_A4_nonHalfUp": {"Classical.choice"},
+    "IntelGpu.prefillA_outside_A4": {"Classical.choice"},
+    "IntelGpu.prefillA_A4_filter": {"Classical.choice"},
+    "IntelGpu.fmha_prepackprova_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3375,6 +3380,10 @@ THEOREMS = [
     ("Intel.TlaPRepackProv", "IntelGpu.prefillAProv_addHigh_count"),
     ("Intel.TlaPRepackProv", "IntelGpu.prefillA_other_positions"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prepackprov_summary"),
+    ("Intel.TlaPRepackProvA", "IntelGpu.prefillA_A4_nonHalfUp"),
+    ("Intel.TlaPRepackProvA", "IntelGpu.prefillA_outside_A4"),
+    ("Intel.TlaPRepackProvA", "IntelGpu.prefillA_A4_filter"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_prepackprova_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
