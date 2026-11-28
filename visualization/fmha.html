@@ -116,6 +116,7 @@
     <tr><td>277</td><td>#283</td><td>concrete V dataflow (nonzero pattern)</td></tr>
     <tr><td>278</td><td>#284</td><td>Q-side A-row feeds (bases 10/18)</td></tr>
     <tr><td>279</td><td>#285</td><td>QK K-tile coverage (B bases 10/22/30)</td></tr>
+    <tr><td>280</td><td>#286</td><td>high QK A bases (202..242)</td></tr>
   </table>
 </section>
 
@@ -131,6 +132,7 @@
     <tr><td>Atom slab value and frame</td><td><code>fmhaAtomStep_acc0</code>, <code>fmhaAtomStep_frame</code></td></tr>
     <tr><td>BF16 atom semantics (`fmhaBf16Slab`)</td><td><code>fmhaAtomStep_acc0</code></td></tr>
     <tr><td>Block2d `(1|M0)` covers the whole rN:M window</td><td><code>fixExec</code>, <code>load1543_active</code></td></tr>
+    <tr><td>High QK A bases 202..242 from prologue r202/r218/r234 loads</td><td><code>load175_feeds_A202</code>, <code>load168_feeds_A218</code>, <code>load161_feeds_A234</code></td></tr>
     <tr><td>QK B tiles: PC 1034/1065/1078 cover B bases 10/30/22</td><td><code>load1034_feeds_B10</code>, <code>load1065_feeds_B30</code>, <code>load1078_feeds_B22</code></td></tr>
     <tr><td>Q-side A rows: PC 992/1004/1010/1023 cover A bases 10/18</td><td><code>load992_feeds_A10</code>, <code>load1010_feeds_A18</code></td></tr>
     <tr><td>Concrete V path: BF16-1.0 loads fill/survive to PV DPAS</td><td><code>pv_vload_values</code>, <code>pv_vload_survives</code></td></tr>

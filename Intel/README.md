@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 280: high QK A bases
+
+The prologue 16-register loads at PCs 125/132/139 (`r234`/`r218`/`r202`)
+each feed two 8-row A bases: 234/242, 218/226 and 202/210
+(`readA16_writeWindow16_sub` plus the six feed theorems). Together with the
+Q-side A rows for bases 10/18, the QK A operands are covered except the
+base-246 boundary, which shares the end of the 234 window.
+
 ## Stage 279: QK K-tile coverage
 
 The QK K operands at bases 10/22/30 are each covered by one 8-register load:
@@ -4167,4 +4175,5 @@ lake build Intel
 276. Stage 276: block2d region semantics.
 277. Stage 277: concrete V dataflow.
 278. Stage 278: Q-side A-row feeds.
-279. Stage 279 (this PR): QK K-tile coverage.
+279. Stage 279: QK K-tile coverage.
+280. Stage 280 (this PR): high QK A bases.
