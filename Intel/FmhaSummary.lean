@@ -11,6 +11,7 @@ public import Intel.FmhaLseCoverage
 public import Intel.MufuSamples
 public import Intel.TlaFmhaPhys
 public import Intel.TlaFmhaWindow
+public import Intel.TlaBf16HalfUp
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -233,6 +234,16 @@ def FmhaQkAHighSummary : Prop :=
 theorem fmha_qkah_summary : FmhaQkAHighSummary :=
   ⟨parseLoad161, parseLoad168, parseLoad175⟩
 
+/-- The FMHA P conversion is half-up, not RNE. -/
+def FmhaPConvertSummary : Prop :=
+  bf16RoundHalfUp 0x3F808000 = 0x3F81 ∧
+  bf16Round 0x3F808000 = 0x3F80 ∧
+  bf16RoundHalfUpWord 0x3F808000 ≠ bf16RoundWord 0x3F808000
+
+theorem fmha_pconvert_summary : FmhaPConvertSummary :=
+  ⟨bf16RoundHalfUp_tie_up, bf16Round_tie_down_same_tie,
+   bf16RoundHalfUp_ne_rne_tie⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -240,12 +251,13 @@ theorem fmha_prefill_summary :
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
-    FmhaQkBSummary ∧ FmhaQkAHighSummary :=
+    FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
-   fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary⟩
+   fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
+   fmha_pconvert_summary⟩
 
 end IntelGpu
