@@ -2841,6 +2841,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 291: the P `:uw` repack window
+
+`Intel/TlaPRepack.lean` fixes the word-level reading of the sixteen
+`(W) mov (32|M0) rD.0<1>:uw rS.1<2;1,0>:uw` instructions in both dumps
+(prefill PCs 1361-1399, LSE 1323-1351). A 32-byte GRF holds sixteen words, so
+one move reads the 32 high halves of four registers and packs them into two
+registers (`pRun_one_read`, `pRun_one_frame`); `pRun_read` composes a block.
+For the prefill block, `prefillPvATrace_eq` proves the exact 256-word mapping
+of the final A window `r14..r29`, `prefillPvATrace_rounded` shows every source
+word is an odd word (a high half) of a rounded register, and
+`pvDpas_srcA_repx` pins the four PV DPAS A bases 14/18/22/26.
+
 ## Stage 290: `join` reconvergence
 
 `Intel/TlaJoin.lean` imports the sixteen `join (16|M0) Lxxxxx` instructions
@@ -4261,4 +4273,5 @@ lake build Intel
 287. Stage 287: loop counter and bound.
 288. Stage 288: the loop's initial counter.
 289. Stage 289: half-ulp core bound.
-290. Stage 290 (this PR): `join` reconvergence.
+290. Stage 290: `join` reconvergence.
+291. Stage 291 (this PR): the P `:uw` repack window.

@@ -72,3 +72,15 @@ The sequence-parallel LSE example rejects `--is_causal`, and the plain
 prefill example's built-in `--verify=1` path still returns `kErrorInternal`
 with a zero reference on both lab hosts. Causal hardware conformance
 therefore needs an independent host reference.
+
+
+## P `:uw` repack evidence
+
+Both dumps contain sixteen `(W) mov (32|M0) rD.0<1>:uw rS.1<2;1,0>:uw`
+instructions between the half-up adds and the PV DPAS phase (prefill PCs
+1361-1399, LSE 1323-1351). `Intel/TlaPRepack.lean` fixes the word-level
+reading of that family and proves that the final A window `r14..r29` is
+built from the high halves of the rounded registers. The LSE runs above
+execute the same block on hardware and match the reference at 256/512/1024,
+which bounds its end-to-end effect; a register-level dump of the block
+itself remains the direct validation target.
