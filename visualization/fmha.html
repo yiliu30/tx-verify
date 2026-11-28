@@ -120,6 +120,7 @@
     <tr><td>281</td><td>#287</td><td>P conversion is round-half-up, not RNE</td></tr>
     <tr><td>282</td><td>#288</td><td>add-0x8000 instruction linked to the half-up model</td></tr>
     <tr><td>283</td><td>#289</td><td>16-bit word view for the P repack</td></tr>
+    <tr><td>284</td><td>#290</td><td>control-flow census (19 labels, 11 jumps)</td></tr>
   </table>
 </section>
 
@@ -144,6 +145,7 @@
     <tr><td>All 64 DPAS operands are `:bf`</td><td><code>fmhaPrefill_dpas_bf16</code></td></tr>
     <tr><td>QK^T DPAS-only chain = 8 slabs per block</td><td><code>qk42_sum</code>, <code>qk50_sum</code>, <code>qk58_sum</code>, <code>qk66_sum</code></td></tr>
     <tr><td>PV DPAS-only chain = initial + slab sum (all 16 groups)</td><td><code>fmhaAtomRun_fixed_acc</code>, <code>pvGroup_sum_of_mem</code></td></tr>
+    <tr><td>Control flow: 19 labels, 11 jumps, all targets valid</td><td><code>fmhaJmp_targets_valid</code>, <code>fmhaLabels_nodup</code></td></tr>
     <tr><td>16-bit word view (`wordAt`/`setWord`) for the P repack</td><td><code>wordAt_setWord_same</code>, <code>wordAt_setWord_frame</code></td></tr>
     <tr><td>`add 0x8000` instruction = half-up rounding input</td><td><code>parseAdd8000</code>, <code>add8000_rounds</code></td></tr>
     <tr><td>P conversion is half-up (`add 0x8000` + high-half move)</td><td><code>bf16RoundHalfUp_tie_up</code>, <code>bf16RoundHalfUp_ne_rne_tie</code></td></tr>

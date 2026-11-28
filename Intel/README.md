@@ -2841,6 +2841,12 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 284: control-flow census
+
+`Intel/FmhaCfg.lean` records the prefill control flow: 19 labels, 11 `jmpi`
+(7 predicated, 4 unconditional), every jump target names a program label,
+and the labels are distinct.
+
 ## Stage 283: 16-bit word view
 
 `Intel/TlaWordView.lean` adds a word-granular view of the dword-addressed
@@ -4202,4 +4208,5 @@ lake build Intel
 280. Stage 280: high QK A bases.
 281. Stage 281: the P conversion is half-up, not RNE.
 282. Stage 282: the add-0x8000 instruction.
-283. Stage 283 (this PR): 16-bit word view.
+283. Stage 283: 16-bit word view.
+284. Stage 284 (this PR): control-flow census.
