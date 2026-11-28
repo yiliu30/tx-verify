@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 283: 16-bit word view
+
+`Intel/TlaWordView.lean` adds a word-granular view of the dword-addressed
+register file: `wordAt` and `setWord` (two 16-bit words per dword), with
+`wordAt_setWord_same` (read-after-write) and `wordAt_setWord_frame`
+(different-dword frame). This is the foundation for the P `:uw` repack; the
+exact mapping of the packing moves still needs hardware validation.
+
 ## Stage 282: the add-0x8000 instruction
 
 PC 1341 parses to `add8000`, `add8000_value` proves it computes
@@ -4193,4 +4201,5 @@ lake build Intel
 279. Stage 279: QK K-tile coverage.
 280. Stage 280: high QK A bases.
 281. Stage 281: the P conversion is half-up, not RNE.
-282. Stage 282 (this PR): the add-0x8000 instruction.
+282. Stage 282: the add-0x8000 instruction.
+283. Stage 283 (this PR): 16-bit word view.

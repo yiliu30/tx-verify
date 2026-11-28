@@ -589,6 +589,10 @@ KNOWN = {
     "IntelGpu.add8000_value": {"Classical.choice"},
     "IntelGpu.add8000_rounds": {"Classical.choice"},
     "IntelGpu.fmha_pmov_summary": {"Classical.choice"},
+    # Stage 283: 16-bit word view.
+    "IntelGpu.wordAt_setWord_same": {"Classical.choice"},
+    "IntelGpu.wordAt_setWord_frame": {"Classical.choice"},
+    "IntelGpu.fmha_wordview_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3050,6 +3054,9 @@ THEOREMS = [
     ("Intel.TlaBf16HalfUp", "IntelGpu.add8000_value"),
     ("Intel.TlaBf16HalfUp", "IntelGpu.add8000_rounds"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pmov_summary"),
+    ("Intel.TlaWordView", "IntelGpu.wordAt_setWord_same"),
+    ("Intel.TlaWordView", "IntelGpu.wordAt_setWord_frame"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_wordview_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),

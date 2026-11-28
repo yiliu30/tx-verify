@@ -12,6 +12,7 @@ public import Intel.MufuSamples
 public import Intel.TlaFmhaPhys
 public import Intel.TlaFmhaWindow
 public import Intel.TlaBf16HalfUp
+public import Intel.TlaWordView
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -253,6 +254,17 @@ def FmhaPMovSummary : Prop :=
 theorem fmha_pmov_summary : FmhaPMovSummary :=
   ⟨parseAdd8000, add8000_rounds⟩
 
+/-- The 16-bit word view used by the P packing moves. -/
+def FmhaWordViewSummary : Prop :=
+  (∀ (rf : RegFile) (r w : Nat) (v : Word), v &&& 0xFFFF = v →
+    wordAt (setWord rf r w v) r w = v) ∧
+  (∀ (rf : RegFile) (r w r' w' : Nat) (v : Word),
+    r' ≠ r ∨ w' / 2 ≠ w / 2 →
+    wordAt (setWord rf r w v) r' w' = wordAt rf r' w')
+
+theorem fmha_wordview_summary : FmhaWordViewSummary :=
+  ⟨wordAt_setWord_same, wordAt_setWord_frame⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -261,13 +273,13 @@ theorem fmha_prefill_summary :
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
-    FmhaPMovSummary :=
+    FmhaPMovSummary ∧ FmhaWordViewSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
-   fmha_pconvert_summary, fmha_pmov_summary⟩
+   fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary⟩
 
 end IntelGpu
