@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 312: the mad value chain
+
+`Intel/TlaPExpChainMad.lean` models the PC 1313 mad `r49 = -r4.7 * r49 +
+r9.2` and proves the value chain for its eight lanes: mad 1313, add 1387
+(`r40 <- r48`), repack 1393 into `r27`. Each mad-sourced A word is
+`((-rf(4,7) * rf(49,lane) + rf(9,2)) + 0x8000) >>> 16`. This completes the
+64 simple chains.
+
 ## Stage 311: simple-chain census
 
 `Intel/TlaPExpChainCensus.lean` computes the simple chains automatically:
@@ -4485,4 +4493,5 @@ lake build Intel
 308. Stage 308: parsed exp producers.
 309. Stage 309: the first exp -> add -> repack value chain.
 310. Stage 310: generic chain and instances.
-311. Stage 311 (this PR): simple-chain census.
+311. Stage 311: simple-chain census.
+312. Stage 312 (this PR): the mad value chain.

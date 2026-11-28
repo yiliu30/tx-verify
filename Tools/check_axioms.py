@@ -805,6 +805,10 @@ KNOWN = {
     "IntelGpu.simpleExpChain_value": {"Classical.choice"},
     "IntelGpu.simpleMadChainCount": {"Classical.choice"},
     "IntelGpu.fmha_pexpchaincensus_summary": {"Classical.choice"},
+    # Stage 312: mad value chain.
+    "IntelGpu.pMad1313_value": {"Classical.choice"},
+    "IntelGpu.mad1313_add1387_mov1393": {"Classical.choice"},
+    "IntelGpu.fmha_pexpchainmad_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3483,6 +3487,9 @@ THEOREMS = [
     ("Intel.TlaPExpChainCensus", "IntelGpu.simpleExpChain_value"),
     ("Intel.TlaPExpChainCensus", "IntelGpu.simpleMadChainCount"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pexpchaincensus_summary"),
+    ("Intel.TlaPExpChainMad", "IntelGpu.pMad1313_value"),
+    ("Intel.TlaPExpChainMad", "IntelGpu.mad1313_add1387_mov1393"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pexpchainmad_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
