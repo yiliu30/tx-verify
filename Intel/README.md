@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 302: Infinity and NaN edge cases
+
+`Intel/FmhaHalfUpSpecial.lean` records the special-value behavior of the
+half-up conversion. Infinities stay infinities; a NaN with surviving high
+payload and no carry stays a NaN (`bf16RoundHalfUp_nan_high`); a low-only
+payload is dropped to infinity (`bf16RoundHalfUp_nan_payload_lost`); and an
+all-ones payload can carry through the exponent and wrap
+(`bf16RoundHalfUp_nan_wrap`). Finite normal and subnormal inputs are stages
+298-301.
+
 ## Stage 301: the subnormal half-ulp bound
 
 `Intel/FmhaHalfUlpSub.lean` covers subnormal inputs. Their value is `2*m` at
@@ -4384,4 +4394,5 @@ lake build Intel
 298. Stage 298: the exponent-scaled half-ulp bound.
 299. Stage 299: the FP32 word behind the half-ulp bound.
 300. Stage 300: the machine `add 0x8000`.
-301. Stage 301 (this PR): the subnormal half-ulp bound.
+301. Stage 301: the subnormal half-ulp bound.
+302. Stage 302 (this PR): Infinity and NaN edge cases.

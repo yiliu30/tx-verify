@@ -30,6 +30,7 @@ public import Intel.FmhaHalfUlpBinade
 public import Intel.FmhaHalfUlpBits
 public import Intel.FmhaHalfUpAdd
 public import Intel.FmhaHalfUlpSub
+public import Intel.FmhaHalfUpSpecial
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -532,6 +533,21 @@ def FmhaHalfUlpSubSummary : Prop :=
 theorem fmha_halfulpsub_summary : FmhaHalfUlpSubSummary :=
   ⟨fp32SubScaled_halfUlp, bf16Subnormal_halfUlp, fp32SubScaled_zero⟩
 
+/-- Infinity and NaN edge cases of the half-up conversion. -/
+def FmhaHalfUpSpecialSummary : Prop :=
+  bf16RoundHalfUp 0x7F800000 = 0x7F80 ∧
+  bf16RoundHalfUp 0xFF800000 = 0xFF80 ∧
+  (∀ (x : Word), ((x >>> 23) &&& 0xFF) = 0xFF →
+    ((x >>> 16) &&& 0x7F) ≠ 0 → (x &&& 0x7FFFFF) < (0x7F8000 : Word) →
+    ((bf16RoundHalfUp x >>> 7) &&& 0xFF) = 0xFF ∧
+    (bf16RoundHalfUp x &&& 0x7F) ≠ 0) ∧
+  bf16RoundHalfUp 0x7F800001 = 0x7F80 ∧
+  bf16RoundHalfUp 0x7FFFFFFF = 0x8000
+
+theorem fmha_halfupspecial_summary : FmhaHalfUpSpecialSummary :=
+  ⟨bf16RoundHalfUp_posInf, bf16RoundHalfUp_negInf, bf16RoundHalfUp_nan_high,
+   bf16RoundHalfUp_nan_payload_lost, bf16RoundHalfUp_nan_wrap⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -546,7 +562,7 @@ theorem fmha_prefill_summary :
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
     FmhaWordPvSummary ∧ FmhaWordPvAllSummary ∧ FmhaWordHalfUpSummary ∧
     FmhaWordPv30Summary ∧ FmhaHalfUlpBinadeSummary ∧ FmhaHalfUlpBitsSummary ∧
-    FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary :=
+    FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary ∧ FmhaHalfUpSpecialSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -559,7 +575,8 @@ theorem fmha_prefill_summary :
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
    fmha_wordhalfup_summary, fmha_wordpv30_summary, fmha_halfulpbinade_summary,
-   fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary⟩
+   fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary,
+   fmha_halfupspecial_summary⟩
 
 
 end IntelGpu
