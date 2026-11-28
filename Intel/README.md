@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 295: every PV A window
+
+`Intel/TlaPRepackPvAll.lean` lifts the A-side bridge to all 32 PV atoms. Each
+atom uses an A base in 14/18/22/26, and its four-register window
+`base..base+3` lies in `r14..r29`, the part of the repack that survives the
+subsequent V load at `r30:16`. `readA16_pvDpas` and `physSlab_pvDpas` give
+the read and slab forms for every atom and row `m < 4`. The B split is 24
+atoms at V bases 38/46/54 above the repack and 8 at the loaded window 30.
+
 ## Stage 294: the first PV atom over the repacked window
 
 `Intel/TlaPRepackPv.lean` lifts the `readA16` bridge to a physical slab and
@@ -4310,4 +4319,5 @@ lake build Intel
 291. Stage 291: the P `:uw` repack window.
 292. Stage 292: dispatching the P `:uw` repack.
 293. Stage 293: the repacked window through the physical A reader.
-294. Stage 294 (this PR): the first PV atom over the repacked window.
+294. Stage 294: the first PV atom over the repacked window.
+295. Stage 295 (this PR): every PV A window.

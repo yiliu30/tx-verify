@@ -23,6 +23,7 @@ public import Intel.TlaPRepack
 public import Intel.TlaPRepackExec
 public import Intel.TlaPRepackA
 public import Intel.TlaPRepackPv
+public import Intel.TlaPRepackPvAll
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -416,6 +417,21 @@ def FmhaWordPvSummary : Prop :=
 theorem fmha_wordpv_summary : FmhaWordPvSummary :=
   ⟨pvFirst_head, physSlab_pRunReg, pvFirst_physSlab_table⟩
 
+/-- Every PV atom's four-register A window lies in the surviving repack
+window, and the B split is 24 above the block plus 8 at the loaded window. -/
+def FmhaWordPvAllSummary : Prop :=
+  (∀ d ∈ pvDpas, d.srcA = 14 ∨ d.srcA = 18 ∨ d.srcA = 22 ∨ d.srcA = 26) ∧
+  (∀ d ∈ pvDpas, ∀ m < 4, 14 ≤ d.srcA + m ∧ d.srcA + m ≤ 29) ∧
+  (∀ (rf : RegFile) (d : FmhaDpas) (m k : Nat), d ∈ pvDpas → m < 4 → k < 16 →
+    readA16 (pRunReg rf prefillPWordMoveList) d.srcA m k =
+      bf16Half (pRepackDword rf (8 * (d.srcA + m - 14) + k / 2)) k) ∧
+  (pvDpas.filter (fun d => 31 ≤ d.srcB)).length = 24 ∧
+  (pvDpas.filter (fun d => d.srcB = 30)).length = 8
+
+theorem fmha_wordpvall_summary : FmhaWordPvAllSummary :=
+  ⟨pvDpas_srcA_mem, pvDpas_A_in_window,
+   (fun rf d m k hd hm hk => readA16_pvDpas rf d hd m k hm hk), pvDpas_B_above, pvDpas_B30⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -428,7 +444,7 @@ theorem fmha_prefill_summary :
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
-    FmhaWordPvSummary :=
+    FmhaWordPvSummary ∧ FmhaWordPvAllSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -439,7 +455,7 @@ theorem fmha_prefill_summary :
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
-   fmha_wordaread_summary, fmha_wordpv_summary⟩
+   fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary⟩
 
 
 end IntelGpu
