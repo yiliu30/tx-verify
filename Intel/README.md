@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 320: causal LSE conformance
+
+The LSE example was patched with an `FMHAConfig<true, ...>` instantiation and
+causal verify calls. On the lab GPU, the full-kernel and sequence-parallel
+combined outputs match the causal reference at 256/512 (batch 1) and 256
+(batch 2). The host log-sum-exp reference is non-causal, so its check reports
+a large error and the process exits `Error Internal` on that single check.
+Recorded in `Tools/conformance/sycl_tla_fmha.md`. No Lean declarations
+change.
+
 ## Stage 319: the 16-lane views diverge
 
 `Intel/TlaGlobalViewDiverge.lean` proves that a 16-lane flat write is not
@@ -4557,4 +4567,5 @@ lake build Intel
 316. Stage 316: spill/reload provenance of the eight load words.
 317. Stage 317: global register-view layer.
 318. Stage 318: short-window flat/global bridge.
-319. Stage 319 (this PR): the 16-lane views diverge.
+319. Stage 319: the 16-lane views diverge.
+320. Stage 320 (this PR): causal LSE conformance.
