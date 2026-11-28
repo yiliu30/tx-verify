@@ -2841,6 +2841,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 326: mixed PV groups
+
+`Intel/TlaFmhaPvMixed.lean` covers the eight PV accumulator groups that mix
+one atom above the repack (`r46`) with one atom over the restored V window
+(`r30`): 74, 82, 106, 114, 138, 146, 170 and 178. `vOverlay` models the V
+load on top of the repacked P state; `pvMixedTwo_sum` gives the accumulator
+as the initial block plus one repacked slab and one constant-128 slab, and
+`pvMixedAll_sum` instantiates it for all eight groups. The same
+decomposition with the A slab written as the repack dwords is
+`pvMixedTwo_sum_repacked`.
+
 ## Stage 325: the eight B=30 atoms in the V state
 
 `Intel/TlaFmhaPvB30.lean` evaluates the B side of the eight B=30 PV atoms in
@@ -4610,4 +4621,5 @@ lake build Intel
 322. Stage 322: a physical PV group over the repacked A window.
 323. Stage 323: generic PV group over the repacked A window.
 324. Stage 324: all B-above PV groups.
-325. Stage 325 (this PR): the eight B=30 atoms in the V state.
+325. Stage 325: the eight B=30 atoms in the V state.
+326. Stage 326 (this PR): mixed PV groups.
