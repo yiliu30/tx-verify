@@ -21,6 +21,7 @@ public import Intel.FmhaLoopCounter
 public import Intel.TlaJoin
 public import Intel.TlaPRepack
 public import Intel.TlaPRepackExec
+public import Intel.TlaPRepackA
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -355,7 +356,7 @@ theorem fmha_join_summary : FmhaJoinSummary :=
 DPAS A bases it feeds. -/
 def FmhaWordRepackSummary : Prop :=
   prefillPWordMoves.length = 16 ∧ lsePWordMoves.length = 16 ∧
-  (∀ (st : WordState) (i : Nat), i < 256 →
+  (∀ (st : WordState) (i : Nat), i < 272 →
     pRun st prefillPWordMoveList (14 * 16 + i) = st (prefillPvATrace.getD i 0)) ∧
   prefillPvATrace.all pvASourceOK = true ∧
   pvDpas.all (fun d => d.srcA = 14 || d.srcA = 18 || d.srcA = 22 || d.srcA = 26) = true
@@ -369,7 +370,7 @@ theorem fmha_wordrepack_summary : FmhaWordRepackSummary :=
 def FmhaWordExecSummary : Prop :=
   (∀ (m : TlaFullMachine),
     (runFmha m prefillPWordInstrs).state.regs = pRunReg m.state.regs prefillPWordMoveList) ∧
-  (∀ (m : TlaFullMachine) (i : Nat), i < 256 →
+  (∀ (m : TlaFullMachine) (i : Nat), i < 272 →
     gWordAt (runFmha m prefillPWordInstrs).state.regs (14 * 16 + i) =
       gWordAt m.state.regs (prefillPvATrace.getD i 0)) ∧
   (∀ (i : TlaInstr) (wm : PWordMove),
@@ -377,6 +378,21 @@ def FmhaWordExecSummary : Prop :=
 
 theorem fmha_wordexec_summary : FmhaWordExecSummary :=
   ⟨runFmha_prefillPWord, runFmha_prefillPvA, classifyOp_wordMov⟩
+
+/-- The repacked dwords read through the physical A layout. -/
+def FmhaWordAReadSummary : Prop :=
+  (∀ (rf : RegFile) (d : Nat), d < 136 →
+    pRepackDword rf d =
+      packBf16Words (gWordAt rf (prefillPvATrace.getD (2 * d) 0))
+        (gWordAt rf (prefillPvATrace.getD (2 * d + 1) 0))) ∧
+  (∀ (rf : RegFile) (b m k : Nat), 14 ≤ b + m → b + m ≤ 30 → k < 16 →
+    readA16 (pRunReg rf prefillPWordMoveList) b m k =
+      bf16Half (pRepackDword rf (8 * (b + m - 14) + k / 2)) k) ∧
+  (([14, 18, 22].all (fun b => (List.range 8).all (fun m => b + m ≤ 30)) &&
+    (List.range 5).all (fun m => 26 + m ≤ 30)) = true)
+
+theorem fmha_wordaread_summary : FmhaWordAReadSummary :=
+  ⟨pRepackDword_eq, readA16_pRunReg, pvA_rows_in_window⟩
 
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
@@ -389,7 +405,7 @@ theorem fmha_prefill_summary :
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
-    FmhaWordRepackSummary ∧ FmhaWordExecSummary :=
+    FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -399,7 +415,8 @@ theorem fmha_prefill_summary :
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
-   fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary⟩
+   fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
+   fmha_wordaread_summary⟩
 
 
 end IntelGpu

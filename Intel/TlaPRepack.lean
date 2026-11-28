@@ -21,7 +21,7 @@ instructions between the half-up additions and the PV DPAS phase. The
 decoder, the word-indexed state and the register-file step live in
 `Intel/TlaWordMove.lean`. This module records the dump-specific census
 (prefill PCs 1361-1399, LSE 1323-1351) and computes the exact window mapping
-of the sixteen-move prefill block: the final contents of `r14..r29`, the four
+of the sixteen-move prefill block: the final contents of `r14..r30`, the four
 DPAS A operands of the PV phase, are a machine-checked table of source words.
 Every entry of that table is an odd word (a high half) of a rounded register.
 -/
@@ -90,7 +90,7 @@ theorem lsePWordMovePcs_eq :
        1348, 1349, 1350, 1351] := by
   decide
 
-/-- The exact source word of every word of the final A window `r14..r29`
+/-- The exact source word of every word of the final A window `r14..r30`
 after the sixteen prefill moves. -/
 def prefillPvATrace : List Nat := [
   0x0147, 0x014f, 0x0157, 0x015f, 0x009f, 0x00af, 0x0137, 0x013f,
@@ -124,26 +124,28 @@ def prefillPvATrace : List Nat := [
   0x02a1, 0x02a3, 0x02a5, 0x02a7, 0x02a9, 0x02ab, 0x02ad, 0x02af,
   0x02b1, 0x02b3, 0x02b5, 0x02b7, 0x02b9, 0x02bb, 0x02bd, 0x02bf,
   0x00a7, 0x00af, 0x00b7, 0x00bf, 0x0077, 0x007f, 0x0087, 0x008f,
-  0x0171, 0x0173, 0x0175, 0x0177, 0x0179, 0x017b, 0x017d, 0x017f]
+  0x0171, 0x0173, 0x0175, 0x0177, 0x0179, 0x017b, 0x017d, 0x017f,
+  0x0143, 0x0147, 0x014b, 0x014f, 0x0153, 0x0157, 0x015b, 0x015f,
+  0x0097, 0x009f, 0x00a7, 0x00af, 0x0133, 0x0137, 0x013b, 0x013f]
 
 set_option maxRecDepth 1000000 in
-theorem prefillPvATrace_length : prefillPvATrace.length = 256 := by
+theorem prefillPvATrace_length : prefillPvATrace.length = 272 := by
   decide
 
 set_option maxRecDepth 1000000 in
 /-- The sixteen prefill moves map the final A window exactly to the table. -/
 theorem prefillPvATrace_eq :
-    (List.range 256).map (fun i => pTrace prefillPWordMoveList (14 * 16 + i)) =
+    (List.range 272).map (fun i => pTrace prefillPWordMoveList (14 * 16 + i)) =
       prefillPvATrace := by
   decide
 
-theorem prefillPvATrace_getD (i : Nat) (hi : i < 256) :
+theorem prefillPvATrace_getD (i : Nat) (hi : i < 272) :
     pTrace prefillPWordMoveList (14 * 16 + i) = prefillPvATrace.getD i 0 := by
   have h := congrArg (fun xs => xs.getD i 0) prefillPvATrace_eq
   simpa [List.getD, hi] using h
 
 /-- Every word of the final A window comes from the traced source word. -/
-theorem pRun_prefillPvA (st : WordState) (i : Nat) (hi : i < 256) :
+theorem pRun_prefillPvA (st : WordState) (i : Nat) (hi : i < 272) :
     pRun st prefillPWordMoveList (14 * 16 + i) = st (prefillPvATrace.getD i 0) := by
   rw [pRun_read, prefillPvATrace_getD i hi]
 
@@ -153,7 +155,7 @@ def pvASourceOK (g : Nat) : Bool :=
   decide (g % 2 = 1) && decide (30 ≤ g / 16) && decide (g / 16 ≤ 44)
 
 set_option maxRecDepth 1000000 in
-/-- All 256 A-window words are high halves of rounded registers. -/
+/-- All 272 A-window words are high halves of rounded registers. -/
 theorem prefillPvATrace_rounded :
     prefillPvATrace.all pvASourceOK = true := by
   decide
@@ -161,7 +163,7 @@ theorem prefillPvATrace_rounded :
 set_option maxRecDepth 1000000 in
 /-- Every register of the A window is written by some move of the block. -/
 theorem prefillPvA_covered :
-    (List.range 16).all (fun k =>
+    (List.range 17).all (fun k =>
       prefillPWordMoveList.any (fun m => m.dst ≤ 14 + k && 14 + k ≤ m.dst + 1)) = true := by
   decide
 

@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 293: the repacked window through the physical A reader
+
+`Intel/TlaPRepackA.lean` extends the trace table to `r14..r30` (272 words,
+136 dwords). `pRepackDword_eq` proves every destination dword is the packed
+pair of its two traced source words, and `readA16_pRunReg`/`_table`
+specialize the physical A read `A(m,k) = half k%2 of rf (base+m) (k/2)` to
+the table whenever the row register is inside the written window. Bases
+14/18/22 cover all eight rows; base 26 covers rows 0..4 (`r26..r30`), so rows
+31..33 of that operand remain outside this block.
+
 ## Stage 292: dispatching the P `:uw` repack
 
 `Intel/TlaWordMove.lean` gives the register-file step of a `(32|M0)` word
@@ -4288,4 +4298,5 @@ lake build Intel
 289. Stage 289: half-ulp core bound.
 290. Stage 290: `join` reconvergence.
 291. Stage 291: the P `:uw` repack window.
-292. Stage 292 (this PR): dispatching the P `:uw` repack.
+292. Stage 292: dispatching the P `:uw` repack.
+293. Stage 293 (this PR): the repacked window through the physical A reader.
