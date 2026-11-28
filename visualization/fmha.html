@@ -134,6 +134,7 @@
     <tr><td>295</td><td>#301</td><td>all 32 PV A windows inside the repack</td></tr>
     <tr><td>296</td><td>#302</td><td>half-up add provenance of every repack source</td></tr>
     <tr><td>297</td><td>#303</td><td>loaded V window at <code>r30</code></td></tr>
+    <tr><td>298</td><td>#304</td><td>exponent-scaled half-ulp bound and binade carry</td></tr>
   </table>
 </section>
 
@@ -167,6 +168,7 @@
     <tr><td>All PV atoms: four-register A windows inside <code>r14..r29</code></td><td><code>pvDpas_A_in_window</code>, <code>readA16_pvDpas</code>, <code>physSlab_pvDpas</code></td></tr>
     <tr><td>Every repack source register is covered by a half-up add window</td><td><code>prefillPvATrace_halfUp</code>, <code>prefillHalfUpAdds_length</code></td></tr>
     <tr><td>B=30 atoms read the V window restored at PC 1402</td><td><code>pv_vload30_values</code>, <code>pv_vload30_survives</code>, <code>pvDpas_B30_V</code></td></tr>
+    <tr><td>Scaled half-ulp bound at <code>2^(E+15)</code>, plus the carry binade</td><td><code>fp32Scaled_halfUlp</code>, <code>fp32Scaled_carry</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

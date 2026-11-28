@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 298: the exponent-scaled half-ulp bound
+
+`Intel/FmhaHalfUlpBinade.lean` represents a normalized FP32 value exactly as
+`m * 2^(E-150)` with a 24-bit significand and biased exponent; `fp32Scaled`
+is the value scaled by `2^150`. `fp32Scaled_halfUlp` proves the two-sided
+bound at `2^(E+15)` (half a BF16 ulp) for both signs, and `fp32Scaled_carry`
+shows that a rounded `2^24` is within the larger half ulp `2^(E+16)` of the
+next binade. Extracting `(m, E)` from the FP32 word is the remaining
+bit-level bridge.
+
 ## Stage 297: the loaded V window at `r30`
 
 The repack writes `r30` (the move based at 29 covers `r29` and `r30`), but
@@ -4342,4 +4352,5 @@ lake build Intel
 294. Stage 294: the first PV atom over the repacked window.
 295. Stage 295: every PV A window.
 296. Stage 296: half-up provenance of the repack sources.
-297. Stage 297 (this PR): the loaded V window at `r30`.
+297. Stage 297: the loaded V window at `r30`.
+298. Stage 298 (this PR): the exponent-scaled half-ulp bound.
