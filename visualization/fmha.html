@@ -139,6 +139,7 @@
     <tr><td>300</td><td>#306</td><td>machine <code>add 0x8000</code> and high-half bound</td></tr>
     <tr><td>301</td><td>#307</td><td>subnormal half-ulp bound</td></tr>
     <tr><td>302</td><td>#308</td><td>Infinity and NaN edge cases</td></tr>
+    <tr><td>303</td><td>#309</td><td>last-writer provenance of the P window</td></tr>
   </table>
 </section>
 
@@ -177,6 +178,7 @@
     <tr><td>Machine <code>add 0x8000</code> high half is <code>bf16RoundHalfUp</code></td><td><code>add8000_step_value</code>, <code>add8000_high_eq</code>, <code>add8000_high_bound</code></td></tr>
     <tr><td>Subnormal inputs: error at most <code>2^16</code> scaled units</td><td><code>fp32SubScaled_halfUlp</code>, <code>bf16Subnormal_halfUlp</code></td></tr>
     <tr><td>Inf stays Inf; NaN payload/carry edge cases characterized</td><td><code>bf16RoundHalfUp_posInf</code>, <code>bf16RoundHalfUp_nan_high</code>, <code>bf16RoundHalfUp_nan_wrap</code></td></tr>
+    <tr><td>264/272 P-window words are half-up results; 8 are the PC 1367 load</td><td><code>prefillA_prov</code>, <code>prefillAProv_addHigh_count</code>, <code>prefillA_other_positions</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>
