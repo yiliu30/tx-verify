@@ -4,7 +4,7 @@ Status: proposal for stages 247+. The GEMM stack (stages 174–245) is merged
 on `main`; this document scopes the next kernel family: the SYCL-TLA FMHA
 prefill (`XeFMHAFwdKernel`, BF16, head dim 128). Stages 247 and 248 are
 merged (PRs #251, #252, #254, #255, #256, #257, #258, #259, #260, #261,
-#262, #263, #265, #266, #267, #268, #269, #270, #271, #272, #273, #274, #275, #276, #277, #278, #279, #280, #281, #282, #283, #284, #285, #286, #287, #288, #289, #290, #291, #292, #293, #294, #295, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #309, #310, #311, #312, #313, #314, #315, #316, #317, #318, #319); decoding and execution are total,
+#262, #263, #265, #266, #267, #268, #269, #270, #271, #272, #273, #274, #275, #276, #277, #278, #279, #280, #281, #282, #283, #284, #285, #286, #287, #288, #289, #290, #291, #292, #293, #294, #295, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #309, #310, #311, #312, #313, #314, #315, #316, #317, #318, #319, #320); decoding and execution are total,
 and the MUFU contract, softmax pipeline, causal mask, DPAS atoms, QK/PV
 chains, RNE conversion, epilogue ratio and pipeline order are proved. The
 remaining gaps are listed in section 8.
@@ -170,7 +170,7 @@ hardware samples recorded with the dump provenance.
 ## 6. Proposed stages
 
 Each stage is one stacked PR with `lake build Intel` and the full axiom audit.
-Stages 247-313 are merged (PRs #251, #252, #254, #255, #256, #257, #258, #259, #260, #261, #262, #263, #265, #266, #267, #268, #269, #270, #271, #272, #273, #274, #275, #276, #277, #278, #279, #280, #281, #282, #283, #284, #285, #286, #287, #288, #289, #290, #291, #292, #293, #294, #295, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #309, #310, #311, #312, #313, #314, #315, #316, #317, #318, #319).
+Stages 247-314 are merged (PRs #251, #252, #254, #255, #256, #257, #258, #259, #260, #261, #262, #263, #265, #266, #267, #268, #269, #270, #271, #272, #273, #274, #275, #276, #277, #278, #279, #280, #281, #282, #283, #284, #285, #286, #287, #288, #289, #290, #291, #292, #293, #294, #295, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #309, #310, #311, #312, #313, #314, #315, #316, #317, #318, #319, #320).
 
 | Stage | Deliverable | Acceptance |
 | --- | --- | --- |
@@ -206,31 +206,44 @@ Stages 247-313 are merged (PRs #251, #252, #254, #255, #256, #257, #258, #259, #
   512/1024 context and causal/non-causal after the core composition.
 
 
-## 8. Status after stage 258 and remaining gaps
+## 8. Status after stage 313 and remaining gaps
 
-Proved on the imported dump: total decoding (1965/1965), the `sel`/`cmp`/
-`not`/`bfn`/`sync.allwr`/`math` step semantics, the MUFU contract, row
-softmax normalisation, the online-softmax fold invariant, the causal
-contribution set, the 64 DPAS atoms with null/aliased second accumulators,
-the fixed-accumulator PV chain and the epilogue ratio.
+Proved on the imported dumps: total decoding (prefill 1965/1965, LSE
+2694/2694) and execution, the MUFU contract with hardware samples, the
+softmax pipeline (row max, weights, online fold, causal contribution set),
+the 64 DPAS atoms, the QK/PV chains and physical BF16 layout, the epilogue
+ratio, and the full control-flow/loop structure.
+
+The P conversion is half-up (`add 0x8000` + high-half move, not RNE), with
+the 24-bit significand core, the exponent-scaled bound, the next-binade
+carry, the FP32 word-level extraction, the subnormal bound, and the
+Inf/NaN edge cases.
+
+The P repack is verified through the word level: the 16 `:uw` moves, the
+272-word `r14..r30` map, the `.wordMov` dispatcher class, the `readA16`
+bridge, all 32 PV A windows, the V-window split, the last-writer
+provenance (264 `addHigh` + 8 load words), and the add-depth census
+(182 depth-1, 50 depth-2, 32 depth-3). The producer chain is 82 earlier
+adds, 174 exp outputs and 8 mad outputs; all 64 simple chains (56 exp +
+8 mad) have value forms.
 
 Still open:
 
-- **QK^T chain composition**: the DPAS-only chain is done in stage 259
-  (`TlaFmhaQk`); each of the four blocks is its initial value plus eight
-  slabs. The real schedule reloads A/B between short groups, so the
-  program-level composition with the loads is still open.
-- **RNE P→BF16**: the packing views exist, but the rounding conversion from
-  FP32 softmax values to BF16 is not modelled yet.
-- **LSE variant**: the imported dump is the non-LSE prefill; the LSE build
-  adds 8 `math.log` instructions and needs a `log` model plus the `log2(l)`
-  epilogue.
-- **Per-op MUFU samples**: closed in stage 271. The 2^20-point lab-GPU
-  sweep gives max relative errors `1.98e-07` (exp), `1.15e-07` (inv) and
-  `7.66e-08` (log), recorded in `Intel/MufuSamples.lean`.
-- **Plain runner**: its `--verify=1` path is broken on the lab host
-  (`kErrorInternal`, zero reference); the LSE runner is the pinned harness.
-- **Shapes and variants**: LSE hardware conformance now covers 256/512/1024,
-  batch 2 and 2 Q/KV heads (stage 272). Causal needs an independent host
-  reference (the LSE example rejects `--is_causal`; the plain reference is
-  broken). Varlen, paged KV, FP8/MXFP, GQA/MQA and decode remain out of scope.
+- **Longer P chains**: the 50 depth-2 and 32 depth-3 A words need their
+  multi-move/multi-add lane offsets composed; the 8 PC 1367 load words
+  remain opaque.
+- **Register-view bridge**: the ALU/math steps use a flat per-window view
+  while the repack uses the global `(register, dword)` view; the two are
+  kept separate and need a formal bridge.
+- **Plain runner**: its `--verify=1` path is broken (`kErrorInternal`,
+  zero reference); the causal runner also fails at the kernel launch on
+  128/256/512, both schedulers.
+- **Scheduler mapping**: the workgroup-to-tile map that fixes the exact
+  loop iteration count is not modelled.
+- **Hardware depth**: LSE conformance covers 256/512/1024, batch 2 and two
+  heads; a register-level dump of the repack block is still the direct
+  validation target.
+- **Out of scope**: varlen, paged KV, FP8/MXFP, GQA/MQA and decode.
+
+Gates at stage 313: `lake build Intel` 253 jobs; audit 2684 theorems /
+932 documented exceptions.

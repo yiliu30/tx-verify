@@ -34,7 +34,7 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (253 jobs) and `Tools/check_axioms.py --all`
-  (2684 theorems, 932 documented exceptions at stage 313).
+  (2684 theorems, 932 documented exceptions at stage 314).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -336,6 +336,7 @@ from `Classical.choose` in the racing-store model.
 | 311 | #317 | simple-chain census |
 | 312 | #318 | mad value chain |
 | 313 | #319 | add-depth census |
+| 314 | #320 | consolidated status |
 
-The stack is intentionally one PR per stage (#64-#319), as requested. The
+The stack is intentionally one PR per stage (#64-#320), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
