@@ -46,6 +46,7 @@ public import Intel.TlaPExpChain2
 public import Intel.TlaPRepackSpill
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
+public import Intel.TlaGlobalViewDiverge
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -824,6 +825,14 @@ theorem fmha_globalviewflat_summary : FmhaGlobalViewFlatSummary :=
   ⟨flatWrite_read, flatWrite_frame, flatWrite_eq_gWrite_of_le8,
    flatRead_eq_gRead_of_lt8⟩
 
+/-- The 16-lane flat and global writers genuinely diverge. -/
+def FmhaGlobalViewDivergeSummary : Prop :=
+  flatWrite (fun _ _ => 0) 0 16 (fun lane => if lane = 8 then 1 else 0) ≠
+    gWrite (fun _ _ => 0) 0 16 (fun lane => if lane = 8 then 1 else 0)
+
+theorem fmha_globalviewdiverge_summary : FmhaGlobalViewDivergeSummary :=
+  flatWrite_ne_gWrite_16
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -844,7 +853,8 @@ theorem fmha_prefill_summary :
     FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary ∧
     FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary ∧ FmhaPExpChainCensusSummary ∧
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
-    FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary :=
+    FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary ∧
+    FmhaGlobalViewDivergeSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -863,7 +873,7 @@ theorem fmha_prefill_summary :
    fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary,
    fmha_pexpchainall_summary, fmha_pexpchaincensus_summary, fmha_pexpchainmad_summary,
    fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
-   fmha_globalview_summary, fmha_globalviewflat_summary⟩
+   fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary⟩
 
 
 end IntelGpu
