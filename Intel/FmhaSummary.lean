@@ -224,6 +224,15 @@ def FmhaQkBSummary : Prop :=
 theorem fmha_qkb_summary : FmhaQkBSummary :=
   ⟨parseLoad1034, parseLoad1065, parseLoad1078⟩
 
+/-- The prologue 16-register Q/K loads at PCs 125/132/139. -/
+def FmhaQkAHighSummary : Prop :=
+  (fmhaParsedAt 125).bind parseTlaBlock2dPlain = some load161 ∧
+  (fmhaParsedAt 132).bind parseTlaBlock2dPlain = some load168 ∧
+  (fmhaParsedAt 139).bind parseTlaBlock2dPlain = some load175
+
+theorem fmha_qkah_summary : FmhaQkAHighSummary :=
+  ⟨parseLoad161, parseLoad168, parseLoad175⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -231,12 +240,12 @@ theorem fmha_prefill_summary :
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
-    FmhaQkBSummary :=
+    FmhaQkBSummary ∧ FmhaQkAHighSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
-   fmha_aload_summary, fmha_qkb_summary⟩
+   fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary⟩
 
 end IntelGpu

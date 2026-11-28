@@ -260,6 +260,40 @@ theorem readA16_writeWindow_sub (rf : RegFile) (baseA b : Nat) (e : Exec) (f : N
   unfold readA16 writeWindow
   simp [hidx, ha]
 
+/-- A 16-register load feeds either 8-row A base inside the window
+(`b = base` or `b = base + 8`). -/
+theorem readA16_writeWindow16_sub (rf : RegFile) (base b : Nat) (e : Exec) (f : Nat → Word)
+    (m k : Nat) (hm0 : base ≤ b) (hm1 : b + 8 ≤ base + 16) (hm : m < 8) (hk : k < 16)
+    (ha : e.elementActive ((b - base + m) * 8 + k / 2) = true) :
+    readA16 (writeWindow rf ⟨base, 16⟩ e f) b m k =
+      bf16Half (f ((b - base + m) * 8 + k / 2)) k := by
+  have hk8 : k / 2 < 8 := by omega
+  have hb' : b - base + m < 16 := by omega
+  have hdiv : ((b - base + m) * 8 + k / 2) / 8 = b - base + m := by
+    rw [Nat.add_comm, Nat.mul_comm (b - base + m) 8]
+    rw [Nat.add_mul_div_left (k / 2) (b - base + m) (y := 8) (by decide : 0 < 8),
+      Nat.div_eq_of_lt hk8]
+    omega
+  have hmod : ((b - base + m) * 8 + k / 2) % 8 = k / 2 := by
+    rw [Nat.add_comm, Nat.mul_comm (b - base + m) 8]
+    rw [Nat.add_mul_mod_self_left (k / 2) 8 (b - base + m), Nat.mod_eq_of_lt hk8]
+  have hi : (b - base + m) * 8 + k / 2 < (⟨base, 16⟩ : TlaWindow).lanes := by
+    show (b - base + m) * 8 + k / 2 < 128
+    omega
+  have hidx := TlaWindow.index_lane (⟨base, 16⟩ : TlaWindow) ((b - base + m) * 8 + k / 2) hi
+  have hb : base + (b - base) = b := Nat.add_sub_of_le hm0
+  have hb'eq : base + (b - base + m) = b + m := by
+    rw [← Nat.add_assoc, hb]
+  have hreg : (⟨base, 16⟩ : TlaWindow).laneReg ((b - base + m) * 8 + k / 2) = b + m := by
+    unfold TlaWindow.laneReg
+    rw [hdiv]
+    exact hb'eq
+  have helm : (⟨base, 16⟩ : TlaWindow).laneElem ((b - base + m) * 8 + k / 2) = k / 2 := by
+    unfold TlaWindow.laneElem; rw [hmod]
+  rw [hreg, helm] at hidx
+  unfold readA16 writeWindow
+  simp [hidx, ha]
+
 /-- An 8-register load covers a full physical B tile. -/
 theorem readB16_writeWindow8 (rf : RegFile) (base : Nat) (e : Exec) (f : Nat → Word)
     (k n : Nat) (hn : n < 8) (hk : k < 16)
@@ -285,6 +319,114 @@ theorem readB16_writeWindow8 (rf : RegFile) (base : Nat) (e : Exec) (f : Nat →
   rw [hreg, helm] at hidx
   unfold readB16 writeWindow
   simp [hidx, ha]
+
+/-- The prologue Q/K load at PC 161 (`r234:16`). -/
+def load161 : TlaBlock2d :=
+  ⟨"load_block2d.ugm.d16.a64", ⟨128, 0, true⟩, "r234:16", "[r26:1]"⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseLoad161 :
+    (fmhaParsedAt 125).bind parseTlaBlock2dPlain = some load161 := by decide
+
+/-- The prologue Q/K load at PC 168 (`r218:16`). -/
+def load168 : TlaBlock2d :=
+  ⟨"load_block2d.ugm.d16.a64", ⟨128, 0, true⟩, "r218:16", "[r26:1]"⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseLoad168 :
+    (fmhaParsedAt 132).bind parseTlaBlock2dPlain = some load168 := by decide
+
+/-- The prologue Q/K load at PC 175 (`r202:16`). -/
+def load175 : TlaBlock2d :=
+  ⟨"load_block2d.ugm.d16.a64", ⟨128, 0, true⟩, "r202:16", "[r26:1]"⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseLoad175 :
+    (fmhaParsedAt 139).bind parseTlaBlock2dPlain = some load175 := by decide
+
+theorem load175_feeds_A202 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨202, 16⟩ load175 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load175.addr = some a)
+    (m k : Nat) (hm : m < 8) (hk : k < 16)
+    (ha : load175.exec.elementActive (m * 8 + k / 2) = true) :
+    readA16 p.1.regs 202 m k =
+      bf16Half (mem.loadTile (a.effAddr st bti) (m * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  simpa using readA16_writeWindow16_sub st.regs 202 202 load175.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) m k (by decide) (by decide) hm hk (by simpa using ha)
+
+theorem load175_feeds_A210 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨202, 16⟩ load175 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load175.addr = some a)
+    (m k : Nat) (hm : m < 8) (hk : k < 16)
+    (ha : load175.exec.elementActive ((8 + m) * 8 + k / 2) = true) :
+    readA16 p.1.regs 210 m k =
+      bf16Half (mem.loadTile (a.effAddr st bti) ((8 + m) * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  simpa using readA16_writeWindow16_sub st.regs 202 210 load175.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) m k (by decide) (by decide) hm hk (by simpa using ha)
+
+theorem load168_feeds_A218 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨218, 16⟩ load168 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load168.addr = some a)
+    (m k : Nat) (hm : m < 8) (hk : k < 16)
+    (ha : load168.exec.elementActive (m * 8 + k / 2) = true) :
+    readA16 p.1.regs 218 m k =
+      bf16Half (mem.loadTile (a.effAddr st bti) (m * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  simpa using readA16_writeWindow16_sub st.regs 218 218 load168.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) m k (by decide) (by decide) hm hk (by simpa using ha)
+
+theorem load168_feeds_A226 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨218, 16⟩ load168 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load168.addr = some a)
+    (m k : Nat) (hm : m < 8) (hk : k < 16)
+    (ha : load168.exec.elementActive ((8 + m) * 8 + k / 2) = true) :
+    readA16 p.1.regs 226 m k =
+      bf16Half (mem.loadTile (a.effAddr st bti) ((8 + m) * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  simpa using readA16_writeWindow16_sub st.regs 218 226 load168.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) m k (by decide) (by decide) hm hk (by simpa using ha)
+
+theorem load161_feeds_A234 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨234, 16⟩ load161 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load161.addr = some a)
+    (m k : Nat) (hm : m < 8) (hk : k < 16)
+    (ha : load161.exec.elementActive (m * 8 + k / 2) = true) :
+    readA16 p.1.regs 234 m k =
+      bf16Half (mem.loadTile (a.effAddr st bti) (m * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  simpa using readA16_writeWindow16_sub st.regs 234 234 load161.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) m k (by decide) (by decide) hm hk (by simpa using ha)
+
+theorem load161_feeds_A242 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨234, 16⟩ load161 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load161.addr = some a)
+    (m k : Nat) (hm : m < 8) (hk : k < 16)
+    (ha : load161.exec.elementActive ((8 + m) * 8 + k / 2) = true) :
+    readA16 p.1.regs 242 m k =
+      bf16Half (mem.loadTile (a.effAddr st bti) ((8 + m) * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  simpa using readA16_writeWindow16_sub st.regs 234 242 load161.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) m k (by decide) (by decide) hm hk (by simpa using ha)
 
 /-- The QK K load at PC 1034 (`r10:8`). -/
 def load1034 : TlaBlock2d :=
