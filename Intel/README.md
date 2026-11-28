@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 294: the first PV atom over the repacked window
+
+`Intel/TlaPRepackPv.lean` lifts the `readA16` bridge to a physical slab and
+instantiates it at the first PV atom of the prefill dump, `r98 r54 r22` (PC
+1492; `pvFirst_head`). `physSlab_pRunReg` reads A from the repacked dwords
+whenever the row is in `r14..r30` and B above the block; the repack writes at
+most `r30`, so `readB16_pRunReg_frame` leaves the V window at `r54` intact.
+`pvFirst_physSlab_table` gives the atom's A slab directly in terms of the
+packed table words.
+
 ## Stage 293: the repacked window through the physical A reader
 
 `Intel/TlaPRepackA.lean` extends the trace table to `r14..r30` (272 words,
@@ -4299,4 +4309,5 @@ lake build Intel
 290. Stage 290: `join` reconvergence.
 291. Stage 291: the P `:uw` repack window.
 292. Stage 292: dispatching the P `:uw` repack.
-293. Stage 293 (this PR): the repacked window through the physical A reader.
+293. Stage 293: the repacked window through the physical A reader.
+294. Stage 294 (this PR): the first PV atom over the repacked window.
