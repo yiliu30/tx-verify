@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 281: the P conversion is half-up, not RNE
+
+The dump converts P with `add r38.0<1>:ud r37.0<1;1,0>:ud 0x8000:uw` followed
+by a strided `:uw` move that keeps the high halves, i.e.
+`(w + 0x8000) >>> 16`. This is round-half-up; `bf16RoundHalfUp` models it and
+`bf16RoundHalfUp_ne_rne_tie` shows the tie case differs from the RNE model
+of stages 260/265 (which stays as the correctly-rounded reference).
+
 ## Stage 280: high QK A bases
 
 The prologue 16-register loads at PCs 125/132/139 (`r234`/`r218`/`r202`)
@@ -4176,4 +4184,5 @@ lake build Intel
 277. Stage 277: concrete V dataflow.
 278. Stage 278: Q-side A-row feeds.
 279. Stage 279: QK K-tile coverage.
-280. Stage 280 (this PR): high QK A bases.
+280. Stage 280: high QK A bases.
+281. Stage 281 (this PR): the P conversion is half-up, not RNE.
