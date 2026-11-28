@@ -627,6 +627,10 @@ KNOWN = {
     "IntelGpu.fmhaLoopBound_value": {"Classical.choice"},
     "IntelGpu.fmhaLoopExit_counter": {"Classical.choice"},
     "IntelGpu.fmha_loopcounter_summary": {"Classical.choice"},
+    # Stage 288: loop initial counter.
+    "IntelGpu.parseFmhaLoopInit": {"Classical.choice"},
+    "IntelGpu.fmhaLoopInit_value": {"Classical.choice"},
+    "IntelGpu.fmha_loopinit_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3121,6 +3125,9 @@ THEOREMS = [
     ("Intel.FmhaLoopCounter", "IntelGpu.fmhaLoopBound_value"),
     ("Intel.FmhaLoopCounter", "IntelGpu.fmhaLoopExit_counter"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_loopcounter_summary"),
+    ("Intel.FmhaLoopCounter", "IntelGpu.parseFmhaLoopInit"),
+    ("Intel.FmhaLoopCounter", "IntelGpu.fmhaLoopInit_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_loopinit_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),

@@ -124,6 +124,7 @@
     <tr><td>285</td><td>#291</td><td>KV-tile loop structure (1684 &rarr; 959)</td></tr>
     <tr><td>286</td><td>#292</td><td>loop tail: exit iff the bound is reached</td></tr>
     <tr><td>287</td><td>#293</td><td>loop counter/bound in terms of seq_kv</td></tr>
+    <tr><td>288</td><td>#294</td><td>initial tile counter from the prologue</td></tr>
   </table>
 </section>
 
@@ -148,6 +149,7 @@
     <tr><td>All 64 DPAS operands are `:bf`</td><td><code>fmhaPrefill_dpas_bf16</code></td></tr>
     <tr><td>QK^T DPAS-only chain = 8 slabs per block</td><td><code>qk42_sum</code>, <code>qk50_sum</code>, <code>qk58_sum</code>, <code>qk66_sum</code></td></tr>
     <tr><td>PV DPAS-only chain = initial + slab sum (all 16 groups)</td><td><code>fmhaAtomRun_fixed_acc</code>, <code>pvGroup_sum_of_mem</code></td></tr>
+    <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>
     <tr><td>KV-tile loop: back edge 1684 &rarr; 959, all phases inside</td><td><code>fmhaLoop_backedge</code>, <code>fmhaLoop_qk_inside</code></td></tr>

@@ -73,4 +73,20 @@ theorem fmhaLoopExit_counter (st st1 st2 : TlaState)
   rw [hfr2, hv1, hv2]
   exact BitVec.not_lt
 
+/-- The prologue tile-counter initialization at PC 39:
+`r1.10 = r10.0 + r9.0`. -/
+def fmhaLoopInit : TlaAlu :=
+  ⟨.add, ⟨1, 0, true⟩, .r ⟨1, 0, 10, 1, 1, 1⟩,
+    .reg ⟨10, 0, 0, 0, 1, 0⟩, .reg ⟨9, 0, 0, 0, 1, 0⟩, none⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseFmhaLoopInit :
+    (fmhaParsedAt 39).bind parseTlaAluInstr = some fmhaLoopInit := by decide
+
+theorem fmhaLoopInit_value (st : TlaState) :
+    ∃ st', tlaAluStateStep? st fmhaLoopInit = some st' ∧
+      st'.regs 1 10 = st.regs 10 0 + st.regs 9 0 := by
+  refine ⟨_, rfl, ?_⟩
+  simp [fmhaLoopInit, readTlaSrcState, srcIndex, writeTlaMasked, Exec.laneActive]
+
 end IntelGpu

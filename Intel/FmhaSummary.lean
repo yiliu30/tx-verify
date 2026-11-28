@@ -319,6 +319,15 @@ def FmhaLoopCounterSummary : Prop :=
 theorem fmha_loopcounter_summary : FmhaLoopCounterSummary :=
   ⟨parseFmhaLoopInc, parseFmhaLoopBound, fmhaLoopExit_counter⟩
 
+/-- The loop's initial tile counter comes from the prologue sum `r10.0 + r9.0`. -/
+def FmhaLoopInitSummary : Prop :=
+  (fmhaParsedAt 39).bind parseTlaAluInstr = some fmhaLoopInit ∧
+  (∀ st : TlaState, ∃ st', tlaAluStateStep? st fmhaLoopInit = some st' ∧
+    st'.regs 1 10 = st.regs 10 0 + st.regs 9 0)
+
+theorem fmha_loopinit_summary : FmhaLoopInitSummary :=
+  ⟨parseFmhaLoopInit, fmhaLoopInit_value⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -328,7 +337,8 @@ theorem fmha_prefill_summary :
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
-    FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary :=
+    FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
+    FmhaLoopInitSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -337,6 +347,6 @@ theorem fmha_prefill_summary :
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
-   fmha_loopcounter_summary⟩
+   fmha_loopcounter_summary, fmha_loopinit_summary⟩
 
 end IntelGpu
