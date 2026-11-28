@@ -260,6 +260,98 @@ theorem readA16_writeWindow_sub (rf : RegFile) (baseA b : Nat) (e : Exec) (f : N
   unfold readA16 writeWindow
   simp [hidx, ha]
 
+/-- An 8-register load covers a full physical B tile. -/
+theorem readB16_writeWindow8 (rf : RegFile) (base : Nat) (e : Exec) (f : Nat → Word)
+    (k n : Nat) (hn : n < 8) (hk : k < 16)
+    (ha : e.elementActive (n * 8 + k / 2) = true) :
+    readB16 (writeWindow rf ⟨base, 8⟩ e f) base k n =
+      bf16Half (f (n * 8 + k / 2)) k := by
+  have hk8 : k / 2 < 8 := by omega
+  have hdiv : (n * 8 + k / 2) / 8 = n := by
+    rw [Nat.add_comm, Nat.mul_comm n 8]
+    rw [Nat.add_mul_div_left (k / 2) n (y := 8) (by decide : 0 < 8), Nat.div_eq_of_lt hk8]
+    omega
+  have hmod : (n * 8 + k / 2) % 8 = k / 2 := by
+    rw [Nat.add_comm, Nat.mul_comm n 8]
+    rw [Nat.add_mul_mod_self_left (k / 2) 8 n, Nat.mod_eq_of_lt hk8]
+  have hi : n * 8 + k / 2 < (⟨base, 8⟩ : TlaWindow).lanes := by
+    show n * 8 + k / 2 < 64
+    omega
+  have hidx := TlaWindow.index_lane (⟨base, 8⟩ : TlaWindow) (n * 8 + k / 2) hi
+  have hreg : (⟨base, 8⟩ : TlaWindow).laneReg (n * 8 + k / 2) = base + n := by
+    unfold TlaWindow.laneReg; rw [hdiv]
+  have helm : (⟨base, 8⟩ : TlaWindow).laneElem (n * 8 + k / 2) = k / 2 := by
+    unfold TlaWindow.laneElem; rw [hmod]
+  rw [hreg, helm] at hidx
+  unfold readB16 writeWindow
+  simp [hidx, ha]
+
+/-- The QK K load at PC 1034 (`r10:8`). -/
+def load1034 : TlaBlock2d :=
+  ⟨"load_block2d.ugm.d32t.a64", ⟨64, 0, true⟩, "r10:8", "[r19:1]"⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseLoad1034 :
+    (fmhaParsedAt 1034).bind parseTlaBlock2dPlain = some load1034 := by decide
+
+/-- The QK K load at PC 1065 (`r30:8`). -/
+def load1065 : TlaBlock2d :=
+  ⟨"load_block2d.ugm.d32t.a64", ⟨64, 0, true⟩, "r30:8", "[r20:1]"⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseLoad1065 :
+    (fmhaParsedAt 1065).bind parseTlaBlock2dPlain = some load1065 := by decide
+
+/-- The QK K load at PC 1078 (`r22:8`). -/
+def load1078 : TlaBlock2d :=
+  ⟨"load_block2d.ugm.d32t.a64", ⟨64, 0, true⟩, "r22:8", "[r21:1]"⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseLoad1078 :
+    (fmhaParsedAt 1078).bind parseTlaBlock2dPlain = some load1078 := by decide
+
+theorem load1034_feeds_B10 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨10, 8⟩ load1034 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load1034.addr = some a)
+    (k n : Nat) (hn : n < 8) (hk : k < 16)
+    (ha : load1034.exec.elementActive (n * 8 + k / 2) = true) :
+    readB16 p.1.regs 10 k n =
+      bf16Half (mem.loadTile (a.effAddr st bti) (n * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  exact readB16_writeWindow8 st.regs 10 load1034.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) k n hn hk ha
+
+theorem load1065_feeds_B30 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨30, 8⟩ load1065 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load1065.addr = some a)
+    (k n : Nat) (hn : n < 8) (hk : k < 16)
+    (ha : load1065.exec.elementActive (n * 8 + k / 2) = true) :
+    readB16 p.1.regs 30 k n =
+      bf16Half (mem.loadTile (a.effAddr st bti) (n * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  exact readB16_writeWindow8 st.regs 30 load1065.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) k n hn hk ha
+
+theorem load1078_feeds_B22 (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (h : tlaBlock2dLoadW? st mem bti ⟨22, 8⟩ load1078 = some p)
+    (a : TlaAddr) (hp : parseTlaAddr load1078.addr = some a)
+    (k n : Nat) (hn : n < 8) (hk : k < 16)
+    (ha : load1078.exec.elementActive (n * 8 + k / 2) = true) :
+    readB16 p.1.regs 22 k n =
+      bf16Half (mem.loadTile (a.effAddr st bti) (n * 8 + k / 2)) k := by
+  unfold tlaBlock2dLoadW? at h
+  rw [hp] at h
+  simp only at h
+  cases h
+  exact readB16_writeWindow8 st.regs 22 load1078.exec
+    (fun l => mem.loadTile (a.effAddr st bti) l) k n hn hk ha
+
 /-- The Q-side A load at PC 1004 (`r10:4`). -/
 def load1004 : TlaBlock2d :=
   ⟨"(W) load.ugm.d32x64t.a32", ⟨32, 0, true⟩, "r10:4", "ss[a0.2][r2:1-0x10000]"⟩
