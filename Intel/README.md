@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 323: generic PV group over the repacked A window
+
+`Intel/TlaFmhaPvGroup.lean` generalizes stage 322 to any PV accumulator
+group whose A bases are in the written window and whose B bases are above
+the repack (`pvGroup_phys_sum_repacked`). It is instantiated at `pv90`
+(`pv90_phys_sum_repacked`); eight of the sixteen groups satisfy the B
+condition.
+
 ## Stage 322: a physical PV group over the repacked A window
 
 `Intel/TlaFmhaPv98.lean` composes the physical DPAS run of the `pv98` group
@@ -4586,4 +4594,5 @@ lake build Intel
 319. Stage 319: the 16-lane views diverge.
 320. Stage 320: causal LSE conformance.
 321. Stage 321: KV-loop iteration count.
-322. Stage 322 (this PR): a physical PV group over the repacked A window.
+322. Stage 322: a physical PV group over the repacked A window.
+323. Stage 323 (this PR): generic PV group over the repacked A window.
