@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 278: Q-side A-row feeds
+
+The 4-register Q loads fill slices of the 8-row physical A tiles:
+`load992_feeds_A10` fills rows 4-7 of A base 10, `load1010_feeds_A18` fills
+rows 4-7 of A base 18, and `load1023_feeds_A18` fills rows 0-3.
+`readA16_writeWindow_sub` is the generic sub-window bridge. Together with PC
+1004 (rows 0-3 of A base 10), the A operands of the first QK atoms are
+covered.
+
 ## Stage 277: concrete V dataflow
 
 With the block2d fix, a nonzero V pattern (packed BF16 1.0) is loaded by PCs
@@ -4149,4 +4158,5 @@ lake build Intel
 274. Stage 274: PV V-load coverage.
 275. Stage 275: V-window persistence.
 276. Stage 276: block2d region semantics.
-277. Stage 277 (this PR): concrete V dataflow.
+277. Stage 277: concrete V dataflow.
+278. Stage 278 (this PR): Q-side A-row feeds.

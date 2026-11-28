@@ -206,17 +206,27 @@ def FmhaVDataflowSummary : Prop :=
 theorem fmha_vdataflow_summary : FmhaVDataflowSummary :=
   ⟨pv_vload_values, pv_vload_survives⟩
 
+/-- The Q-side A loads at PCs 992/1010/1023. -/
+def FmhaALoadSummary : Prop :=
+  (fmhaParsedAt 992).bind parseTlaBlock2dInstr = some load992 ∧
+  (fmhaParsedAt 1010).bind parseTlaBlock2dInstr = some load1010 ∧
+  (fmhaParsedAt 1023).bind parseTlaBlock2dInstr = some load1023
+
+theorem fmha_aload_summary : FmhaALoadSummary :=
+  ⟨parseLoad992, parseLoad1010, parseLoad1023⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
     FmhaConvertSummary ∧ FmhaExecSummary ∧ FmhaPvCensusSummary ∧
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
-    FmhaWindowSummary ∧ FmhaVDataflowSummary :=
+    FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
-   fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary⟩
+   fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
+   fmha_aload_summary⟩
 
 end IntelGpu

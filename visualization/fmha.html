@@ -114,6 +114,7 @@
     <tr><td>275</td><td>#281</td><td>V-window persistence (r30..r61)</td></tr>
     <tr><td>276</td><td>#282</td><td>block2d region semantics fix (all window lanes load)</td></tr>
     <tr><td>277</td><td>#283</td><td>concrete V dataflow (nonzero pattern)</td></tr>
+    <tr><td>278</td><td>#284</td><td>Q-side A-row feeds (bases 10/18)</td></tr>
   </table>
 </section>
 
@@ -129,6 +130,7 @@
     <tr><td>Atom slab value and frame</td><td><code>fmhaAtomStep_acc0</code>, <code>fmhaAtomStep_frame</code></td></tr>
     <tr><td>BF16 atom semantics (`fmhaBf16Slab`)</td><td><code>fmhaAtomStep_acc0</code></td></tr>
     <tr><td>Block2d `(1|M0)` covers the whole rN:M window</td><td><code>fixExec</code>, <code>load1543_active</code></td></tr>
+    <tr><td>Q-side A rows: PC 992/1004/1010/1023 cover A bases 10/18</td><td><code>load992_feeds_A10</code>, <code>load1010_feeds_A18</code></td></tr>
     <tr><td>Concrete V path: BF16-1.0 loads fill/survive to PV DPAS</td><td><code>pv_vload_values</code>, <code>pv_vload_survives</code></td></tr>
     <tr><td>V window r30..r61 unchanged from loads to first PV DPAS</td><td><code>pv_vwindow_untouched</code>, <code>pv_vwindow_persists</code></td></tr>
     <tr><td>Physical layout + A/B load bridges</td><td><code>physRun_fixed_acc</code>, <code>load1004_feeds_physA</code>, <code>load1401_feeds_B46</code>, <code>load1402_feeds_B30</code></td></tr>
