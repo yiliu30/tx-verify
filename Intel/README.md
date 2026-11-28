@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 277: concrete V dataflow
+
+With the block2d fix, a nonzero V pattern (packed BF16 1.0) is loaded by PCs
+1401/1402 and survives the 1403-1455 slice: `pv_vload_values` and
+`pv_vload_survives` check all 128 lanes for both B bases (`r46`/`r54`) on
+the actual dispatcher. Together with the physical B read, the V path to the
+first PV DPAS is verified end to end on concrete data.
+
 ## Stage 276: block2d region semantics
 
 Block2d instructions print `(1|M0)` (scalar exec, no mask), but the region
@@ -4140,4 +4148,5 @@ lake build Intel
 273. Stage 273: physical 8x8x16 BF16 layout.
 274. Stage 274: PV V-load coverage.
 275. Stage 275: V-window persistence.
-276. Stage 276 (this PR): block2d region semantics.
+276. Stage 276: block2d region semantics.
+277. Stage 277 (this PR): concrete V dataflow.
