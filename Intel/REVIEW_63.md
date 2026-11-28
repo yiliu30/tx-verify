@@ -33,8 +33,8 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (243 jobs) and `Tools/check_axioms.py --all`
-  (2624 theorems, 925 documented exceptions at stage 303).
+  `lake build Intel` (244 jobs) and `Tools/check_axioms.py --all`
+  (2628 theorems, 925 documented exceptions at stage 304).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -326,6 +326,7 @@ from `Classical.choose` in the racing-store model.
 | 301 | #307 | subnormal half-ulp bound |
 | 302 | #308 | Infinity and NaN edge cases |
 | 303 | #309 | last-writer provenance of the P window |
+| 304 | #310 | coordinates of the non-half-up A words |
 
-The stack is intentionally one PR per stage (#64-#309), as requested. The
+The stack is intentionally one PR per stage (#64-#310), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

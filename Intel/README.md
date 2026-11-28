@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 304: coordinates of the non-half-up A words
+
+`Intel/TlaPRepackProvA.lean` maps the eight load-written words of stage 303
+to four-register A operand coordinates. Six lie inside the A4 windows:
+`(14,0,2,1)`, `(14,2,1,0)` and `(22,3,2,0/1)`, `(22,3,3,0/1)`; the two
+`r30` words are outside them (`prefillA_outside_A4`). This is the exact
+remaining P-dataflow exception set.
+
 ## Stage 303: last-writer provenance of the P window
 
 `Intel/TlaPRepackProv.lean` transcribes the 64 instructions of PCs 1336-1399
@@ -4408,4 +4416,5 @@ lake build Intel
 300. Stage 300: the machine `add 0x8000`.
 301. Stage 301: the subnormal half-ulp bound.
 302. Stage 302: Infinity and NaN edge cases.
-303. Stage 303 (this PR): last-writer provenance of the P window.
+303. Stage 303: last-writer provenance of the P window.
+304. Stage 304 (this PR): coordinates of the non-half-up A words.

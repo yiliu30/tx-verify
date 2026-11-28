@@ -73,6 +73,12 @@ prefill example's built-in `--verify=1` path still returns `kErrorInternal`
 with a zero reference on both lab hosts. Causal hardware conformance
 therefore needs an independent host reference.
 
+The plain prefill runner was also probed with `--is_causal` at 128/256/512,
+batch 1/2, and the Individual/Persistent schedulers. Every run ends with
+`Got cutlass error: Error Internal` at the `CUTLASS_CHECK` after the kernel
+launch, before the reference is evaluated, so causal conformance remains
+blocked on the runner rather than on the mask semantics.
+
 
 ## P `:uw` repack evidence
 
