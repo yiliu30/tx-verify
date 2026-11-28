@@ -244,6 +244,15 @@ theorem fmha_pconvert_summary : FmhaPConvertSummary :=
   ⟨bf16RoundHalfUp_tie_up, bf16Round_tie_down_same_tie,
    bf16RoundHalfUp_ne_rne_tie⟩
 
+/-- The PC-1341 add is the half-up rounding input. -/
+def FmhaPMovSummary : Prop :=
+  (fmhaParsedAt 1341).bind parseTlaAluInstr = some add8000 ∧
+  (∀ (st st' : TlaState), tlaAluStateStep? st add8000 = some st' →
+    bf16RoundHalfUp (st.regs 37 0) = (st'.regs 38 0 >>> 16).truncate 16)
+
+theorem fmha_pmov_summary : FmhaPMovSummary :=
+  ⟨parseAdd8000, add8000_rounds⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -251,13 +260,14 @@ theorem fmha_prefill_summary :
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
-    FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary :=
+    FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
+    FmhaPMovSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
-   fmha_pconvert_summary⟩
+   fmha_pconvert_summary, fmha_pmov_summary⟩
 
 end IntelGpu

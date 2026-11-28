@@ -584,6 +584,11 @@ KNOWN = {
     "IntelGpu.bf16RoundHalfUp_below_half": {"Classical.choice"},
     "IntelGpu.bf16RoundHalfUpWord_trunc_or_succ": {"Classical.choice"},
     "IntelGpu.fmha_pconvert_summary": {"Classical.choice"},
+    # Stage 282: add-0x8000 link.
+    "IntelGpu.parseAdd8000": {"Classical.choice"},
+    "IntelGpu.add8000_value": {"Classical.choice"},
+    "IntelGpu.add8000_rounds": {"Classical.choice"},
+    "IntelGpu.fmha_pmov_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3041,6 +3046,10 @@ THEOREMS = [
     ("Intel.TlaBf16HalfUp", "IntelGpu.bf16RoundHalfUp_below_half"),
     ("Intel.TlaBf16HalfUp", "IntelGpu.bf16RoundHalfUpWord_trunc_or_succ"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pconvert_summary"),
+    ("Intel.TlaBf16HalfUp", "IntelGpu.parseAdd8000"),
+    ("Intel.TlaBf16HalfUp", "IntelGpu.add8000_value"),
+    ("Intel.TlaBf16HalfUp", "IntelGpu.add8000_rounds"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pmov_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),

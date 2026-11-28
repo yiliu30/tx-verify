@@ -2,6 +2,7 @@
 module
 
 public import Intel.TlaBf16Rne
+public import Intel.FmhaPrefillCoverage
 
 @[expose] public section
 
@@ -49,5 +50,34 @@ theorem bf16RoundHalfUpWord_trunc_or_succ (w : Word) :
       bf16RoundHalfUpWord w = (w &&& 0xFFFF0000) + 0x10000 := by
   unfold bf16RoundHalfUpWord bf16RoundHalfUp
   bv_decide
+
+/-- The PC-1341 `add r38, r37, 0x8000:uw`. -/
+def add8000 : TlaAlu :=
+  ⟨.add, ⟨16, 0, true⟩, .r ⟨38, 0, 0, 1, 1, 1⟩,
+    .reg ⟨37, 0, 0, 1, 1, 0⟩, .imm 32768 .w16, none⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseAdd8000 :
+    (fmhaParsedAt 1341).bind parseTlaAluInstr = some add8000 := by decide
+
+/-- The add computes `r37 + 0x8000` at lane 0. -/
+theorem add8000_value (st : TlaState) :
+    ∃ st', tlaAluStateStep? st add8000 = some st' ∧
+      st'.regs 38 0 = st.regs 37 0 + 0x8000 := by
+  refine ⟨_, rfl, ?_⟩
+  simp [add8000, readTlaSrcState, srcIndex, writeTlaMasked,
+    Exec.laneActive, Grf.dstIndex]
+
+/-- The instruction result is exactly the half-up rounding input. -/
+theorem add8000_rounds (st : TlaState) (st' : TlaState)
+    (h : tlaAluStateStep? st add8000 = some st') :
+    bf16RoundHalfUp (st.regs 37 0) = (st'.regs 38 0 >>> 16).truncate 16 := by
+  have hv : st'.regs 38 0 = st.regs 37 0 + 0x8000 := by
+    obtain ⟨s', hs', hv'⟩ := add8000_value st
+    rw [h] at hs'
+    cases hs'
+    exact hv'
+  unfold bf16RoundHalfUp
+  rw [hv]
 
 end IntelGpu

@@ -2841,6 +2841,13 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 282: the add-0x8000 instruction
+
+PC 1341 parses to `add8000`, `add8000_value` proves it computes
+`r37 + 0x8000`, and `add8000_rounds` shows the destination dword is exactly
+the input of `bf16RoundHalfUp`; this links the P conversion model to the real
+instruction.
+
 ## Stage 281: the P conversion is half-up, not RNE
 
 The dump converts P with `add r38.0<1>:ud r37.0<1;1,0>:ud 0x8000:uw` followed
@@ -4185,4 +4192,5 @@ lake build Intel
 278. Stage 278: Q-side A-row feeds.
 279. Stage 279: QK K-tile coverage.
 280. Stage 280: high QK A bases.
-281. Stage 281 (this PR): the P conversion is half-up, not RNE.
+281. Stage 281: the P conversion is half-up, not RNE.
+282. Stage 282 (this PR): the add-0x8000 instruction.

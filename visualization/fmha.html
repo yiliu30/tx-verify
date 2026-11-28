@@ -118,6 +118,7 @@
     <tr><td>279</td><td>#285</td><td>QK K-tile coverage (B bases 10/22/30)</td></tr>
     <tr><td>280</td><td>#286</td><td>high QK A bases (202..242)</td></tr>
     <tr><td>281</td><td>#287</td><td>P conversion is round-half-up, not RNE</td></tr>
+    <tr><td>282</td><td>#288</td><td>add-0x8000 instruction linked to the half-up model</td></tr>
   </table>
 </section>
 
@@ -142,6 +143,7 @@
     <tr><td>All 64 DPAS operands are `:bf`</td><td><code>fmhaPrefill_dpas_bf16</code></td></tr>
     <tr><td>QK^T DPAS-only chain = 8 slabs per block</td><td><code>qk42_sum</code>, <code>qk50_sum</code>, <code>qk58_sum</code>, <code>qk66_sum</code></td></tr>
     <tr><td>PV DPAS-only chain = initial + slab sum (all 16 groups)</td><td><code>fmhaAtomRun_fixed_acc</code>, <code>pvGroup_sum_of_mem</code></td></tr>
+    <tr><td>`add 0x8000` instruction = half-up rounding input</td><td><code>parseAdd8000</code>, <code>add8000_rounds</code></td></tr>
     <tr><td>P conversion is half-up (`add 0x8000` + high-half move)</td><td><code>bf16RoundHalfUp_tie_up</code>, <code>bf16RoundHalfUp_ne_rne_tie</code></td></tr>
     <tr><td>RNE P&rarr;BF16: idempotent, packed, truncate-or-one-ulp</td><td><code>bf16RoundWord_idempotent</code>, <code>bf16RoundWord_trunc_or_succ</code></td></tr>
     <tr><td>Row max upper bound</td><td><code>rowMax_ge_mem</code></td></tr>
