@@ -34,7 +34,7 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (258 jobs) and `Tools/check_axioms.py --all`
-  (2705 theorems, 939 documented exceptions at stage 319).
+  (2705 theorems, 939 documented exceptions at stage 320).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -342,6 +342,7 @@ from `Classical.choose` in the racing-store model.
 | 317 | #323 | global register-view layer |
 | 318 | #324 | short-window flat/global bridge |
 | 319 | #325 | 16-lane divergence |
+| 320 | #326 | causal LSE conformance |
 
-The stack is intentionally one PR per stage (#64-#325), as requested. The
+The stack is intentionally one PR per stage (#64-#326), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

@@ -80,6 +80,23 @@ launch, before the reference is evaluated, so causal conformance remains
 blocked on the runner rather than on the mask semantics.
 
 
+## Causal LSE run
+
+The LSE example's causal guard was removed and an `FMHAConfig<true, ...>`
+instantiation added; the sequence-parallel verify calls now pass
+`options.is_causal`. Results (batch 1, one Q/KV head unless noted):
+
+| batch | seq qo = kv | Full output | LSE host ref | SP combined |
+| --- | --- | --- | --- | --- |
+| 1 | 256 | Passed | Failed (non-causal ref, 12.38) | Passed |
+| 1 | 512 | Passed | Failed (non-causal ref, 13.47) | Passed |
+| 2 | 256 | Passed | Failed (non-causal ref, 12.38) | Passed |
+
+The full-kernel and sequence-parallel combined outputs match the causal
+reference. The host log-sum-exp reference is non-causal, so its check reports
+a large error and the process exits `Error Internal` on that single check.
+
+
 ## P `:uw` repack evidence
 
 Both dumps contain sixteen `(W) mov (32|M0) rD.0<1>:uw rS.1<2;1,0>:uw`

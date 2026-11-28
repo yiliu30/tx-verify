@@ -156,6 +156,7 @@
     <tr><td>317</td><td>#323</td><td>global register-view layer</td></tr>
     <tr><td>318</td><td>#324</td><td>short-window flat/global bridge</td></tr>
     <tr><td>319</td><td>#325</td><td>16-lane divergence counterexample</td></tr>
+    <tr><td>320</td><td>#326</td><td>causal LSE conformance</td></tr>
   </table>
 </section>
 
@@ -238,7 +239,7 @@
     <tr><td>P repack</td><td><span class="tag ok">16 moves, 272-word map, <code>readA16</code>, 64 simple value chains</span></td></tr>
     <tr><td>Longer P chains</td><td><span class="tag pending">50 depth-2 + 32 depth-3 words; 8 load words opaque</span></td></tr>
     <tr><td>Flat vs global register view</td><td><span class="tag pending">ALU/math flat view and repack global view separate</span></td></tr>
-    <tr><td>Causal hardware conformance</td><td><span class="tag gap">plain runner fails at kernel launch; LSE rejects --is_causal</span></td></tr>
+    <tr><td>Causal hardware conformance</td><td><span class="tag ok">full + SP outputs Passed at 256/512, batch 2; host LSE ref is non-causal</span></td></tr>
     <tr><td>Shapes</td><td><span class="tag ok">256/512/1024, batch 2, 2 heads Passed</span></td></tr>
     <tr><td>Per-op MUFU samples</td><td><span class="tag ok">measured: exp 1.98e-07, inv 1.15e-07, log 7.66e-08</span></td></tr>
     <tr><td>Plain prefill runner <code>--verify=1</code></td><td><span class="tag gap">kErrorInternal on the lab host</span></td></tr>
