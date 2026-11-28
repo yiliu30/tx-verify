@@ -28,6 +28,7 @@ public import Intel.TlaPRepackHalfUp
 public import Intel.TlaPRepackPv30
 public import Intel.FmhaHalfUlpBinade
 public import Intel.FmhaHalfUlpBits
+public import Intel.FmhaHalfUpAdd
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -489,6 +490,29 @@ def FmhaHalfUlpBitsSummary : Prop :=
 theorem fmha_halfulpbits_summary : FmhaHalfUlpBitsSummary :=
   ⟨fp32Scaled_roundBits_eq, bf16RoundHalfUp_word_halfUlp⟩
 
+/-- The machine `add 0x8000` step and its high-half bound. -/
+def FmhaHalfUpAddSummary : Prop :=
+  (∀ (st : TlaState) (dst src lane : Nat), lane < 16 →
+    (tlaAluStateStep? st (add8000Instr dst src)).map (fun s' => s'.regs dst lane) =
+      some (st.regs src lane + 0x8000)) ∧
+  (∀ (st : TlaState) (dst src lane : Nat), lane < 16 →
+    (tlaAluStateStep? st (add8000Instr dst src)).map
+        (fun s' => (((s'.regs dst lane : Word) >>> 16)).truncate 16) =
+      some (bf16RoundHalfUp (st.regs src lane))) ∧
+  (∀ (st : TlaState) (dst src lane : Nat),
+    ((st.regs src lane >>> 23) &&& 0xFF) ≤ (254 : Word) →
+    fp32Scaled (fpNeg (st.regs src lane)) (fpRSig (st.regs src lane))
+        (fpRExp (st.regs src lane)) -
+      fp32Scaled (fpNeg (st.regs src lane)) (fpSig (st.regs src lane))
+        (fpExp (st.regs src lane)) ≤ (2 : Int) ^ (fpExp (st.regs src lane) + 15) ∧
+    fp32Scaled (fpNeg (st.regs src lane)) (fpSig (st.regs src lane))
+        (fpExp (st.regs src lane)) -
+      fp32Scaled (fpNeg (st.regs src lane)) (fpRSig (st.regs src lane))
+        (fpRExp (st.regs src lane)) ≤ (2 : Int) ^ (fpExp (st.regs src lane) + 15))
+
+theorem fmha_halfupadd_summary : FmhaHalfUpAddSummary :=
+  ⟨add8000_step_value, add8000_high_eq, add8000_high_bound⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -502,7 +526,8 @@ theorem fmha_prefill_summary :
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
     FmhaWordPvSummary ∧ FmhaWordPvAllSummary ∧ FmhaWordHalfUpSummary ∧
-    FmhaWordPv30Summary ∧ FmhaHalfUlpBinadeSummary ∧ FmhaHalfUlpBitsSummary :=
+    FmhaWordPv30Summary ∧ FmhaHalfUlpBinadeSummary ∧ FmhaHalfUlpBitsSummary ∧
+    FmhaHalfUpAddSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -515,7 +540,7 @@ theorem fmha_prefill_summary :
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
    fmha_wordhalfup_summary, fmha_wordpv30_summary, fmha_halfulpbinade_summary,
-   fmha_halfulpbits_summary⟩
+   fmha_halfulpbits_summary, fmha_halfupadd_summary⟩
 
 
 end IntelGpu
