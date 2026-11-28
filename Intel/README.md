@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 306: full producer census of the half-up block
+
+`Intel/TlaPRepackProvFull.lean` prepends the 67 writer events of PCs
+1269-1335 to the repack slice. Re-running the source trace over the 512 add
+words leaves no initial-state sources: 140 are earlier `addHigh` results and
+372 are producer outputs, all at PCs 1269-1335 or the PC 1375 exponential
+(`prefillAllAddSourceProvs_pcs`). The opaque values are governed by the MUFU
+and ALU models.
+
 ## Stage 305: sources of the 32 half-up adds
 
 `Intel/TlaPRepackProvSrc.lean` traces the high source word of every add lane
@@ -4426,4 +4435,5 @@ lake build Intel
 302. Stage 302: Infinity and NaN edge cases.
 303. Stage 303: last-writer provenance of the P window.
 304. Stage 304: coordinates of the non-half-up A words.
-305. Stage 305 (this PR): sources of the 32 half-up adds.
+305. Stage 305: sources of the 32 half-up adds.
+306. Stage 306 (this PR): full producer census of the half-up block.
