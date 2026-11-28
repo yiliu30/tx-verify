@@ -42,6 +42,7 @@ public import Intel.TlaPExpChainAll
 public import Intel.TlaPExpChainCensus
 public import Intel.TlaPExpChainMad
 public import Intel.TlaPRepackDepth
+public import Intel.TlaPExpChain2
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -753,6 +754,21 @@ theorem fmha_prepackdepth_summary : FmhaPRepackDepthSummary :=
   ⟨prefillADepths_length, prefillADepths_zero, prefillADepths_one,
    prefillADepths_two, prefillADepths_three, prefillADepths_sum⟩
 
+/-- The first depth-2 value chain: exp 1330 -> add 1352 -> add 1384 ->
+repacks 1394/1399. -/
+def FmhaPExpChain2Summary : Prop :=
+  ∀ (model : MufuModel) (rf : RegFile),
+    let rf1 := pExpStep model rf 13 10
+    let rf2 := pAddStep rf1 31 12
+    let rf3 := pAddStep rf2 32 32
+    let rf4 := pMoveReg rf3 ⟨14, 30⟩
+    let rf5 := pMoveReg rf4 ⟨15, 12⟩
+    gWordAt rf5 (16 * 16 + 8) =
+      ((model.expFun (rf 10 1) + 0x8000) + 0x8000) >>> 16
+
+theorem fmha_pexpchain2_summary : FmhaPExpChain2Summary :=
+  exp1330_add1352_add1384_mov1394_mov1399
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -772,7 +788,7 @@ theorem fmha_prefill_summary :
     FmhaPRepackProvSrcSummary ∧ FmhaPRepackProvFullSummary ∧
     FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary ∧
     FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary ∧ FmhaPExpChainCensusSummary ∧
-    FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary :=
+    FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -790,7 +806,7 @@ theorem fmha_prefill_summary :
    fmha_prepackprovsrc_summary, fmha_prepackprovfull_summary,
    fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary,
    fmha_pexpchainall_summary, fmha_pexpchaincensus_summary, fmha_pexpchainmad_summary,
-   fmha_prepackdepth_summary⟩
+   fmha_prepackdepth_summary, fmha_pexpchain2_summary⟩
 
 
 end IntelGpu

@@ -817,6 +817,9 @@ KNOWN = {
     "IntelGpu.prefillADepths_three": {"Classical.choice"},
     "IntelGpu.prefillADepths_sum": {"Classical.choice"},
     "IntelGpu.fmha_prepackdepth_summary": {"Classical.choice"},
+    # Stage 315: first depth-2 value chain.
+    "IntelGpu.exp1330_add1352_add1384_mov1394_mov1399": {"Classical.choice"},
+    "IntelGpu.fmha_pexpchain2_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3505,6 +3508,8 @@ THEOREMS = [
     ("Intel.TlaPRepackDepth", "IntelGpu.prefillADepths_three"),
     ("Intel.TlaPRepackDepth", "IntelGpu.prefillADepths_sum"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prepackdepth_summary"),
+    ("Intel.TlaPExpChain2", "IntelGpu.exp1330_add1352_add1384_mov1394_mov1399"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pexpchain2_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
