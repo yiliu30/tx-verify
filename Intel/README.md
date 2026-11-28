@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 308: parsed exp producers
+
+`Intel/TlaPRepackProvSpec.lean` records the twelve exp producers
+`(pc, dst, src)` used by the A-window chain and proves each decoded
+instruction parses to the `(16|M0) math.exp rD.0<1>:f rS.0<1;1,0>:f` form
+(`prefillAExpSpecs_parse`). `TlaMath.value_exp` gives the MUFU value at a
+lane. This is the instruction-level bridge for the 174 exp-sourced A words.
+
 ## Stage 307: producer chain of the A window
 
 `Intel/TlaPRepackProvChain.lean` traces the **source** of each A-window
@@ -4445,4 +4453,5 @@ lake build Intel
 304. Stage 304: coordinates of the non-half-up A words.
 305. Stage 305: sources of the 32 half-up adds.
 306. Stage 306: full producer census of the half-up block.
-307. Stage 307 (this PR): producer chain of the A window.
+307. Stage 307: producer chain of the A window.
+308. Stage 308 (this PR): parsed exp producers.
