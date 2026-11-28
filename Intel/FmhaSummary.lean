@@ -47,6 +47,7 @@ public import Intel.TlaPRepackSpill
 public import Intel.TlaFmhaPv98
 public import Intel.TlaFmhaPvGroup
 public import Intel.TlaFmhaPvGroups
+public import Intel.TlaFmhaPvB30
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -906,6 +907,18 @@ theorem fmha_pvgroups_summary : FmhaPvGroupsSummary :=
   ⟨pvAboveGroups_B, pvAboveGroups_A, pvAboveGroups_sources,
    pvAboveGroups_phys_sum⟩
 
+/-- The eight B=30 atoms have the constant-128 B slab in the V state. -/
+def FmhaPvB30Summary : Prop :=
+  pvB30Atoms.length = 8 ∧
+  pvB30Atoms.all (fun d => d.srcB = 30) = true ∧
+  (∀ (d : FmhaDpas), d ∈ pvB30Atoms → ∀ (m n : Nat), n < 8 →
+    physSlab pvVState.state.regs d m n =
+      dpasSlab 16 (fun k m' => readA16 pvVState.state.regs d.srcA m' k)
+        (fun _ _ => 128) m n)
+
+theorem fmha_pvb30_summary : FmhaPvB30Summary :=
+  ⟨pvB30Atoms_length, pvB30Atoms_srcB, pvB30Atoms_slab⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -928,7 +941,7 @@ theorem fmha_prefill_summary :
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
     FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary ∧
     FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary ∧ FmhaPv98Summary ∧
-    FmhaPvGroupSummary ∧ FmhaPvGroupsSummary :=
+    FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -949,7 +962,7 @@ theorem fmha_prefill_summary :
    fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
    fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary,
    fmha_loopcount_summary, fmha_pv98_summary, fmha_pvgroup_summary,
-   fmha_pvgroups_summary⟩
+   fmha_pvgroups_summary, fmha_pvb30_summary⟩
 
 
 end IntelGpu

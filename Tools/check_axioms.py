@@ -872,6 +872,11 @@ KNOWN = {
     "IntelGpu.all_of_mem_pvAbove2": {"Classical.choice"},
     "IntelGpu.pvAboveGroups_phys_sum": {"Classical.choice"},
     "IntelGpu.fmha_pvgroups_summary": {"Classical.choice"},
+    # Stage 325: B=30 atoms in the V state.
+    "IntelGpu.pvB30Atoms_length": {"Classical.choice"},
+    "IntelGpu.pvB30Atoms_srcB": {"Classical.choice"},
+    "IntelGpu.pvB30Atoms_slab": {"Classical.choice"},
+    "IntelGpu.fmha_pvb30_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3606,6 +3611,10 @@ THEOREMS = [
     ("Intel.TlaFmhaPvGroups", "IntelGpu.all_of_mem_pvAbove2"),
     ("Intel.TlaFmhaPvGroups", "IntelGpu.pvAboveGroups_phys_sum"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pvgroups_summary"),
+    ("Intel.TlaFmhaPvB30", "IntelGpu.pvB30Atoms_length"),
+    ("Intel.TlaFmhaPvB30", "IntelGpu.pvB30Atoms_srcB"),
+    ("Intel.TlaFmhaPvB30", "IntelGpu.pvB30Atoms_slab"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pvb30_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
