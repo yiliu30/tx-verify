@@ -37,6 +37,7 @@ public import Intel.TlaPRepackProvSrc
 public import Intel.TlaPRepackProvFull
 public import Intel.TlaPRepackProvChain
 public import Intel.TlaPRepackProvSpec
+public import Intel.TlaPExpChain
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -671,6 +672,18 @@ theorem fmha_prepackprovspec_summary : FmhaPRepackProvSpecSummary :=
   ⟨prefillAExpSpecs_length, prefillAExpSpecs_parse, prefillAExpSpecs_pcs,
    TlaMath.value_exp⟩
 
+/-- The global exp(1375) -> add(1378) -> repack(1381) value chain. -/
+def FmhaPExpChainSummary : Prop :=
+  (∀ (model : MufuModel) (rf : RegFile) (l : Nat), l < 16 →
+    gWordAt (pMoveReg (pAddStep (pExpStep model rf 7 7) 7 7) ⟨17, 7⟩) (17 * 16 + l) =
+      (model.expFun (rf (7 + l / 8) (l % 8)) + 0x8000) >>> 16) ∧
+  (∀ (model : MufuModel) (rf : RegFile) (l : Nat), l < 16 →
+    gWordAt (pMoveReg (pAddStep (pExpStep model rf 7 7) 7 7) ⟨17, 7⟩) (17 * 16 + l) =
+      (bf16RoundHalfUp (model.expFun (rf (7 + l / 8) (l % 8)))).zeroExtend 32)
+
+theorem fmha_pexpchain_summary : FmhaPExpChainSummary :=
+  ⟨exp1375_add1378_mov1381, exp1375_add1378_mov1381_bf16⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -688,7 +701,8 @@ theorem fmha_prefill_summary :
     FmhaHalfUpAddSummary ∧ FmhaHalfUlpSubSummary ∧ FmhaHalfUpSpecialSummary ∧
     FmhaPRepackProvSummary ∧ FmhaPRepackProvASummary ∧
     FmhaPRepackProvSrcSummary ∧ FmhaPRepackProvFullSummary ∧
-    FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary :=
+    FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary ∧
+    FmhaPExpChainSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -704,7 +718,7 @@ theorem fmha_prefill_summary :
    fmha_halfulpbits_summary, fmha_halfupadd_summary, fmha_halfulpsub_summary,
    fmha_halfupspecial_summary, fmha_prepackprov_summary, fmha_prepackprova_summary,
    fmha_prepackprovsrc_summary, fmha_prepackprovfull_summary,
-   fmha_prepackprovchain_summary, fmha_prepackprovspec_summary⟩
+   fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary⟩
 
 
 end IntelGpu

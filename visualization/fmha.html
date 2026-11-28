@@ -145,6 +145,7 @@
     <tr><td>306</td><td>#312</td><td>full producer census of the half-up block</td></tr>
     <tr><td>307</td><td>#313</td><td>producer chain of the A window</td></tr>
     <tr><td>308</td><td>#314</td><td>parsed exp producers</td></tr>
+    <tr><td>309</td><td>#315</td><td>first exp &rarr; add &rarr; repack value chain</td></tr>
   </table>
 </section>
 
@@ -189,6 +190,7 @@
     <tr><td>With PCs 1269-1335: 0 init, 140 addHigh, 372 producer outputs</td><td><code>prefillAllAddSourceProvs_init</code>, <code>prefillAllAddSourceProvs_other</code>, <code>prefillAllAddSourceProvs_pcs</code></td></tr>
     <tr><td>A-window chain: 82 addHigh, 174 exp, 8 mad</td><td><code>aWordSourceProvs_addHigh</code>, <code>aWordSourceProvs_exp</code>, <code>aWordSourceProvs_mad</code></td></tr>
     <tr><td>12 exp producers parse to their MUFU form</td><td><code>prefillAExpSpecs_parse</code>, <code>TlaMath.value_exp</code></td></tr>
+    <tr><td>PC 1375 exp &rarr; 1378 add &rarr; 1381 repack yields the rounded MUFU value</td><td><code>exp1375_add1378_mov1381_bf16</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

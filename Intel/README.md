@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 309: the first exp -> add -> repack value chain
+
+The ALU/math steps use a flat per-window register view while the repack uses
+the global `(register, dword)` view. `Intel/TlaPExpChain.lean` defines the
+global P-steps `pExpStep` and `pAddStep` and proves the first complete value
+chain: `math.exp` at PC 1375, `add 0x8000` at PC 1378, repack at PC 1381.
+For lane `l < 16`, the repacked A word is
+`(expFun source + 0x8000) >>> 16`, i.e. the half-up high half of the MUFU
+output (`exp1375_add1378_mov1381` and the `bf16RoundHalfUp` form).
+
 ## Stage 308: parsed exp producers
 
 `Intel/TlaPRepackProvSpec.lean` records the twelve exp producers
@@ -4454,4 +4464,5 @@ lake build Intel
 305. Stage 305: sources of the 32 half-up adds.
 306. Stage 306: full producer census of the half-up block.
 307. Stage 307: producer chain of the A window.
-308. Stage 308 (this PR): parsed exp producers.
+308. Stage 308: parsed exp producers.
+309. Stage 309 (this PR): the first exp -> add -> repack value chain.
