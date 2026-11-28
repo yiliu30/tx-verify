@@ -160,6 +160,7 @@
     <tr><td>321</td><td>#327</td><td>KV-loop iteration count</td></tr>
     <tr><td>322</td><td>#328</td><td>physical pv98 group over repacked A</td></tr>
     <tr><td>323</td><td>#329</td><td>generic PV group over repacked A</td></tr>
+    <tr><td>324</td><td>#330</td><td>all B-above PV groups</td></tr>
   </table>
 </section>
 
@@ -217,6 +218,7 @@
     <tr><td>KV loop runs <code>max 1 (bound - init)</code> bodies</td><td><code>kvBodyCount_eq</code>, <code>fmhaLoopBodyCount</code></td></tr>
     <tr><td>pv98 group: initial block + two physical slabs over repacked A</td><td><code>pv98_phys_sum_repacked</code></td></tr>
     <tr><td>Generic PV group theorem; pv90 instance</td><td><code>pvGroup_phys_sum_repacked</code>, <code>pv90_phys_sum_repacked</code></td></tr>
+    <tr><td>Eight B-above groups: initial block + repacked slabs</td><td><code>pvAboveGroups_phys_sum</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

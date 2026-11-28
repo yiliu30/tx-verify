@@ -2841,6 +2841,13 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 324: all B-above PV groups
+
+`Intel/TlaFmhaPvGroups.lean` covers the eight PV accumulator groups whose B
+bases are above the repack (90, 98, 122, 130, 154, 162, 186, 194).
+`pvAboveGroups_phys_sum` proves each of their accumulators is the initial
+block plus the repacked slabs for rows `m < 4`.
+
 ## Stage 323: generic PV group over the repacked A window
 
 `Intel/TlaFmhaPvGroup.lean` generalizes stage 322 to any PV accumulator
@@ -4595,4 +4602,5 @@ lake build Intel
 320. Stage 320: causal LSE conformance.
 321. Stage 321: KV-loop iteration count.
 322. Stage 322: a physical PV group over the repacked A window.
-323. Stage 323 (this PR): generic PV group over the repacked A window.
+323. Stage 323: generic PV group over the repacked A window.
+324. Stage 324 (this PR): all B-above PV groups.
