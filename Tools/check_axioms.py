@@ -820,6 +820,12 @@ KNOWN = {
     # Stage 315: first depth-2 value chain.
     "IntelGpu.exp1330_add1352_add1384_mov1394_mov1399": {"Classical.choice"},
     "IntelGpu.fmha_pexpchain2_summary": {"Classical.choice"},
+    # Stage 316: spill/reload provenance.
+    "IntelGpu.store566_spec": {"Classical.choice"},
+    "IntelGpu.load1367_spec": {"Classical.choice"},
+    "IntelGpu.load1367_same_addr": {"Classical.choice"},
+    "IntelGpu.load1367_store566_roundtrip": {"Classical.choice"},
+    "IntelGpu.fmha_prepackspill_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3510,6 +3516,11 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fmha_prepackdepth_summary"),
     ("Intel.TlaPExpChain2", "IntelGpu.exp1330_add1352_add1384_mov1394_mov1399"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pexpchain2_summary"),
+    ("Intel.TlaPRepackSpill", "IntelGpu.store566_spec"),
+    ("Intel.TlaPRepackSpill", "IntelGpu.load1367_spec"),
+    ("Intel.TlaPRepackSpill", "IntelGpu.load1367_same_addr"),
+    ("Intel.TlaPRepackSpill", "IntelGpu.load1367_store566_roundtrip"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_prepackspill_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
