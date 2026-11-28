@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 314: consolidated status
+
+The proposal section 8 and the HTML gap table now reflect the stage-313
+state: decode/execution totals, the half-ulp conversion chain, the P repack
+and its 64 simple value chains, the add-depth split, and the remaining
+longer-chain, register-view, hardware and scheduler gaps. No Lean
+declarations change.
+
 ## Stage 313: add-depth census
 
 `Intel/TlaPRepackDepth.lean` counts the half-up adds on each A-window word's
@@ -4502,4 +4510,5 @@ lake build Intel
 310. Stage 310: generic chain and instances.
 311. Stage 311: simple-chain census.
 312. Stage 312: the mad value chain.
-313. Stage 313 (this PR): add-depth census.
+313. Stage 313: add-depth census.
+314. Stage 314 (this PR): consolidated status.

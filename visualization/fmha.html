@@ -150,6 +150,7 @@
     <tr><td>311</td><td>#317</td><td>simple-chain census (56 exp + 8 mad)</td></tr>
     <tr><td>312</td><td>#318</td><td>mad value chain</td></tr>
     <tr><td>313</td><td>#319</td><td>add-depth census</td></tr>
+    <tr><td>314</td><td>#320</td><td>consolidated status</td></tr>
   </table>
 </section>
 
@@ -222,9 +223,12 @@
   <table>
     <tr><th>Gap</th><th>Status</th></tr>
     <tr><td>LSE variant <code>math.log</code></td><td><span class="tag ok">imported, 2694/2694 decoded, hardware Passed</span></td></tr>
-    <tr><td>Program-level DPAS composition with the A/B reload schedule and loop</td><td><span class="tag pending">physical layout + PC 1004/1543 bridges proved</span></td></tr>
-    <tr><td>Float-valued half-ulp bound of the RNE conversion</td><td><span class="tag pending">structural bound proved</span></td></tr>
-    <tr><td>Causal hardware conformance</td><td><span class="tag pending">LSE example rejects --is_causal; plain reference broken</span></td></tr>
+    <tr><td>Program-level DPAS composition with the A/B reload schedule and loop</td><td><span class="tag pending">physical layout, A windows and simple P chains proved; longer chains open</span></td></tr>
+    <tr><td>Half-ulp conversion bound</td><td><span class="tag ok">significand, exponent, FP32 word, subnormal and special values</span></td></tr>
+    <tr><td>P repack</td><td><span class="tag ok">16 moves, 272-word map, <code>readA16</code>, 64 simple value chains</span></td></tr>
+    <tr><td>Longer P chains</td><td><span class="tag pending">50 depth-2 + 32 depth-3 words; 8 load words opaque</span></td></tr>
+    <tr><td>Flat vs global register view</td><td><span class="tag pending">ALU/math flat view and repack global view separate</span></td></tr>
+    <tr><td>Causal hardware conformance</td><td><span class="tag gap">plain runner fails at kernel launch; LSE rejects --is_causal</span></td></tr>
     <tr><td>Shapes</td><td><span class="tag ok">256/512/1024, batch 2, 2 heads Passed</span></td></tr>
     <tr><td>Per-op MUFU samples</td><td><span class="tag ok">measured: exp 1.98e-07, inv 1.15e-07, log 7.66e-08</span></td></tr>
     <tr><td>Plain prefill runner <code>--verify=1</code></td><td><span class="tag gap">kErrorInternal on the lab host</span></td></tr>
