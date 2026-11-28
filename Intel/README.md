@@ -2841,6 +2841,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 288: the loop's initial counter
+
+The tile counter is initialized in the prologue at PC 39, `r1.10 = r10.0 +
+r9.0` (`fmhaLoopInit_value`), the scheduler's virtual tile index. Combined
+with the tail's exit condition, the loop runs from that tile to
+`seq_kv >> 5`; the exact workgroup-to-tile mapping is the next
+scheduler-level step.
+
 ## Stage 287: loop counter and bound
 
 The tail's `add r1.10, 1` and `shr r2.2, r1.14, 5` are proved
@@ -4234,4 +4242,5 @@ lake build Intel
 284. Stage 284: control-flow census.
 285. Stage 285: the KV-tile loop.
 286. Stage 286: the loop tail.
-287. Stage 287 (this PR): loop counter and bound.
+287. Stage 287: loop counter and bound.
+288. Stage 288 (this PR): the loop's initial counter.

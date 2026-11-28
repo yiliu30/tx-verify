@@ -34,7 +34,7 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (227 jobs) and `Tools/check_axioms.py --all`
-  (2488 theorems, 877 documented exceptions at stage 287).
+  (2491 theorems, 879 documented exceptions at stage 288).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -310,6 +310,7 @@ from `Classical.choose` in the racing-store model.
 | 285 | #291 | the KV-tile loop |
 | 286 | #292 | the loop tail |
 | 287 | #293 | loop counter and bound |
+| 288 | #294 | the loop's initial counter |
 
-The stack is intentionally one PR per stage (#64-#293), as requested. The
+The stack is intentionally one PR per stage (#64-#294), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
