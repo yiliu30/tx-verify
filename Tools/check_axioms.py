@@ -538,6 +538,10 @@ KNOWN = {
     "IntelGpu.load1401_feeds_B46": {"Classical.choice"},
     "IntelGpu.load1401_feeds_B54": {"Classical.choice"},
     "IntelGpu.fmha_vload_summary": {"Classical.choice"},
+    # Stage 275: V-window persistence.
+    "IntelGpu.pv_vwindow_untouched": {"Classical.choice"},
+    "IntelGpu.pv_vwindow_persists": {"Classical.choice"},
+    "IntelGpu.fmha_window_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -2955,6 +2959,9 @@ THEOREMS = [
     ("Intel.TlaFmhaPhys", "IntelGpu.load1401_feeds_B46"),
     ("Intel.TlaFmhaPhys", "IntelGpu.load1401_feeds_B54"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_vload_summary"),
+    ("Intel.TlaFmhaWindow", "IntelGpu.pv_vwindow_untouched"),
+    ("Intel.TlaFmhaWindow", "IntelGpu.pv_vwindow_persists"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_window_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),

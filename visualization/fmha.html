@@ -111,6 +111,7 @@
     <tr><td>272</td><td>#278</td><td>hardware conformance breadth (256/512/1024, batch 2, 2 heads)</td></tr>
     <tr><td>273</td><td>#279</td><td>physical 8x8x16 BF16 layout and load bridges</td></tr>
     <tr><td>274</td><td>#280</td><td>PV V-load coverage (B bases 30/38/46/54)</td></tr>
+    <tr><td>275</td><td>#281</td><td>V-window persistence (r30..r61)</td></tr>
   </table>
 </section>
 
@@ -125,6 +126,7 @@
     <tr><td>QP split 32 + 32</td><td><code>qkDpas_length</code>, <code>pvDpas_length</code></td></tr>
     <tr><td>Atom slab value and frame</td><td><code>fmhaAtomStep_acc0</code>, <code>fmhaAtomStep_frame</code></td></tr>
     <tr><td>BF16 atom semantics (`fmhaBf16Slab`)</td><td><code>fmhaAtomStep_acc0</code></td></tr>
+    <tr><td>V window r30..r61 unchanged from loads to first PV DPAS</td><td><code>pv_vwindow_untouched</code>, <code>pv_vwindow_persists</code></td></tr>
     <tr><td>Physical layout + A/B load bridges</td><td><code>physRun_fixed_acc</code>, <code>load1004_feeds_physA</code>, <code>load1401_feeds_B46</code>, <code>load1402_feeds_B30</code></td></tr>
     <tr><td>All 64 DPAS operands are `:bf`</td><td><code>fmhaPrefill_dpas_bf16</code></td></tr>
     <tr><td>QK^T DPAS-only chain = 8 slabs per block</td><td><code>qk42_sum</code>, <code>qk50_sum</code>, <code>qk58_sum</code>, <code>qk66_sum</code></td></tr>

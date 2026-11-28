@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 275: V-window persistence
+
+`Intel/TlaFmhaWindow.lean` proves the V tile `r30..r61` is untouched between
+the loads at PCs 1401/1402 and the first PV DPAS at PC 1456: a static check
+over PCs 1403-1455 (`pv_vwindow_untouched`) and a semantic check that runs
+that slice through the FMHA dispatcher on a concrete machine
+(`pv_vwindow_persists`). This is the frame prerequisite for composing the
+load -> DPAS dataflow.
+
 ## Stage 274: PV V-load coverage
 
 The 16-register V loads at PC 1401 (`r46:16`) and PC 1402 (`r30:16`) each
@@ -4119,4 +4128,5 @@ lake build Intel
 271. Stage 271: measured MUFU samples.
 272. Stage 272: hardware conformance breadth.
 273. Stage 273: physical 8x8x16 BF16 layout.
-274. Stage 274 (this PR): PV V-load coverage.
+274. Stage 274: PV V-load coverage.
+275. Stage 275 (this PR): V-window persistence.
