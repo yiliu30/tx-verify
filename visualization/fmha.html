@@ -149,6 +149,7 @@
     <tr><td>310</td><td>#316</td><td>generic chain and four instances</td></tr>
     <tr><td>311</td><td>#317</td><td>simple-chain census (56 exp + 8 mad)</td></tr>
     <tr><td>312</td><td>#318</td><td>mad value chain</td></tr>
+    <tr><td>313</td><td>#319</td><td>add-depth census</td></tr>
   </table>
 </section>
 
@@ -197,6 +198,7 @@
     <tr><td>Generic exp &rarr; add &rarr; move chain; four parsed instances</td><td><code>exp_add_move_chain</code>, <code>prefillSimpleChains_pcs</code></td></tr>
     <tr><td>56 simple exp chains + 8 mad chains</td><td><code>simpleExpChainCount</code>, <code>simpleExpChain_value</code>, <code>simpleMadChainCount</code></td></tr>
     <tr><td>PC 1313 mad &rarr; 1387 add &rarr; 1393 repack value form</td><td><code>pMad1313_value</code>, <code>mad1313_add1387_mov1393</code></td></tr>
+    <tr><td>A window: 8 load, 182 depth-1, 50 depth-2, 32 depth-3 adds</td><td><code>prefillADepths_zero</code>, <code>prefillADepths_one</code>, <code>prefillADepths_two</code>, <code>prefillADepths_three</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

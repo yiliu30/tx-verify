@@ -2841,6 +2841,13 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 313: add-depth census
+
+`Intel/TlaPRepackDepth.lean` counts the half-up adds on each A-window word's
+ancestry. Of the 272 words, 8 come from the PC 1367 load, 182 have one add,
+50 have two adds, and 32 have three; the depth sum is 378
+(`prefillADepths_*`). This quantifies the remaining multi-add value work.
+
 ## Stage 312: the mad value chain
 
 `Intel/TlaPExpChainMad.lean` models the PC 1313 mad `r49 = -r4.7 * r49 +
@@ -4494,4 +4501,5 @@ lake build Intel
 309. Stage 309: the first exp -> add -> repack value chain.
 310. Stage 310: generic chain and instances.
 311. Stage 311: simple-chain census.
-312. Stage 312 (this PR): the mad value chain.
+312. Stage 312: the mad value chain.
+313. Stage 313 (this PR): add-depth census.
