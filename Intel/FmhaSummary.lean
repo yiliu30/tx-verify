@@ -13,6 +13,7 @@ public import Intel.TlaFmhaPhys
 public import Intel.TlaFmhaWindow
 public import Intel.TlaBf16HalfUp
 public import Intel.TlaWordView
+public import Intel.FmhaCfg
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -265,6 +266,17 @@ def FmhaWordViewSummary : Prop :=
 theorem fmha_wordview_summary : FmhaWordViewSummary :=
   ⟨wordAt_setWord_same, wordAt_setWord_frame⟩
 
+/-- Control-flow census: labels, jumps and target validity. -/
+def FmhaCfgSummary : Prop :=
+  fmhaJmps.length = 11 ∧ fmhaLabels.length = 19 ∧
+  (fmhaJmps.filter (fun j => j.predicate ≠ "(W) jmpi")).length = 7 ∧
+  fmhaJmps.all (fun j => fmhaLabels.contains j.target) = true ∧
+  fmhaLabels.Nodup
+
+theorem fmha_cfg_summary : FmhaCfgSummary :=
+  ⟨fmhaJmps_length, fmhaLabels_length, fmhaJmps_predicated,
+   fmhaJmp_targets_valid, fmhaLabels_nodup⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -273,13 +285,14 @@ theorem fmha_prefill_summary :
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
-    FmhaPMovSummary ∧ FmhaWordViewSummary :=
+    FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
    fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
-   fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary⟩
+   fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
+   fmha_cfg_summary⟩
 
 end IntelGpu
