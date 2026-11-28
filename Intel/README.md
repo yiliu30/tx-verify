@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 310: generic chain and instances
+
+`Intel/TlaPExpChainAll.lean` generalizes the stage-309 chain to arbitrary exp
+destination/source, add destination and move destination.
+`exp_add_move_chain` proves the value form for lane `l < 16`; four instances
+are recorded (PCs 1375/1378/1381, 1318/1388/1394, 1323/1376/1389,
+1308/1379/1390), with census checks against the parsed exp specs and the
+add/move PC lists.
+
 ## Stage 309: the first exp -> add -> repack value chain
 
 The ALU/math steps use a flat per-window register view while the repack uses
@@ -4465,4 +4474,5 @@ lake build Intel
 306. Stage 306: full producer census of the half-up block.
 307. Stage 307: producer chain of the A window.
 308. Stage 308: parsed exp producers.
-309. Stage 309 (this PR): the first exp -> add -> repack value chain.
+309. Stage 309: the first exp -> add -> repack value chain.
+310. Stage 310 (this PR): generic chain and instances.
