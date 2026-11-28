@@ -14,6 +14,7 @@ public import Intel.TlaFmhaWindow
 public import Intel.TlaBf16HalfUp
 public import Intel.TlaWordView
 public import Intel.FmhaCfg
+public import Intel.FmhaLoop
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -277,6 +278,21 @@ theorem fmha_cfg_summary : FmhaCfgSummary :=
   ⟨fmhaJmps_length, fmhaLabels_length, fmhaJmps_predicated,
    fmhaJmp_targets_valid, fmhaLabels_nodup⟩
 
+/-- The KV-tile loop: back edge 1684 -> label at 959, with all phases inside. -/
+def FmhaLoopSummary : Prop :=
+  fmhaLabelPc "_0_035" = some 959 ∧
+  (fmhaParsedAt 1684).bind parseTlaJmpInstr =
+    some ⟨"(W) jmpi", "_0_035"⟩ ∧
+  (fmhaParsedAt 1680).bind parseTlaJmpInstr =
+    some ⟨"(W&~f3.0) jmpi", "_0_034"⟩ ∧
+  qkDpasPcs.all (fun pc => 959 ≤ pc && pc ≤ 1684) = true ∧
+  pvDpasPcs.all (fun pc => 959 ≤ pc && pc ≤ 1684) = true ∧
+  expPcs.all (fun pc => 959 ≤ pc && pc ≤ 1684) = true
+
+theorem fmha_loop_summary : FmhaLoopSummary :=
+  ⟨fmhaLoop_label_035, fmhaLoop_backedge, fmhaLoop_exit,
+   fmhaLoop_qk_inside, fmhaLoop_pv_inside, fmhaLoop_exp_inside⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -285,7 +301,8 @@ theorem fmha_prefill_summary :
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
-    FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary :=
+    FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaCfgSummary ∧
+    FmhaLoopSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -293,6 +310,6 @@ theorem fmha_prefill_summary :
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
-   fmha_cfg_summary⟩
+   fmha_cfg_summary, fmha_loop_summary⟩
 
 end IntelGpu
