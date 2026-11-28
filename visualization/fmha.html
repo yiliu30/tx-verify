@@ -158,6 +158,7 @@
     <tr><td>319</td><td>#325</td><td>16-lane divergence counterexample</td></tr>
     <tr><td>320</td><td>#326</td><td>causal LSE conformance</td></tr>
     <tr><td>321</td><td>#327</td><td>KV-loop iteration count</td></tr>
+    <tr><td>322</td><td>#328</td><td>physical pv98 group over repacked A</td></tr>
   </table>
 </section>
 
@@ -213,6 +214,7 @@
     <tr><td>Flat and global views agree for windows of at most 8 lanes</td><td><code>flatWrite_eq_gWrite_of_le8</code>, <code>flatRead_eq_gRead_of_lt8</code></td></tr>
     <tr><td>16-lane flat and global writes differ</td><td><code>flatWrite_ne_gWrite_16</code></td></tr>
     <tr><td>KV loop runs <code>max 1 (bound - init)</code> bodies</td><td><code>kvBodyCount_eq</code>, <code>fmhaLoopBodyCount</code></td></tr>
+    <tr><td>pv98 group: initial block + two physical slabs over repacked A</td><td><code>pv98_phys_sum_repacked</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

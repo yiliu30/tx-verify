@@ -44,6 +44,7 @@ public import Intel.TlaPExpChainMad
 public import Intel.TlaPRepackDepth
 public import Intel.TlaPExpChain2
 public import Intel.TlaPRepackSpill
+public import Intel.TlaFmhaPv98
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -841,6 +842,23 @@ def FmhaLoopCountSummary : Prop :=
 theorem fmha_loopcount_summary : FmhaLoopCountSummary :=
   kvBodyCount_eq
 
+/-- The physical pv98 PV group over the repacked A window. -/
+def FmhaPv98Summary : Prop :=
+  pv98.length = 2 ∧
+  pv98.all (fun d => 31 ≤ d.srcB) = true ∧
+  (∀ (rf : RegFile) (m n : Nat), m < 8 → n < 8 →
+    readTileC (physRun pv98 rf) 98 m n =
+      readTileC rf 98 m n + (pv98.map (fun d => physSlab rf d m n)).sum) ∧
+  (∀ (rf : RegFile) (m n : Nat), m < 4 → n < 8 →
+    readTileC (physRun pv98 (pRunReg rf prefillPWordMoveList)) 98 m n =
+      readTileC (pRunReg rf prefillPWordMoveList) 98 m n +
+        (pv98.map (fun d => dpasSlab 16
+          (fun k m' => bf16Half (pRepackDword rf (8 * (d.srcA + m' - 14) + k / 2)) k)
+          (fun k n' => readB16 rf d.srcB k n') m n)).sum)
+
+theorem fmha_pv98_summary : FmhaPv98Summary :=
+  ⟨pv98_length, pv98_B_above, pv98_phys_sum, pv98_phys_sum_repacked⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -862,7 +880,7 @@ theorem fmha_prefill_summary :
     FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary ∧ FmhaPExpChainCensusSummary ∧
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
     FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary ∧
-    FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary :=
+    FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary ∧ FmhaPv98Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -882,7 +900,7 @@ theorem fmha_prefill_summary :
    fmha_pexpchainall_summary, fmha_pexpchaincensus_summary, fmha_pexpchainmad_summary,
    fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
    fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary,
-   fmha_loopcount_summary⟩
+   fmha_loopcount_summary, fmha_pv98_summary⟩
 
 
 end IntelGpu
