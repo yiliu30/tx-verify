@@ -44,6 +44,7 @@ public import Intel.TlaPExpChainMad
 public import Intel.TlaPRepackDepth
 public import Intel.TlaPExpChain2
 public import Intel.TlaPRepackSpill
+public import Intel.TlaGlobalView
 public import Intel.TlaEpilogue
 public import Intel.TlaMask
 
@@ -785,6 +786,29 @@ def FmhaPRepackSpillSummary : Prop :=
 theorem fmha_prepackspill_summary : FmhaPRepackSpillSummary :=
   ⟨store566_spec, load1367_spec, load1367_store566_roundtrip⟩
 
+/-- The global register-view layer: read/frame laws and the identification of
+the global P-steps. -/
+def FmhaGlobalViewSummary : Prop :=
+  (∀ (rf : RegFile) (base lanes lane : Nat) (f : Nat → Word),
+    lane < lanes → lane < 16 →
+    gWrite rf base lanes f (base + lane / 8) (lane % 8) = f lane) ∧
+  (∀ (rf : RegFile) (base lanes r e : Nat) (f : Nat → Word),
+    r < base ∨ 8 ≤ e ∨ lanes ≤ (r - base) * 8 + e →
+    gWrite rf base lanes f r e = rf r e) ∧
+  (∀ (rf : RegFile) (base lane : Nat), lane < 8 → gRead rf base lane = rf base lane) ∧
+  (∀ (rf : RegFile) (base lane : Nat), 8 ≤ lane → lane < 16 →
+    gRead rf base lane = rf (base + 1) (lane - 8)) ∧
+  (∀ (model : MufuModel) (rf : RegFile) (dst src : Nat),
+    pExpStep model rf dst src =
+      gWrite rf dst 16 (fun lane => model.expFun (gRead rf src lane))) ∧
+  (∀ (rf : RegFile) (dst src : Nat),
+    pAddStep rf dst src =
+      gWrite rf dst 16 (fun lane => gRead rf src lane + 0x8000))
+
+theorem fmha_globalview_summary : FmhaGlobalViewSummary :=
+  ⟨gWrite_read, gWrite_frame, gRead_first8, gRead_cross,
+   pExpStep_eq_gWrite, pAddStep_eq_gWrite⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -805,7 +829,7 @@ theorem fmha_prefill_summary :
     FmhaPRepackProvChainSummary ∧ FmhaPRepackProvSpecSummary ∧
     FmhaPExpChainSummary ∧ FmhaPExpChainAllSummary ∧ FmhaPExpChainCensusSummary ∧
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
-    FmhaPRepackSpillSummary :=
+    FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -823,7 +847,8 @@ theorem fmha_prefill_summary :
    fmha_prepackprovsrc_summary, fmha_prepackprovfull_summary,
    fmha_prepackprovchain_summary, fmha_prepackprovspec_summary, fmha_pexpchain_summary,
    fmha_pexpchainall_summary, fmha_pexpchaincensus_summary, fmha_pexpchainmad_summary,
-   fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary⟩
+   fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
+   fmha_globalview_summary⟩
 
 
 end IntelGpu

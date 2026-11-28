@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 317: global register-view layer
+
+`Intel/TlaGlobalView.lean` adds the generic global reader/writer:
+`gRead rf base lane` and `gWrite rf base lanes f`, with the read/frame laws
+(`gWrite_read`, `gWrite_frame`), the first-8/cross-register split
+(`gRead_first8`, `gRead_cross`) and the identification of `pExpStep` and
+`pAddStep` with `gWrite`. This is the foundation for bridging the flat
+ALU/math window view.
+
 ## Stage 316: spill/reload provenance of the eight load words
 
 `Intel/TlaPRepackSpill.lean` shows that the PC 1367 load supplying the eight
@@ -4530,4 +4539,5 @@ lake build Intel
 313. Stage 313: add-depth census.
 314. Stage 314: consolidated status.
 315. Stage 315: the first depth-2 value chain.
-316. Stage 316 (this PR): spill/reload provenance of the eight load words.
+316. Stage 316: spill/reload provenance of the eight load words.
+317. Stage 317 (this PR): global register-view layer.
