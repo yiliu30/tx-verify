@@ -79,7 +79,7 @@ theorem runFmha_prefillPWord (m : TlaFullMachine) :
 
 /-- Every word of the final A window after the dispatcher run is the traced
 source word. -/
-theorem runFmha_prefillPvA (m : TlaFullMachine) (i : Nat) (hi : i < 256) :
+theorem runFmha_prefillPvA (m : TlaFullMachine) (i : Nat) (hi : i < 272) :
     gWordAt (runFmha m prefillPWordInstrs).state.regs (14 * 16 + i) =
       gWordAt m.state.regs (prefillPvATrace.getD i 0) := by
   rw [runFmha_prefillPWord, gWordAt_pRunReg, prefillPvATrace_getD i hi]
