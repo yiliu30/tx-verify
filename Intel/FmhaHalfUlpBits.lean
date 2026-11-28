@@ -1,0 +1,158 @@
+-- SPDX-License-Identifier: Apache-2.0
+module
+
+public import Intel.FmhaHalfUlpBinade
+
+@[expose] public section
+
+/-!
+# The FP32 word behind the half-ulp bound
+
+`Intel/FmhaHalfUlpBinade.lean` proves the half-ulp bound for a 24-bit
+significand and a biased exponent. This module extracts those fields from the
+FP32 word and connects them to the half-up result:
+
+* `fpSigBV` is `2^23 | mantissa`;
+* `fpExp` is the biased exponent of the input;
+* `fpRSigBV`/`fpRExp` are the significand and exponent of
+  `((x + 0x8000) >>> 16)`, the BF16 high half;
+* `halfUpRoundBits_bits_bv` proves the rounded significand equals
+  `fpRSigBV`, or twice it on a carry to the next binade;
+* `fp32Scaled_roundBits_eq` turns that into the scaled-value equality;
+* `bf16RoundHalfUp_word_halfUlp` is the word-level two-sided bound.
+
+Normalized inputs are assumed (`exponent <= 254`); subnormals are separate.
+-/
+
+namespace IntelGpu
+
+/-- The 24-bit significand `2^23 | mantissa` of an FP32 word. -/
+def fpSigBV (x : Word) : BitVec 24 :=
+  (0x800000 : BitVec 24) ||| (x &&& 0x7FFFFF).setWidth 24
+
+/-- The significand of the rounded high half, in a 25-bit accumulator. -/
+def fpRSigBV (x : Word) : BitVec 25 :=
+  (0x800000 : BitVec 25) + ((((x + 0x8000) >>> 16) &&& 0x7F).setWidth 25 <<< 16)
+
+/-- The biased exponent of the input. -/
+def fpExp (x : Word) : Nat := ((x >>> 23) &&& 0xFF).toNat
+
+/-- The biased exponent of the rounded high half. -/
+def fpRExp (x : Word) : Nat := (((x + 0x8000) >>> 23) &&& 0xFF).toNat
+
+/-- The input significand as a `Nat`. -/
+def fpSig (x : Word) : Nat := (fpSigBV x).toNat
+
+/-- The rounded significand as a `Nat`. -/
+def fpRSig (x : Word) : Nat := (fpRSigBV x).toNat
+
+/-- The sign bit as a `Bool`. -/
+def fpNeg (x : Word) : Bool := ((x >>> 31) &&& 1) == 1
+
+set_option maxRecDepth 1000000 in
+/-- The rounded significand is `fpRSigBV`, or twice it on a carry. -/
+theorem halfUpRoundBits_bits_bv (x : Word) :
+    halfUpRoundBits (fpSigBV x) =
+      if (((x + 0x8000) >>> 23) &&& 0xFF) == ((x >>> 23) &&& 0xFF) then
+        fpRSigBV x
+      else
+        fpRSigBV x * 2 := by
+  unfold halfUpRoundBits fpSigBV fpRSigBV
+  bv_decide
+
+set_option maxRecDepth 1000000 in
+/-- The exponent field either stays or increments by one. -/
+theorem fpRExp_bv_cases (x : Word) (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word)) :
+    (((x + 0x8000) >>> 23) &&& 0xFF) = ((x >>> 23) &&& 0xFF) ∨
+    (((x + 0x8000) >>> 23) &&& 0xFF) = ((x >>> 23) &&& 0xFF) + 1 := by
+  bv_decide
+
+set_option maxRecDepth 1000000 in
+theorem fpRSigBV_lt (x : Word) : fpRSigBV x < (0x1000000 : BitVec 25) := by
+  unfold fpRSigBV
+  bv_decide
+
+theorem fpRSigBV_toNat_lt (x : Word) : (fpRSigBV x).toNat < 2 ^ 24 := by
+  have h := fpRSigBV_lt x
+  rw [BitVec.lt_def] at h
+  simpa using h
+
+theorem fpRSigBV_toNat_mul_two (x : Word) :
+    (fpRSigBV x * 2).toNat = 2 * (fpRSigBV x).toNat := by
+  rw [BitVec.toNat_mul]
+  have h2v : BitVec.toNat (2 : BitVec 25) = 2 := by decide
+  rw [h2v]
+  have h := fpRSigBV_toNat_lt x
+  have h2 : 2 * (fpRSigBV x).toNat < 2 ^ 25 := by omega
+  rw [Nat.mul_comm (fpRSigBV x).toNat 2, Nat.mod_eq_of_lt h2]
+
+theorem fpExp_succ_toNat (x : Word) (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word)) :
+    (((x >>> 23) &&& 0xFF) + 1).toNat = fpExp x + 1 := by
+  rw [BitVec.toNat_add]
+  have h1v : BitVec.toNat (1 : BitVec 32) = 1 := by decide
+  rw [h1v]
+  have hle : ((x >>> 23) &&& 0xFF).toNat ≤ 254 := by
+    have := (BitVec.le_def.mp hE)
+    simpa using this
+  have h2 : (((x >>> 23) &&& 0xFF).toNat + 1) < 2 ^ 32 := by omega
+  rw [Nat.mod_eq_of_lt h2]
+  rfl
+
+theorem fpRExp_carry (x : Word) (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word))
+    (hneq : (((x + 0x8000) >>> 23) &&& 0xFF) ≠ ((x >>> 23) &&& 0xFF)) :
+    fpRExp x = fpExp x + 1 := by
+  rcases fpRExp_bv_cases x hE with h | h
+  · exact absurd h hneq
+  · have h' : (((x + 0x8000) >>> 23) &&& 0xFF).toNat =
+        (((x >>> 23) &&& 0xFF) + 1).toNat := congrArg BitVec.toNat h
+    unfold fpRExp fpExp
+    exact h'.trans (fpExp_succ_toNat x hE)
+
+set_option maxRecDepth 1000000 in
+/-- The scaled input significand and the scaled rounded high half agree. -/
+theorem fp32Scaled_roundBits_eq (x : Word) (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word)) :
+    ((halfUpRoundBits (fpSigBV x)).toNat : Int) * (2 : Int) ^ (fpExp x) =
+      ((fpRSigBV x).toNat : Int) * (2 : Int) ^ (fpRExp x) := by
+  by_cases hc : (((x + 0x8000) >>> 23) &&& 0xFF) == ((x >>> 23) &&& 0xFF)
+  · have hbeq : (((x + 0x8000) >>> 23) &&& 0xFF) = ((x >>> 23) &&& 0xFF) := by
+      simpa using hc
+    have hbits := halfUpRoundBits_bits_bv x
+    rw [if_pos hc] at hbits
+    have hR : (halfUpRoundBits (fpSigBV x)).toNat = (fpRSigBV x).toNat := by rw [hbits]
+    have hEeq : fpRExp x = fpExp x := by
+      unfold fpRExp fpExp
+      exact congrArg BitVec.toNat hbeq
+    rw [hR, hEeq]
+  · have hbits := halfUpRoundBits_bits_bv x
+    rw [if_neg hc] at hbits
+    have hR : (halfUpRoundBits (fpSigBV x)).toNat = 2 * (fpRSigBV x).toNat := by
+      rw [hbits, fpRSigBV_toNat_mul_two]
+    have hE1 := fpRExp_carry x hE (by simpa using hc)
+    rw [hR, hE1]
+    push_cast
+    rw [show (2 : Int) ^ (fpExp x + 1) = 2 * (2 : Int) ^ (fpExp x) by
+      rw [Int.pow_succ, Int.mul_comm]]
+    rw [Int.mul_left_comm ((fpRSigBV x).toNat) 2 ((2 : Int) ^ (fpExp x)), Int.mul_assoc]
+
+theorem fp32Scaled_congr (s : Bool) {a b e f : Nat}
+    (h : (a : Int) * (2 : Int) ^ e = (b : Int) * (2 : Int) ^ f) :
+    fp32Scaled s b f = fp32Scaled s a e := by
+  cases s <;> simp [fp32Scaled, h]
+
+set_option maxRecDepth 1000000 in
+/-- The word-level half-ulp bound for normalized FP32 inputs. -/
+theorem bf16RoundHalfUp_word_halfUlp (x : Word)
+    (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word)) :
+    fp32Scaled (fpNeg x) (fpRSig x) (fpRExp x) -
+        fp32Scaled (fpNeg x) (fpSig x) (fpExp x) ≤ (2 : Int) ^ (fpExp x + 15) ∧
+    fp32Scaled (fpNeg x) (fpSig x) (fpExp x) -
+        fp32Scaled (fpNeg x) (fpRSig x) (fpRExp x) ≤ (2 : Int) ^ (fpExp x + 15) := by
+  have hscaled := fp32Scaled_roundBits_eq x hE
+  have hsub : fp32Scaled (fpNeg x) (fpRSig x) (fpRExp x) =
+      fp32Scaled (fpNeg x) (halfUpRoundBits (fpSigBV x)).toNat (fpExp x) :=
+    fp32Scaled_congr (fpNeg x) hscaled
+  have hb := fp32Scaled_halfUlp (fpNeg x) (fpSigBV x) (fpExp x)
+  rw [hsub]
+  exact hb
+
+end IntelGpu

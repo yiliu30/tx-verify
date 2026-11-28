@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 299: the FP32 word behind the half-ulp bound
+
+`Intel/FmhaHalfUlpBits.lean` extracts the significand and biased exponent
+from the FP32 word (`fpSigBV`, `fpExp`) and from the rounded high half
+(`fpRSigBV`, `fpRExp`). `halfUpRoundBits_bits_bv` proves the rounded
+significand equals `fpRSigBV`, or twice it on a carry;
+`fp32Scaled_roundBits_eq` turns that into the scaled-value equality; and
+`bf16RoundHalfUp_word_halfUlp` is the word-level two-sided half-ulp bound for
+normalized inputs (`exponent <= 254`). Subnormals remain separate.
+
 ## Stage 298: the exponent-scaled half-ulp bound
 
 `Intel/FmhaHalfUlpBinade.lean` represents a normalized FP32 value exactly as
@@ -4353,4 +4363,5 @@ lake build Intel
 295. Stage 295: every PV A window.
 296. Stage 296: half-up provenance of the repack sources.
 297. Stage 297: the loaded V window at `r30`.
-298. Stage 298 (this PR): the exponent-scaled half-ulp bound.
+298. Stage 298: the exponent-scaled half-ulp bound.
+299. Stage 299 (this PR): the FP32 word behind the half-ulp bound.
