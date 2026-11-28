@@ -2841,6 +2841,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 287: loop counter and bound
+
+The tail's `add r1.10, 1` and `shr r2.2, r1.14, 5` are proved
+(`fmhaLoopInc_value`, `fmhaLoopBound_value`), and `fmhaLoopExit_counter`
+gives the exit condition in terms of the sequence length: exit iff
+`(seq_kv >> 5) <= counter + 1`.
+
+## Stage 286: the loop tail
+
+The tail increments `r1.10`, computes the bound `r2.2 = r1.14 >> 5`, sets
+`f3.0 = (r1.10 < r2.2)`, and exits via `(W&~f3.0) jmpi _0_034` exactly when
+the counter has reached the bound; otherwise `(W) jmpi _0_035` is the back
+edge. `fmhaLoopExit_iff` proves the exit condition and
+`fmhaBackJmp_taken` the unconditional back edge.
+
 ## Stage 285: the KV-tile loop
 
 The prefill has one back edge: PC 1684 `(W) jmpi _0_035` targets the label
@@ -4217,4 +4232,6 @@ lake build Intel
 282. Stage 282: the add-0x8000 instruction.
 283. Stage 283: 16-bit word view.
 284. Stage 284: control-flow census.
-285. Stage 285 (this PR): the KV-tile loop.
+285. Stage 285: the KV-tile loop.
+286. Stage 286: the loop tail.
+287. Stage 287 (this PR): loop counter and bound.
