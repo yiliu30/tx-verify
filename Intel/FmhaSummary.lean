@@ -48,6 +48,7 @@ public import Intel.TlaFmhaPv98
 public import Intel.TlaFmhaPvGroup
 public import Intel.TlaFmhaPvGroups
 public import Intel.TlaFmhaPvB30
+public import Intel.TlaFmhaPvMixed
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -919,6 +920,26 @@ def FmhaPvB30Summary : Prop :=
 theorem fmha_pvb30_summary : FmhaPvB30Summary :=
   ⟨pvB30Atoms_length, pvB30Atoms_srcB, pvB30Atoms_slab⟩
 
+/-- The eight mixed PV groups: one repacked slab and one constant-128 slab. -/
+def FmhaPvMixedSummary : Prop :=
+  pvMixedGroups.length = 8 ∧
+  pvMixedGroups.all (fun a => ((pvGroup a).filter (fun d => d.srcB = 30)).length = 1) = true ∧
+  pvMixedGroups.all (fun a =>
+    ((pvGroup a).filter (fun d => 31 ≤ d.srcB)).length = 1) = true ∧
+  MixedGroupSpec (pvGroup 74) 74 46 26 18 ∧
+  MixedGroupSpec (pvGroup 82) 82 46 22 14 ∧
+  MixedGroupSpec (pvGroup 106) 106 46 26 18 ∧
+  MixedGroupSpec (pvGroup 114) 114 46 22 14 ∧
+  MixedGroupSpec (pvGroup 138) 138 46 26 18 ∧
+  MixedGroupSpec (pvGroup 146) 146 46 22 14 ∧
+  MixedGroupSpec (pvGroup 170) 170 46 26 18 ∧
+  MixedGroupSpec (pvGroup 178) 178 46 22 14
+
+theorem fmha_pvmixed_summary : FmhaPvMixedSummary :=
+  ⟨pvMixedGroups_length, pvMixedGroups_B30, pvMixedGroups_Babove,
+   pv74_mixed_sum, pv82_mixed_sum, pv106_mixed_sum, pv114_mixed_sum,
+   pv138_mixed_sum, pv146_mixed_sum, pv170_mixed_sum, pv178_mixed_sum⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -941,7 +962,8 @@ theorem fmha_prefill_summary :
     FmhaPExpChainMadSummary ∧ FmhaPRepackDepthSummary ∧ FmhaPExpChain2Summary ∧
     FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary ∧
     FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary ∧ FmhaPv98Summary ∧
-    FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary :=
+    FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary ∧
+    FmhaPvMixedSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -962,7 +984,7 @@ theorem fmha_prefill_summary :
    fmha_prepackdepth_summary, fmha_pexpchain2_summary, fmha_prepackspill_summary,
    fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary,
    fmha_loopcount_summary, fmha_pv98_summary, fmha_pvgroup_summary,
-   fmha_pvgroups_summary, fmha_pvb30_summary⟩
+   fmha_pvgroups_summary, fmha_pvb30_summary, fmha_pvmixed_summary⟩
 
 
 end IntelGpu
