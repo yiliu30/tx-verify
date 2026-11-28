@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 274: PV V-load coverage
+
+The 16-register V loads at PC 1401 (`r46:16`) and PC 1402 (`r30:16`) each
+feed two physical B bases: 46/54 and 30/38. `readB16_writeWindow_sub` proves
+the sub-base bridge, and `load1401_feeds_B46`/`_B54`,
+`load1402_feeds_B30`/`_B38` show the exact memory lanes. Together with the
+Q-side A load at PC 1004, the physical A/B load coverage for the first PV
+tile is in place.
+
 ## Stage 273: physical 8x8x16 BF16 layout
 
 `Intel/TlaFmhaPhys.lean` follows the CUTE Xe DPAS traits
@@ -4109,4 +4118,5 @@ lake build Intel
 270. Stage 270: the FMHA prefill LSE dump.
 271. Stage 271: measured MUFU samples.
 272. Stage 272: hardware conformance breadth.
-273. Stage 273 (this PR): physical 8x8x16 BF16 layout.
+273. Stage 273: physical 8x8x16 BF16 layout.
+274. Stage 274 (this PR): PV V-load coverage.

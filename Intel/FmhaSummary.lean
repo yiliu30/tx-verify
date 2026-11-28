@@ -172,15 +172,24 @@ def FmhaPhysSummary : Prop :=
 theorem fmha_phys_summary : FmhaPhysSummary :=
   ⟨readA16_writeWindow, readB16_writeWindow, parseLoad1004, parseLoad1543⟩
 
+/-- The PV V loads at PCs 1401/1402 feed all four B bases. -/
+def FmhaVLoadSummary : Prop :=
+  (fmhaParsedAt 1401).bind parseTlaBlock2dPlain = some load1401 ∧
+  (fmhaParsedAt 1402).bind parseTlaBlock2dPlain = some load1402
+
+theorem fmha_vload_summary : FmhaVLoadSummary :=
+  ⟨parseLoad1401, parseLoad1402⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
     FmhaConvertSummary ∧ FmhaExecSummary ∧ FmhaPvCensusSummary ∧
     FmhaScheduleSummary ∧ FmhaLseSummary ∧ FmhaBf16Summary ∧
-    FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary :=
+    FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
-   fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary⟩
+   fmha_lse_dump_summary, fmha_mufu_summary, fmha_phys_summary,
+   fmha_vload_summary⟩
 
 end IntelGpu
