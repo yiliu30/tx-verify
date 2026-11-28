@@ -2841,6 +2841,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 300: the machine `add 0x8000`
+
+`Intel/FmhaHalfUpAdd.lean` connects the bound to the ALU step.
+`add8000Instr dst src` is the `(16|M0)` add form; `add8000_step_value` gives
+`src + 0x8000` on every active lane, `add8000_high_eq` identifies the high
+half with `bf16RoundHalfUp`, and `add8000_high_bound` applies the stage-299
+two-sided bound to the source word. Composing the interleaved add/move order
+remains separate.
+
 ## Stage 299: the FP32 word behind the half-ulp bound
 
 `Intel/FmhaHalfUlpBits.lean` extracts the significand and biased exponent
@@ -4364,4 +4373,5 @@ lake build Intel
 296. Stage 296: half-up provenance of the repack sources.
 297. Stage 297: the loaded V window at `r30`.
 298. Stage 298: the exponent-scaled half-ulp bound.
-299. Stage 299 (this PR): the FP32 word behind the half-ulp bound.
+299. Stage 299: the FP32 word behind the half-ulp bound.
+300. Stage 300 (this PR): the machine `add 0x8000`.
