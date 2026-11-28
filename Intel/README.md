@@ -2841,6 +2841,13 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 319: the 16-lane views diverge
+
+`Intel/TlaGlobalViewDiverge.lean` proves that a 16-lane flat write is not
+the global write (`flatWrite_ne_gWrite_16`): lane 8 lands at flat `(0,8)` but
+global `(1,0)`. This is why the flat ALU/math model needs a global rewrite,
+not a post-processing bridge.
+
 ## Stage 318: short-window flat/global bridge
 
 `Intel/TlaGlobalViewFlat.lean` defines the flat writer and proves that for
@@ -4549,4 +4556,5 @@ lake build Intel
 315. Stage 315: the first depth-2 value chain.
 316. Stage 316: spill/reload provenance of the eight load words.
 317. Stage 317: global register-view layer.
-318. Stage 318 (this PR): short-window flat/global bridge.
+318. Stage 318: short-window flat/global bridge.
+319. Stage 319 (this PR): the 16-lane views diverge.

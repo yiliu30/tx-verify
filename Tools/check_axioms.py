@@ -840,6 +840,9 @@ KNOWN = {
     "IntelGpu.flatWrite_eq_gWrite_of_le8": {"Classical.choice"},
     "IntelGpu.flatRead_eq_gRead_of_lt8": {"Classical.choice"},
     "IntelGpu.fmha_globalviewflat_summary": {"Classical.choice"},
+    # Stage 319: 16-lane divergence.
+    "IntelGpu.flatWrite_ne_gWrite_16": {"Classical.choice"},
+    "IntelGpu.fmha_globalviewdiverge_summary": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3547,6 +3550,8 @@ THEOREMS = [
     ("Intel.TlaGlobalViewFlat", "IntelGpu.flatWrite_eq_gWrite_of_le8"),
     ("Intel.TlaGlobalViewFlat", "IntelGpu.flatRead_eq_gRead_of_lt8"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_globalviewflat_summary"),
+    ("Intel.TlaGlobalViewDiverge", "IntelGpu.flatWrite_ne_gWrite_16"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_globalviewdiverge_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_scalar_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_phase_summary"),
