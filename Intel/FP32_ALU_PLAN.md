@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 418)
+## Status (stage 419)
 
 Done:
 
@@ -85,10 +85,12 @@ Done:
   the generic concrete `fp32Mul` lane value theorem.
 - `Intel/FmhaLseFloat.lean`: LSE `inv`/`log` MUFU budgets, mantissa/exponent
   extraction and the PC 1972 concrete `mad`.
+- `Intel/FmhaLseFloat.lean` also composes PC 1975-1979: the concrete `mad`
+  word, the move and the store, ending in `fmaResultWord`.
 
 Remaining:
 
-- The LSE Horner chain error accumulation and the mov/store composition.
+- The LSE Horner chain error accumulation.
 - Subnormal/zero/overflow/special-value classes and a bit-level FMA.
 
 ## Acceptance

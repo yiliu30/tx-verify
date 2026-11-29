@@ -1032,6 +1032,10 @@ KNOWN = {
     "IntelGpu.lseLogExp_float_value": {"Classical.choice"},
     "IntelGpu.lseLogFinal_float_value": {"Classical.choice"},
     "IntelGpu.fp32_lse_log_summary": {"Classical.choice"},
+    # Stage 419: the LSE mad-move-store composition.
+    "IntelGpu.lseMad_float_word": {"Classical.choice"},
+    "IntelGpu.lseMad_mov_store5_concrete": {"Classical.choice"},
+    "IntelGpu.fp32_lse_store_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
@@ -4388,6 +4392,9 @@ THEOREMS = [
     ("Intel.FmhaLseFloat", "IntelGpu.lseLogExp_float_value"),
     ("Intel.FmhaLseFloat", "IntelGpu.lseLogFinal_float_value"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_lse_log_summary"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseMad_float_word"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseMad_mov_store5_concrete"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_lse_store_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),

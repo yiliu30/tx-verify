@@ -244,6 +244,9 @@ active lane the concrete `fp32Mul` half-ulp bound.
 Stage 418 adds the LSE MUFU budgets (`lseInv_spec`, `lseLog_spec`), the
 software log2 mantissa/exponent extraction, and the PC 1972 concrete `mad`.
 
+Stage 419 composes PC 1975-1979: the concrete `mad` word, the move to `r5`
+and the store, proving the stored lane is `fmaResultWord` under `f32FmaOk`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
