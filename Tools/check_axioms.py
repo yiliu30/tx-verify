@@ -825,6 +825,9 @@ KNOWN = {
     "IntelGpu.parseHorner1968": {"Classical.choice"},
     "IntelGpu.lseHornerChain_value": {"Classical.choice"},
     "IntelGpu.fmha_lse_horner_summary": {"Classical.choice"},
+    # Stage 393: the software log2 contract boundary.
+    "IntelGpu.lseLog2_poly": {"Classical.choice"},
+    "IntelGpu.fmha_lse_log2_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -3988,6 +3991,8 @@ THEOREMS = [
     ("Intel.FmhaLseHorner", "IntelGpu.parseHorner1968"),
     ("Intel.FmhaLseHorner", "IntelGpu.lseHornerChain_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_lse_horner_summary"),
+    ("Intel.FmhaLseLog2Model", "IntelGpu.lseLog2_poly"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_lse_log2_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),

@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 393: the software log2 contract boundary
+
+The software log2 polynomial's numerical accuracy is now an explicit
+contract, mirroring `MufuModel`:
+
+* `LseLog2Model` carries the bit-level coefficient words, a rational
+  reader and the error;
+* `Spec` bounds the bit-level `hornerEval` result on the reduced mantissa
+  interval `[1, 2)`;
+* `lseLog2_poly` proves the executed chain is exactly that bit-level
+  polynomial.
+
+The measured LSE budget (`1.5e-05` absolute) is the current evidence for
+the instantiated error. `FmhaLseLog2ModelSummary` is wired into the
+consolidated summary and headline.
+
+Gates: `lake build Intel`; audit **3245 theorems, 1392 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 392: the LSE log2 Horner chain
 
 The seven coefficient steps at PCs 1962-1968 are a Horner evaluation:
@@ -5781,4 +5800,5 @@ lake build Intel
 389. Stage 389: the LSE combination and first store.
 390. Stage 390: consolidated stage 371-389 coverage.
 391. Stage 391: the LSE software log2 anchors.
-392. Stage 392 (this PR): the LSE log2 Horner chain.
+392. Stage 392: the LSE log2 Horner chain.
+393. Stage 393 (this PR): the software log2 contract boundary.
