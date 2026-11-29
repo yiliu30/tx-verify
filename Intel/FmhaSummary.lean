@@ -64,6 +64,7 @@ public import Intel.TlaPAWindowCensus
 public import Intel.TlaPExpFrags
 public import Intel.TlaPExp1332
 public import Intel.TlaPExp1308
+public import Intel.TlaPLoadWords
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -960,6 +961,20 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The eight PC 1367 load words and the load-window lemma. -/
+def FmhaPLoadWordsSummary : Prop :=
+  (∀ (rf : RegFile) (base : Nat) (e : Exec) (f : Nat → Word),
+    (∀ i, i < 16 → e.elementActive i = true) →
+    ∀ (w : Nat), w < 16 →
+      gWordAt (writeWindow rf ⟨base, 2⟩ e f) (base * 16 + w) =
+        (if w % 2 = 0 then f (w / 2) &&& 0xFFFF else f (w / 2) >>> 16)) ∧
+  (List.range 272).filter (fun i => addDepth i == 0) =
+    [5, 2 * 16 + 2, 11 * 16 + 4, 11 * 16 + 5, 11 * 16 + 6, 11 * 16 + 7,
+     16 * 16 + 10, 16 * 16 + 11]
+
+theorem fmha_ploadwords_summary : FmhaPLoadWordsSummary :=
+  ⟨gWordAt_writeWindow2, loadWords_residual⟩
 
 /-- The nine exp-1308/1327 residual words. -/
 def FmhaPExp1308Summary : Prop :=

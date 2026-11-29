@@ -981,6 +981,9 @@ KNOWN = {
     "IntelGpu.row16x1": {"Classical.choice"},
     "IntelGpu.row1308_value": {"Classical.choice"},
     "IntelGpu.fmha_pexp1308_summary": {"Classical.choice"},
+    # Stage 345: the PC 1367 load words.
+    "IntelGpu.gWordAt_writeWindow2": {"Classical.choice"},
+    "IntelGpu.fmha_ploadwords_summary": {"Classical.choice"},
     # Stage 327: the whole PV phase.
     "IntelGpu.pvDpas_src_lt74": {"Classical.choice"},
     "IntelGpu.pvDpas_acc_ge74": {"Classical.choice"},
@@ -4017,6 +4020,11 @@ THEOREMS = [
     ("Intel.TlaPExp1308", "IntelGpu.row1308_residual"),
     ("Intel.TlaPExp1308", "IntelGpu.row1327_residual"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pexp1308_summary"),
+    ("Intel.TlaPLoadWords", "IntelGpu.gWordAt_writeWindow2"),
+    ("Intel.TlaPLoadWords", "IntelGpu.loadWords_residual"),
+    ("Intel.TlaPLoadWords", "IntelGpu.loadWords_prov"),
+    ("Intel.TlaPLoadWords", "IntelGpu.loadWords_depth"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_ploadwords_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prows2328_summary"),
     ("Intel.TlaWordBits", "IntelGpu.ushr16_land"),
     ("Intel.TlaWordBits", "IntelGpu.or_shift_ushr16"),

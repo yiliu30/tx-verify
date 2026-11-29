@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 345: the PC 1367 load words
+
+`Intel/TlaPLoadWords.lean` closes the census: `awindow_classified` leaves
+exactly eight words outside the value-covered and exp-sourced classes, and
+they are the block2d load at PC 1367:
+
+* `loadWords_residual`: the depth-0 words are exactly `r14` 5, `r16` 2,
+  `r25` 4-7 and `r30` 10-11.
+* `loadWords_prov`: every one has `prefillAProv = other 1367`.
+* `loadWords_depth`: they are exactly the depth-0 census.
+* `gWordAt_writeWindow2`: the word-level value shape of a 16-lane load into
+  a two-register window — word `base*16 + w` is the low half of `f (w/2)`
+  for even `w` and the high half for odd `w`. Composed with stage 316's
+  `load1367_store566_roundtrip`, this identifies the eight values with the
+  PC 566 spill of the pre-block registers.
+
+Every one of the 272 A-window words is now either value-covered (264) or a
+classified PC 1367 reload (8).
+
 ## Stage 344: the exp-1308 and exp-1327 residual words
 
 `Intel/TlaPExp1308.lean` values the last nine exp-sourced residual words:
@@ -4957,4 +4976,5 @@ lake build Intel
 341. Stage 341: closure census of the A window.
 342. Stage 342: the exp-1375 residual words.
 343. Stage 343: the exp-1332 residual words.
-344. Stage 344 (this PR): the exp-1308 and exp-1327 residual words.
+344. Stage 344: the exp-1308 and exp-1327 residual words.
+345. Stage 345 (this PR): the PC 1367 load words.
