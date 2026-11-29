@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 403: the FP32 product decode
+
+The rounded multiply is now an encoded word:
+
+* `fp32MulExp` adds the biased exponents and the binade carry;
+* `fp32Mul` encodes the xor sign, exponent and final fraction;
+* `decodeF32_fp32Mul` proves the result decodes back to those fields for
+  normal operands whose product exponent stays in range.
+
+`Fp32MulSummary` is wired into the consolidated summary and headline.
+Gates: `lake build Intel`; audit **3275 theorems, 1404 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 402: the FP32 multiply result composition
 
 The product's sign, carry and final significand are composed:
@@ -5928,4 +5941,5 @@ lake build Intel
 399. Stage 399: the FP32 significand range.
 400. Stage 400: the FP32 normal encoder.
 401. Stage 401: the FP32 encoder roundtrip.
-402. Stage 402 (this PR): the FP32 multiply result composition.
+402. Stage 402: the FP32 multiply result composition.
+403. Stage 403 (this PR): the FP32 product decode.

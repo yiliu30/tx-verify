@@ -186,6 +186,10 @@ exponent (`f32Exp_encodeF32Normal`) and fraction all match.
 `Intel/Fp32MulResult` composes the product sign (xor), the binade carry and
 the renormalized final significand for the encoder.
 
+`Intel/Fp32MulResult.fp32Mul` encodes the product and
+`decodeF32_fp32Mul` proves it decodes to the sign, exponent and final
+fraction for normal operands whose product exponent stays in range.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

@@ -50,4 +50,38 @@ theorem fpMulSigFinal_frac_lt (p : Nat) (h1 : 2 ^ 46 ≤ p) (h2 : p < 2 ^ 48) :
   have h := fpMulSigFinal_range p h1 h2
   omega
 
+/-- The product's biased exponent with the binade carry. -/
+def fp32MulExp (a b : Word) : Nat :=
+  f32Exp a + f32Exp b - 127 + fpMulCarry (fpMulSig a b)
+
+/-- The FP32 product of two normal values, rounded to nearest-even. -/
+def fp32Mul (a b : Word) : Word :=
+  encodeF32Normal (fpMulSign a b) (fp32MulExp a b)
+    (fpMulSigFinal (fpMulSig a b) - 2 ^ 23)
+
+/-- The product of two normal values decodes back to its fields. -/
+theorem decodeF32_fp32Mul (a b : Word)
+    (ha : 1 ≤ f32Exp a) (ha2 : f32Exp a ≤ 254)
+    (hb : 1 ≤ f32Exp b) (hb2 : f32Exp b ≤ 254)
+    (he : 1 ≤ fp32MulExp a b) (he2 : fp32MulExp a b ≤ 254) :
+    decodeF32 (fp32Mul a b) =
+      .normal (fpMulSign a b) (fp32MulExp a b)
+        (fpMulSigFinal (fpMulSig a b) - 2 ^ 23) := by
+  obtain ⟨hp1, hp2⟩ := fpMulSig_bounds a b
+  have hfrac := fpMulSigFinal_frac_lt (fpMulSig a b) hp1 hp2
+  have hle : fp32MulExp a b ≤ 255 := by omega
+  have hexp : f32Exp (fp32Mul a b) = fp32MulExp a b :=
+    f32Exp_encodeF32Normal _ _ _ hle hfrac
+  have hsign : f32Sign (fp32Mul a b) = fpMulSign a b :=
+    f32Sign_encodeF32Normal _ _ _ hle hfrac
+  have hf : f32Frac (fp32Mul a b) =
+      fpMulSigFinal (fpMulSig a b) - 2 ^ 23 :=
+    f32Frac_encodeF32Normal _ _ _ hle hfrac
+  have hdec : decodeF32 (fp32Mul a b) =
+      .normal (f32Sign (fp32Mul a b)) (f32Exp (fp32Mul a b))
+        (f32Frac (fp32Mul a b)) :=
+    decodeF32_normal (fp32Mul a b) (by rw [hexp]; exact he)
+      (by rw [hexp]; exact he2)
+  rw [hdec, hexp, hsign, hf]
+
 end IntelGpu

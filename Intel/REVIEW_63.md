@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (318 jobs) and `Tools/check_axioms.py --all`
-  (3273 theorems, 1402 documented exceptions and **0 native-certificate**
-  theorems at stage 402; the audit fails on any new native certificate).
+  (3275 theorems, 1404 documented exceptions and **0 native-certificate**
+  theorems at stage 403; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -426,6 +426,7 @@ from `Classical.choose` in the racing-store model.
 | 400 | #406 | the FP32 normal encoder |
 | 401 | #407 | the FP32 encoder roundtrip |
 | 402 | #408 | the FP32 multiply result composition |
+| 403 | #409 | the FP32 product decode |
 
-The stack is intentionally one PR per stage (#64-#408), as requested. The
+The stack is intentionally one PR per stage (#64-#409), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
