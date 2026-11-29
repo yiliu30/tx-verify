@@ -171,6 +171,9 @@ sign/exponent/fraction accessors, the first step of that model.
 `Intel/Fp32MulBase` proves the exact 24-bit significand product lies in
 `[2^46, 2^48)` and the normalization shift brings it to `[2^23, 2^25)`.
 
+`Intel/Fp32MulRound` rounds the exact product to the significand grid with
+ties-to-even: grid multiple, half-quantum error, and exact on multiples.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

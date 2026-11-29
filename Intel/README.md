@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 398: the FP32 rounded multiply core
+
+The rounded multiply is now anchored:
+
+* `fpMulRoundNat p = roundEvenNat (2^shift) p` is a significand-grid
+  multiple within half a quantum (`fpMulRoundNat_dvd`, `_half`);
+* exact grid multiples are unchanged and their significand is the quotient
+  (`fpMulRoundNat_exact`, `fpMulRoundSig_exact`).
+
+Remaining: the `[2^23, 2^24]` significand-range proof for non-multiples, the
+FMA, and the `Fp32AluModel` contract. `Fp32MulRoundSummary` is wired into
+the consolidated summary and headline.
+
+Gates: `lake build Intel`; audit **3263 theorems, 1398 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 397: the FP32 multiply significand
 
 The multiply base of the FP32 ALU plan:
@@ -5855,4 +5871,5 @@ lake build Intel
 394. Stage 394: scalar float ALU scope correction.
 395. Stage 395: the FP32 scalar ALU plan.
 396. Stage 396: the FP32 decode classes.
-397. Stage 397 (this PR): the FP32 multiply significand.
+397. Stage 397: the FP32 multiply significand.
+398. Stage 398 (this PR): the FP32 rounded multiply core.
