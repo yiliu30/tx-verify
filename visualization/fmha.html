@@ -292,7 +292,8 @@
     <tr><td>FP32 decode: five IEEE classes with sign/exponent/fraction bounds</td><td><code>decodeF32</code>, <code>fp32_decode_summary</code></td></tr>
     <tr><td>FP32 multiply base: exact 24-bit significand product in [2^46, 2^48), shift to [2^23, 2^25)</td><td><code>fpMulSig_bounds</code>, <code>fpMulShift_bounds</code></td></tr>
     <tr><td>FP32 rounded multiply: grid multiple within half a quantum; exact on grid multiples</td><td><code>fpMulRoundNat_dvd</code>, <code>fpMulRoundNat_half</code></td></tr>
-    <tr><td>Audit reads every report: 3263 theorems, 1398 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>FP32 significand range: every product's rounded significand lies in [2^23, 2^24]</td><td><code>fpMulRoundSig_range</code></td></tr>
+    <tr><td>Audit reads every report: 3264 theorems, 1398 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
