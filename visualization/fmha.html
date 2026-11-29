@@ -262,7 +262,8 @@
     <tr><td>Persistent launch start as the local-K remainder</td><td><code>fmhaNumComputedBlocks_eq_sub</code>, <code>fmhaNumComputedBlocks_slice_bounds</code></td></tr>
     <tr><td>Explicit `r1.10`/`r1.14` launch bridge contract</td><td><code>FmhaLaunchBridge</code>, <code>fmhaLaunchBridge_firstSlice</code></td></tr>
     <tr><td>B70 dump hash reproduced; Individual scheduler identified; zero-start bridge</td><td><code>FmhaIndividualLaunchBridge</code></td></tr>
-    <tr><td>Audit reads every report: 3047 theorems, 1249 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>First prologue writes: <code>r1.10 = ~r6.6</code>, <code>r1.14 = r1.10 + r10.7</code></td><td><code>fmhaCounterBound_first</code></td></tr>
+    <tr><td>Audit reads every report: 3053 theorems, 1252 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
