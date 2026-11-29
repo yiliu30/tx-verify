@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 378: the masked-score select
+
+The causal mask pair is now verified:
+
+* PC 1169: `cmp (lt)f3.1 null r4.0 r2.6`;
+* PC 1170: `(f3.1) sel acc0.0 = r2.2 : 0xFF800000`.
+
+`(f3.1) sel` is an outer-predicate select: a set flag keeps the score
+`r2.2`, a clear flag writes minus infinity. `fmhaMask_keep`/`fmhaMask_kill`
+compose the comparison with the select. `FmhaMaskSummary` is wired into
+`fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3152 theorems, 1326 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 377: running the zero-fill
 
 The straight-line prologue is now executed, not just censused:
@@ -5552,4 +5567,5 @@ lake build Intel
 374. Stage 374: the one-head launch path to the Q guard.
 375. Stage 375: the pre-loop guard.
 376. Stage 376: the accumulator zero-fill census.
-377. Stage 377 (this PR): running the zero-fill.
+377. Stage 377: running the zero-fill.
+378. Stage 378 (this PR): the masked-score select.

@@ -103,6 +103,10 @@ statements in PC 773-959 target `r4` and the full `r74`-`r201` fragment.
 value law. `Intel/FmhaZeroFillRun` runs the 187-statement straight-line
 prologue and checks all 128 accumulator registers are zero in every lane.
 
+The mask select at PC 1169/1170 compares the mask coordinate and writes the
+score or `0xFF800000`; `Intel/FmhaMask` proves both outcomes under the
+outer-predicate `sel` semantics.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
