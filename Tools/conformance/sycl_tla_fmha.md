@@ -241,6 +241,9 @@ Stage 417 covers all 76 epilogue normalization muls: the table matches the
 parser-derived list, has 76 entries, and `fp32AluMul_lane_value` gives each
 active lane the concrete `fp32Mul` half-ulp bound.
 
+Stage 418 adds the LSE MUFU budgets (`lseInv_spec`, `lseLog_spec`), the
+software log2 mantissa/exponent extraction, and the PC 1972 concrete `mad`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
