@@ -2846,6 +2846,27 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 357: the RNE BF16 conversion, kernel-checked
+
+`Intel/TlaBf16Rne.lean` no longer uses `bv_decide` for the packed RNE
+conversion:
+
+* `bf16RoundWord_low_zero`: the packed result has no low-half bits;
+* `bf16RoundWord_trunc_or_succ`: rounding is truncation or one BF16 ulp;
+* `bf16RoundWord_rounds_up`: the exact round-up condition is above half, or a
+  tie with an odd high half.
+
+The proofs use a small packing layer: `bf16ToWord_high`, `bf16ToWord_succ`,
+`bf16ToWord_inj`, and the 16/32-bit threshold bridges `bf16Low_ult_iff`,
+`bf16Low_eq_iff` and `bf16High_odd_iff`. `bf16RoundWord_succ_iff` connects
+the packed successor form to the `bf16Round` decision.
+
+Native-certificate theorems drop from 12 to **8**; documented
+`Classical.choice` exceptions rise from 1240 to **1245**, because the
+packing bridge uses the core `BitVec` `allOnes`/shift lemmas. The remaining
+native certificates are the half-up truncation lemma and the FP32 half-ulp
+chain.
+
 ## Stage 356: the loop guard, packing and word views, kernel-checked
 
 `Intel/WordPack.lean` factors the 64-bit assembly used by the loop vector
@@ -5154,4 +5175,5 @@ lake build Intel
 353. Stage 353: FP32 field accessors at the Nat level.
 354. Stage 354: the surviving-payload NaN case, kernel-checked.
 355. Stage 355: the packed-half roundtrips, kernel-checked.
-356. Stage 356 (this PR): the loop guard, packing and word views, kernel-checked.
+356. Stage 356: the loop guard, packing and word views, kernel-checked.
+357. Stage 357 (this PR): the RNE BF16 conversion, kernel-checked.
