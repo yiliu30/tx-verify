@@ -2,7 +2,7 @@
 module
 
 public import Intel.TlaFmhaDpasBase
-public meta import Std.Tactic.BVDecide.Reflect
+public import Intel.TlaWordBits
 
 @[expose] public section
 
@@ -40,11 +40,14 @@ theorem wordAt_setWord_same (rf : RegFile) (r w : Nat) (v : Word)
   simp
   by_cases h : w % 2 = 0
   · simp [h]
-    rw [← hv]
-    bv_decide
+    simp [BitVec.and_or_distrib_right, BitVec.and_assoc]
+    exact hv
   · simp [h]
-    rw [← hv]
-    bv_decide
+    have hnum : ((65535 : Word)) = BitVec.ofNat 32 65535 := by decide
+    have hv' : v &&& BitVec.ofNat 32 65535 = v := by
+      simpa only [hnum] using hv
+    have h := or_shift_ushr16_ones (rf r (w / 2)) v
+    simpa [mask16_ofNatLit, hv'] using h
 
 theorem wordAt_setWord_frame (rf : RegFile) (r w r' w' : Nat) (v : Word)
     (h : r' ≠ r ∨ w' / 2 ≠ w / 2) :

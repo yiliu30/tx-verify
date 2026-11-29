@@ -2846,6 +2846,35 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 356: the loop guard, packing and word views, kernel-checked
+
+`Intel/WordPack.lean` factors the 64-bit assembly used by the loop vector
+add's size register and by the dword/qword view into one `packWords`
+operation:
+
+* `packWords_eq_append`: packing is `hi ++ lo`;
+* `packWords_truncate` / `packWords_shift_truncate`: truncation recovers the
+  two 32-bit halves;
+* `packWords_id`: splitting and repacking a 64-bit word is the identity.
+
+The loop continuation guard is now a kernel-checked lexicographic
+comparison. `vaLoopSize_toNat` exposes the packed value as
+`hi.toNat <<< 32 ||| lo.toNat`, and `or_shift_lt` proves that comparing two
+packed words is exactly `hi < sizeHi ∨ hi = sizeHi ∧ lo < sizeLo`. The
+`Nat` proof uses only the disjoint-halves addition lemma
+`Nat.two_pow_add_eq_or_of_lt`.
+
+This removes the `bv_decide` certificate from `vaGuard32_eq`, and the same
+packing identities remove it from `vaLoopSize_id`, `vaLoopSize_truncate`,
+`vaLoopSize_shift_truncate`, `qwordOf_setQword`,
+`writeId24_selected_qword` and `wordAt_setWord_same`. Their 32 loop-module
+dependants and `fmha_wordview_summary` become kernel-checked as well.
+
+Native-certificate theorems drop from 46 to **12**; documented
+`Classical.choice` exceptions drop from 1245 to **1240**. The remaining
+native certificates are the bf16 rounding/conversion cluster and the
+summaries that depend on it.
+
 ## Stage 355: the packed-half roundtrips, kernel-checked
 
 `Intel/Bf16Decode.lean` and `Intel/Bf16Pack.lean` no longer use `bv_decide`
@@ -5124,4 +5153,5 @@ lake build Intel
 352. Stage 352: the half-ulp rounding core, kernel-checked.
 353. Stage 353: FP32 field accessors at the Nat level.
 354. Stage 354: the surviving-payload NaN case, kernel-checked.
-355. Stage 355 (this PR): the packed-half roundtrips, kernel-checked.
+355. Stage 355: the packed-half roundtrips, kernel-checked.
+356. Stage 356 (this PR): the loop guard, packing and word views, kernel-checked.

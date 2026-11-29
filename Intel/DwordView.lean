@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: Apache-2.0
 module
 
-public import Intel.Asm
+public import Intel.WordPack
 public import Std.Tactic.BVDecide
 public meta import Std.Tactic.BVDecide.Reflect
 
@@ -26,7 +26,7 @@ abbrev DRegs := Nat → Word
 
 /-- The 64-bit value formed from dwords `2*i` and `2*i+1`. -/
 def qwordOf (r : DRegs) (i : Nat) : Addr :=
-  (r (2 * i)).zeroExtend 64 ||| ((r (2 * i + 1)).zeroExtend 64 <<< 32)
+  packWords (r (2 * i)) (r (2 * i + 1))
 
 /-- Write one dword. -/
 def setDword (r : DRegs) (i : Nat) (w : Word) : DRegs :=
@@ -59,7 +59,7 @@ attribute [simp] setQword_low setQword_high
 theorem qwordOf_setQword (r : DRegs) (i : Nat) (v : Addr) :
     qwordOf (setQword r i v) i = v := by
   simp [qwordOf, setQword, setDword]
-  bv_decide
+  exact packWords_id v
 
 theorem qwordOf_setDword_other (r : DRegs) (i j : Nat) (w : Word)
     (h1 : j ≠ 2 * i) (h2 : j ≠ 2 * i + 1) :

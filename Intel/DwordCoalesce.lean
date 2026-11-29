@@ -420,7 +420,7 @@ theorem coalesce_raw_counterexample :
   refine ⟨coalesceCounterState, 0, by omega, ?_⟩
   rw [vaLoopLoopBack_low coalesceCounterState 0 (by omega)]
   rw [vaLoopCoalesced_regs59]
-  unfold qwordOf dwordReg
+  unfold qwordOf packWords dwordReg
   rw [vaLoopLoopBack_low coalesceCounterState 0 (by omega),
     vaLoopLoopBack_high coalesceCounterState 0 (by omega)]
   simp [coalesceCounterState]
@@ -455,7 +455,7 @@ theorem coalesced_all_select_counterexample :
   refine ⟨coalesceAllLaneState, 0, 0, 0, (fun _ => 0), 1,
     coalesceAllLaneState_bodyPre, coalesceAllLaneState_loopBackPre, ?_⟩
   rw [vaLoopCoalesced_regs59]
-  unfold qwordOf dwordReg
+  unfold qwordOf packWords dwordReg
   simp only [show 2 * 24 = 48 from rfl, show 2 * 24 + 1 = 49 from rfl]
   rw [vaLoopLoopBack_frame_ge48 _ 48 (by omega),
     vaLoopLoopBack_frame_ge48 _ 49 (by omega)]
