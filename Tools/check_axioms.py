@@ -995,6 +995,11 @@ KNOWN = {
     "IntelGpu.rescales_prod": {"Classical.choice"},
     "IntelGpu.tileRun_maxima": {"Classical.choice"},
     "IntelGpu.fmha_prescale_summary": {"Classical.choice"},
+    # Stage 353: FP32 field accessors.
+    "IntelGpu.word_exp_toNat": {"Classical.choice"},
+    "IntelGpu.word_mant_toNat": {"Classical.choice"},
+    "IntelGpu.word_hi7_toNat": {"Classical.choice"},
+    "IntelGpu.fmha_pbf16fields_summary": {"Classical.choice"},
     # Stage 348: unrolling the KV loop into the tile fold.
     "IntelGpu.iterStep_eq": {"Classical.choice"},
     "IntelGpu.iterStep_prod": {"Classical.choice"},
@@ -4060,6 +4065,11 @@ THEOREMS = [
     ("Intel.TlaPKvTiles", "IntelGpu.loopIncN_toNat"),
     ("Intel.TlaPKvTiles", "IntelGpu.kvTiles_in_range"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pkvtiles_summary"),
+    ("Intel.TlaBf16Fields", "IntelGpu.word_exp_toNat"),
+    ("Intel.TlaBf16Fields", "IntelGpu.word_mant_toNat"),
+    ("Intel.TlaBf16Fields", "IntelGpu.word_hi7_toNat"),
+    ("Intel.TlaBf16Fields", "IntelGpu.bf16_toNat"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pbf16fields_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prows2328_summary"),
     ("Intel.TlaWordBits", "IntelGpu.ushr16_land"),
     ("Intel.TlaWordBits", "IntelGpu.or_shift_ushr16"),

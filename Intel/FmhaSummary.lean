@@ -69,6 +69,7 @@ public import Intel.TlaPTileAcc
 public import Intel.TlaPRescale
 public import Intel.TlaPIterStep
 public import Intel.TlaPKvTiles
+public import Intel.TlaBf16Fields
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -965,6 +966,17 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- FP32 field accessors at the Nat level. -/
+def FmhaPBf16FieldsSummary : Prop :=
+  (∀ (x : Word), ((x >>> 23) &&& 0xFF).toNat = (x.toNat / 2 ^ 23) % 256) ∧
+  (∀ (x : Word), (x &&& 0x7FFFFF).toNat = x.toNat % 2 ^ 23) ∧
+  (∀ (x : Word), ((x >>> 16) &&& 0x7F).toNat = (x.toNat / 2 ^ 16) % 128) ∧
+  (∀ (x : Word),
+    (bf16RoundHalfUp x).toNat = ((x.toNat + 32768) % 2 ^ 32) / 2 ^ 16 % 2 ^ 16)
+
+theorem fmha_pbf16fields_summary : FmhaPBf16FieldsSummary :=
+  ⟨word_exp_toNat, word_mant_toNat, word_hi7_toNat, bf16_toNat⟩
 
 /-- The KV loop counter sequence and tile coverage. -/
 def FmhaPKvTilesSummary : Prop :=
