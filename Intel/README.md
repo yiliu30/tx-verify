@@ -2846,6 +2846,30 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 337: the first depth-1 move-plus-add clusters
+
+Most of the remaining depth-1 A-window words are one half-up applied to the
+high half of a dword that a single move reads. `Intel/TlaPMoveAdd.lean`
+proves the generic shape (`move_pAddStep_word`): for a move `⟨md, ms⟩` over
+`pAddStep rf ad as`, lane `l` reads dword `(ms + l/8, l%8)` of the add and
+takes its high half.
+
+Five clusters follow directly, covering 56 words:
+
+* `r21` all 16 lanes: move 1389, add 1376 (`r14 <- r44`) -> half-up of
+  `rf (44 + l/8) (l%8)` (`row21deep`).
+* `r27` all 16 lanes: move 1393, add 1387 (`r40 <- r48`) -> half-up of
+  `rf (48 + l/8) (l%8)` (`row27deep`).
+* `r14` lanes 8-15: move 1394, add 1388 (`r30 <- r29`) -> `rf 30 (l-8)`
+  (`row14high`).
+* `r15` lanes 0-7: move 1399, add 1362 (`r11 <- r8`) -> `rf 9 l`
+  (`row15low`).
+* `r15` lanes 8-15: move 1399, add 1360 (`r13 <- r10`) -> `rf 10 (l-8)`
+  (`row15high`).
+
+`moveAdd_depth` pins the 56 words to the depth-1 census. A-window value
+coverage is now 202 of 272 words.
+
 ## Stage 336: the depth-3 chains
 
 `Intel/TlaPDeep3.lean` covers the 32 depth-3 A-window words. They fall into
@@ -4797,4 +4821,5 @@ lake build Intel
 333. Stage 333: the row-23, row-26 and row-28 chains.
 334. Stage 334: the row-16 chains.
 335. Stage 335: the row-29 packed-dword words.
-336. Stage 336 (this PR): the depth-3 chains.
+336. Stage 336: the depth-3 chains.
+337. Stage 337 (this PR): the first depth-1 move-plus-add clusters.
