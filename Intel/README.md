@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 369: the first prologue launch-register writes
+
+The first two writes that seed the launch counter and bound are now
+kernel-checked:
+
+* `parseFmhaCounterNot`: PC 24 is `r1.10 = ~r6.6`;
+* `parseFmhaBoundAdd`: PC 26 is `r1.14 = r1.10 + r10.7`;
+* `fmhaCounterNot_value` / `fmhaBoundAdd_value`: their `TlaState` values;
+* `fmhaCounterBound_first`: the composed first value is
+  `r1.14 = ~r6.6 + r10.7`.
+
+`fmha_launchfirstwrites_summary` is wired into `fmha_prefill_summary`.
+This is the first fragment of the register-lifetime bridge; later prologue
+writes and reuses remain.
+
+Gates: `lake build Intel` 294 jobs; audit **3053 theorems, 1252 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 368: B70 dump identity and the Individual zero-start bridge
 
 The imported dump hash was reproduced on the B70 host:
@@ -5370,4 +5388,5 @@ lake build Intel
 365. Stage 365: the persistent prefill scheduler path.
 366. Stage 366: the persistent launch-start remainder.
 367. Stage 367: the explicit launch bridge.
-368. Stage 368 (this PR): B70 dump identity and the Individual zero-start bridge.
+368. Stage 368: B70 dump identity and the Individual zero-start bridge.
+369. Stage 369 (this PR): the first prologue launch-register writes.

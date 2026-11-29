@@ -16,6 +16,60 @@ sequence length.
 
 namespace IntelGpu
 
+/-- The PC-24 prologue write `r1.10 = ~r6.6`. -/
+def fmhaCounterNot : TlaAlu :=
+  ⟨.not, ⟨1, 0, true⟩, .r ⟨1, 0, 10, 1, 1, 1⟩,
+    .reg ⟨6, 0, 6, 0, 1, 0⟩, .imm 0 .d32, none⟩
+
+/-- The PC-26 prologue write `r1.14 = r1.10 + r10.7`. -/
+def fmhaBoundAdd : TlaAlu :=
+  ⟨.add, ⟨1, 0, true⟩, .r ⟨1, 0, 14, 1, 1, 1⟩,
+    .reg ⟨1, 0, 10, 0, 1, 0⟩, .reg ⟨10, 0, 7, 0, 1, 0⟩, none⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseFmhaCounterNot :
+    (fmhaParsedAt 24).bind parseTlaAluInstr = some fmhaCounterNot := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem parseFmhaBoundAdd :
+    (fmhaParsedAt 26).bind parseTlaAluInstr = some fmhaBoundAdd := by
+  decide
+
+theorem fmhaCounterNot_value (st : TlaState) :
+    ∃ st', tlaAluStateStep? st fmhaCounterNot = some st' ∧
+      st'.regs 1 10 = ~~~ (st.regs 6 6) := by
+  refine ⟨_, rfl, ?_⟩
+  simp [fmhaCounterNot, readTlaSrcState, srcIndex, writeTlaMasked, Exec.laneActive]
+
+theorem fmhaBoundAdd_value (st : TlaState) :
+    ∃ st', tlaAluStateStep? st fmhaBoundAdd = some st' ∧
+      st'.regs 1 14 = st.regs 1 10 + st.regs 10 7 := by
+  refine ⟨_, rfl, ?_⟩
+  simp [fmhaBoundAdd, readTlaSrcState, srcIndex, writeTlaMasked, Exec.laneActive]
+
+/-- The two first prologue writes: `r1.14 = ~r6.6 + r10.7`. -/
+theorem fmhaCounterBound_first (st st1 st2 : TlaState)
+    (h1 : tlaAluStateStep? st fmhaCounterNot = some st1)
+    (h2 : tlaAluStateStep? st1 fmhaBoundAdd = some st2) :
+    st2.regs 1 14 = ~~~ (st.regs 6 6) + st.regs 10 7 := by
+  have hv1 : st1.regs 1 10 = ~~~ (st.regs 6 6) := by
+    obtain ⟨s', hs', hv⟩ := fmhaCounterNot_value st
+    rw [h1] at hs'
+    cases hs'
+    exact hv
+  have hfr : st1.regs 10 7 = st.regs 10 7 := by
+    unfold tlaAluStateStep? at h1
+    simp [fmhaCounterNot, tlaAluFun, writeTlaMasked, Exec.laneActive] at h1
+    cases h1
+    simp [writeTlaMasked, Exec.laneActive]
+  have hv2 : st2.regs 1 14 = st1.regs 1 10 + st1.regs 10 7 := by
+    obtain ⟨s', hs', hv⟩ := fmhaBoundAdd_value st1
+    rw [h2] at hs'
+    cases hs'
+    exact hv
+  rw [hv2, hv1, hfr]
+
 def fmhaLoopInc : TlaAlu :=
   ⟨.add, ⟨1, 0, true⟩, .r ⟨1, 0, 10, 1, 1, 1⟩,
     .reg ⟨1, 0, 10, 0, 1, 0⟩, .imm 1 .w16, none⟩

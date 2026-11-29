@@ -460,6 +460,18 @@ theorem fmha_individual_launchbridge_summary : FmhaIndividualLaunchBridgeSummary
     fmhaIndividualLaunchBridge_bound st localK h,
     fmhaIndividualLaunchBridge_kvTileCount st localK h⟩
 
+/-- The first prologue writes to the launch counter and bound registers. -/
+def FmhaLaunchFirstWritesSummary : Prop :=
+  (fmhaParsedAt 24).bind parseTlaAluInstr = some fmhaCounterNot ∧
+  (fmhaParsedAt 26).bind parseTlaAluInstr = some fmhaBoundAdd ∧
+  (∀ (st st1 st2 : TlaState),
+    tlaAluStateStep? st fmhaCounterNot = some st1 →
+    tlaAluStateStep? st1 fmhaBoundAdd = some st2 →
+      st2.regs 1 14 = ~~~ (st.regs 6 6) + st.regs 10 7)
+
+theorem fmha_launchfirstwrites_summary : FmhaLaunchFirstWritesSummary :=
+  ⟨parseFmhaCounterNot, parseFmhaBoundAdd, fmhaCounterBound_first⟩
+
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
   fmhaJmps.length = 11 ∧ fmhaLabels.length = 19 ∧
@@ -1419,7 +1431,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1448,8 +1460,8 @@ theorem fmha_prefill_summary :
    fmha_wordpack_summary, fmha_scheduler_summary, fmha_kvloop_summary,
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
-   fmha_individual_launchbridge_summary, fmha_cfg_summary, fmha_loop_summary,
-   fmha_looptail_summary,
+   fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
+   fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
