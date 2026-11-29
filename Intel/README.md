@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 365: the persistent prefill scheduler path
+
+The upstream persistent prefill scheduler is now formalized:
+
+* `fmhaCeilDiv`, `fmhaLocalKBlocks`, `fmhaBlocksPerWg` and
+  `fmhaStartBatchHead` mirror the source's work distribution;
+* `FmhaPersistentCoord` splits a batch-head id into head and batch;
+* `fmhaPersistentCoord_batch_head`, `_head_lt` and `_batch_lt` prove the
+  split and range facts;
+* `FmhaKvSlice` and `fmhaKvSlice_bounds` give the ordered KV interval and
+  show each step either finishes the batch head or exhausts the budget.
+
+`fmha_persistent_scheduler_summary` wires the contract into
+`fmha_prefill_summary`.
+
+Gates: `lake build Intel` 293 jobs; audit **3033 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 364: the 256x256 scheduler instance
 
 `Intel/FmhaScheduler256.lean` instantiates the scheduler at the hardware-tested
@@ -5291,4 +5309,5 @@ lake build Intel
 361. Stage 361: the Individual scheduler coordinate map.
 362. Stage 362: the scheduler KV-tile count and loop bound.
 363. Stage 363: closed value coverage of the A window.
-364. Stage 364 (this PR): the 256x256 scheduler instance.
+364. Stage 364: the 256x256 scheduler instance.
+365. Stage 365 (this PR): the persistent prefill scheduler path.

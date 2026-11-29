@@ -397,6 +397,26 @@ def FmhaScheduler256Summary : Prop :=
 theorem fmha_scheduler256_summary : FmhaScheduler256Summary :=
   fmha_scheduler_256
 
+/-- The persistent prefill scheduler's batch-head split and KV-slice bounds. -/
+def FmhaPersistentSchedulerSummary : Prop :=
+  (∀ (qBlock vBlock heads batchHead : Nat),
+    (fmhaPersistentCoord qBlock vBlock heads batchHead).batch * heads +
+        (fmhaPersistentCoord qBlock vBlock heads batchHead).head = batchHead) ∧
+  (∀ (qBlock vBlock heads batchCount batchHead : Nat), 0 < heads →
+    batchHead < batchCount * heads →
+      (fmhaPersistentCoord qBlock vBlock heads batchHead).head < heads ∧
+        (fmhaPersistentCoord qBlock vBlock heads batchHead).batch < batchCount) ∧
+  (∀ (computed budget localK : Nat), computed ≤ localK →
+    let r := fmhaKvSlice computed budget localK
+    r.1.start ≤ r.1.stop ∧ r.1.stop ≤ localK ∧
+      (r.1.stop = localK ∨ r.2 = 0))
+
+theorem fmha_persistent_scheduler_summary : FmhaPersistentSchedulerSummary := by
+  refine ⟨fmhaPersistentCoord_batch_head, ?_, fmhaKvSlice_bounds⟩
+  intro qBlock vBlock heads batchCount batchHead hh hb
+  exact ⟨fmhaPersistentCoord_head_lt qBlock vBlock heads batchHead hh,
+    fmhaPersistentCoord_batch_lt qBlock vBlock heads batchCount batchHead hh hb⟩
+
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
   fmhaJmps.length = 11 ∧ fmhaLabels.length = 19 ∧
@@ -1354,7 +1374,7 @@ theorem fmha_prefill_summary :
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaWordPackSummary ∧
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
-    FmhaScheduler256Summary ∧ FmhaCfgSummary ∧
+    FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1381,8 +1401,9 @@ theorem fmha_prefill_summary :
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_wordpack_summary, fmha_scheduler_summary, fmha_kvloop_summary,
-   fmha_awindowclosed_summary, fmha_scheduler256_summary, fmha_cfg_summary,
-   fmha_loop_summary, fmha_looptail_summary,
+   fmha_awindowclosed_summary, fmha_scheduler256_summary,
+   fmha_persistent_scheduler_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
