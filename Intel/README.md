@@ -2846,6 +2846,41 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 371: the Individual-path inputs and the cache-tile entry
+
+Stage 370's source conditions were wrong, and this stage replaces them with
+the dump's actual input mapping and entry instructions.
+
+The B70 input table binds `V0046` (`r2.6`) to `inline+0x18` and `V0047`
+(`r2.7`) to `inline+0x1C`. Both are `const_reg_dword` arguments:
+`const_reg_dword4` is `FMHAProblemShape::seq_len_kv` (byval offset 16) and
+`const_reg_dword5` is `seq_len_kv_cache` (offset 20). `V0048` (`r3.0`) is
+`cti+0x20`, the Q-pointer slots, and `const_reg_dword6` is `head_size_qk`:
+PC 100's `r1.10 = r3.0 << 1` is the 2-byte LSC block-descriptor width, not
+the loop counter.
+
+The counter is written on the cache path:
+
+* PC 477: `r1.0 = r2.7 + 31`;
+* PC 482: `r1.12 = r1.0 >> 5` (arithmetic);
+* PC 487: the fused `sel (ge)f0.0` clamps `r1.12` at zero;
+* PC 492: `r2.2 = r1.10 - r1.12` records the cache-relative start, zero.
+
+The VISA IR confirms the computation: `%qot = ashr(cache + 31, 5)`,
+`%96 = smax(%qot, 0)` and `%97 = %96 - %qot`. The same IR also fixes the
+`sel` semantics: a condition such as `(ge)f0.0` compares the two sources and
+names the flag as an output, so `TlaSel` now models fused compare-select and
+keeps the stored-flag form for outer predicates.
+
+New declarations: `FmhaIndividualInputs`, `FmhaIndividualLoopBridge`,
+`fmhaCacheTileCount`, `fmhaCacheRound`, `fmhaCacheShift`, `fmhaEntrySel`,
+`fmhaEntryDelta`, `fmhaIndividualInputs_entry` and
+`fmhaIndividualLoopBridge_zeroCache`. `fmha_launch_entry_summary` is wired
+into `fmha_prefill_summary`.
+
+Gates: `lake build Intel` 295 jobs; audit **3075 theorems, 1263 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 370: the final loop-entry writes
 
 The last pre-loop writes to the launch registers are now formalized:
@@ -2859,6 +2894,10 @@ The last pre-loop writes to the launch registers are now formalized:
   Individual zero-start launch bridge.
 
 `fmha_individual_entry_summary` is wired into `fmha_prefill_summary`.
+
+Stage 371 withdraws the `r3.0 = 0` precondition and the
+`fmhaIndividualEntryPre_bridge` theorem: the dump binds `r3.0` to
+`head_size_qk`, and the real counter is the PC-487 cache-tile clamp.
 
 Gates: `lake build Intel` 294 jobs; audit **3059 theorems, 1254 documented
 exceptions, 0 native-certificate theorems**.
@@ -5407,4 +5446,5 @@ lake build Intel
 367. Stage 367: the explicit launch bridge.
 368. Stage 368: B70 dump identity and the Individual zero-start bridge.
 369. Stage 369: the first prologue launch-register writes.
-370. Stage 370 (this PR): the final loop-entry writes.
+370. Stage 370: the final loop-entry writes.
+371. Stage 371 (this PR): the Individual-path inputs and the cache-tile entry.

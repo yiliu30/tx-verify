@@ -18,6 +18,7 @@ public import Intel.WordPack
 public import Intel.FmhaCfg
 public import Intel.FmhaScheduler
 public import Intel.FmhaSchedulerLoop
+public import Intel.FmhaLaunchEntry
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -472,17 +473,31 @@ def FmhaLaunchFirstWritesSummary : Prop :=
 theorem fmha_launchfirstwrites_summary : FmhaLaunchFirstWritesSummary :=
   ⟨parseFmhaCounterNot, parseFmhaBoundAdd, fmhaCounterBound_first⟩
 
-/-- The final loop-entry writes close the Individual launch bridge under the
-two source-register conditions. -/
-def FmhaIndividualEntrySummary : Prop :=
-  (∀ (st st1 st2 : TlaState) (localK : Nat),
-    FmhaIndividualEntryPre st localK →
-    tlaAluStateStep? st fmhaCounterFinal = some st1 →
-    tlaAluStateStep? st1 fmhaBoundFinal = some st2 →
-      FmhaIndividualLaunchBridge st2 localK)
+/-- The Individual-path problem-shape inputs and the cache-tile loop entry. -/
+def FmhaLaunchEntrySummary : Prop :=
+  fmhaCacheTileCount 0 = 0 ∧ fmhaCacheTileCount 32 = 1 ∧
+    fmhaCacheTileCount 33 = 2 ∧ fmhaCacheTileCount 256 = 8 ∧
+  (∀ (st st1 st2 st3 st4 st5 : TlaState) (seqKv seqKvCache : Nat),
+    FmhaIndividualInputs st seqKv seqKvCache →
+    tlaAluStateStep? st fmhaBoundFinal = some st1 →
+    tlaAluStateStep? st1 fmhaCacheRound = some st2 →
+    tlaAluStateStep? st2 fmhaCacheShift = some st3 →
+    st4 = fmhaEntrySel.step st3 →
+    tlaAluStateStep? st4 fmhaEntryDelta = some st5 →
+      FmhaIndividualLoopBridge st5 seqKv seqKvCache) ∧
+  (∀ (st : TlaState) (seqKv : Nat),
+    FmhaIndividualLoopBridge st seqKv 0 → 0 < seqKv → seqKv < 2 ^ 32 →
+      FmhaIndividualLaunchBridge st seqKv) ∧
+  (fmhaParsedAt 477).bind parseTlaAluInstr = some fmhaCacheRound ∧
+  (fmhaParsedAt 482).bind parseTlaAluInstr = some fmhaCacheShift ∧
+  (fmhaParsedAt 487).bind parseTlaSelInstr = some fmhaEntrySel ∧
+  (fmhaParsedAt 492).bind parseTlaAluInstr = some fmhaEntryDelta
 
-theorem fmha_individual_entry_summary : FmhaIndividualEntrySummary :=
-  fun st st1 st2 localK hpre h1 h2 => fmhaIndividualEntryPre_bridge st st1 st2 localK hpre h1 h2
+theorem fmha_launch_entry_summary : FmhaLaunchEntrySummary :=
+  ⟨fmhaCacheTileCount_samples.1, fmhaCacheTileCount_samples.2.1,
+    fmhaCacheTileCount_samples.2.2.1, fmhaCacheTileCount_samples.2.2.2,
+    fmhaIndividualInputs_entry, fmhaIndividualLoopBridge_zeroCache,
+    parseFmhaCacheRound, parseFmhaCacheShift, parseFmhaEntrySel, parseFmhaEntryDelta⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1443,7 +1458,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaIndividualEntrySummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1473,7 +1488,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_individual_entry_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
