@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 339: the rows-25/30 clusters
+
+`Intel/TlaPRows2530.lean` adds two more clusters (12 words):
+
+* `r25` lanes 0-3: move 1390 (`r25 <- r18`), add 1379 (`r18 <- r45`);
+  half-up of `rf 45 l` (`row25deep`).
+* `r30` lanes 0-7: move 1391 (`r29 <- r22`), add 1373 (`r23 <- r35`);
+  the relative lane is `16 + l`, so lane `l` reads dword `(24, l)` of the
+  add's window, i.e. `rf 36 l` (`row30deep`).
+
+`r25` lanes 4-7 are **not** add outputs: move 1381 (`r17 <- r7`, PC 1381)
+overwrites the pair after add 1379, so those words belong to the load
+class, not the half-up class.
+
+A verified census settles the counts: 56 exp chains, 8 mad chains, stage
+337's 56 words overlap those in 40 places (so +16), stage 338 adds 64, this
+stage adds 12. Depth-1 coverage is 156 of 182; A-window value coverage is
+238 of 272.
+
 ## Stage 338: the rows-18/20/22/24 clusters
 
 `Intel/TlaPRows1824.lean` adds four full rows (64 words), each a half-up of
@@ -2863,7 +2882,7 @@ a pre-block window:
 The relative lane index is `l` when the move writes the row itself and
 `16 + l` when it writes the row below, which is why the generic lemma was
 relaxed to `l < 32`. A census check shows the 64 words are disjoint from
-the simple-chain set. A-window value coverage: 234 of 272 words.
+the simple-chain set. A-window value coverage: 226 of 272 words.
 
 ## Stage 337: the first depth-1 move-plus-add clusters
 
@@ -2887,9 +2906,9 @@ Five clusters follow directly, covering 56 words:
   (`row15high`).
 
 `moveAdd_depth` pins the 56 words to the depth-1 census. Correction to the
-first count: 32 of these 56 words are already simple exp chains, so the
-stage adds 24 new words, taking A-window value coverage from 146 to 170 of
-272.
+first count: 32 of these 56 words are already simple exp chains and 8 more
+are mad chains, so the stage adds 16 new words, taking A-window value
+coverage from 146 to 162 of 272.
 
 ## Stage 336: the depth-3 chains
 
@@ -4844,4 +4863,5 @@ lake build Intel
 335. Stage 335: the row-29 packed-dword words.
 336. Stage 336: the depth-3 chains.
 337. Stage 337: the first depth-1 move-plus-add clusters.
-338. Stage 338 (this PR): the rows-18/20/22/24 clusters.
+338. Stage 338: the rows-18/20/22/24 clusters.
+339. Stage 339 (this PR): the rows-25/30 clusters.
