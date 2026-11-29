@@ -60,6 +60,7 @@ public import Intel.TlaPMoveAdd
 public import Intel.TlaPRows1824
 public import Intel.TlaPRows2530
 public import Intel.TlaPFrags
+public import Intel.TlaPAWindowCensus
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -956,6 +957,20 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The A-window closure census. -/
+def FmhaPAWindowCensusSummary : Prop :=
+  ((List.range 272).filter valueCovered).length = 246 ∧
+  (List.range 272).all (fun i =>
+    valueCovered i || decide (addDepth i == 0) || expSourced i) = true ∧
+  awindowResidual.length = 18 ∧
+  awindowResidual.all (fun i =>
+    match aWordSourceProv i with
+    | some (.other pc) => [1308, 1327, 1332, 1375].contains pc
+    | _ => false) = true
+
+theorem fmha_pawindow_summary : FmhaPAWindowCensusSummary :=
+  ⟨valueCovered_count, awindow_classified, awindowResidual_length, awindowResidual_exp⟩
 
 /-- The two-move fragments at r14 and r16. -/
 def FmhaPFragsSummary : Prop :=
