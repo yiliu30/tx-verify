@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 373: the Q-tile early guard
+
+The scheduler's Q block is shifted and compared before the mainloop:
+
+* PC 42: `r1.15 = r1.14 << 8` (`qBlock * 256`);
+* PC 43: `(W) cmp (lt)f1.1 null r1.15:ud r2.5:ud` against `seq_len_qo`;
+* PC 44: `(W&~f1.1) jmpi _0_025` to the skip path.
+
+For a valid Individual coordinate, `qBlock < ceil(seq_len_qo / 256)`, so
+`qBlock * 256 < seq_len_qo`: the comparison sets `f1.1`, the jump is not
+taken, and execution falls through to `_0_026` (PC 45). `_0_025` is PC 1957.
+
+New: `FmhaQGuardInputs`, `fmhaQGuardShift`, `fmhaQGuardCmp`,
+`fmhaQGuardJmp`, `fmhaQBlock_mul_lt`, `fmhaQGuard_passes` and
+`FmhaQGuardSummary` (wired into `fmha_prefill_summary`).
+
+Gates: `lake build Intel`; audit **3098 theorems, 1282 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 372: the cache-relative-start branch
 
 The zero cache-relative start skips the payload-offset update block:
@@ -5464,4 +5483,5 @@ lake build Intel
 369. Stage 369: the first prologue launch-register writes.
 370. Stage 370: the final loop-entry writes.
 371. Stage 371: the Individual-path inputs and the cache-tile entry.
-372. Stage 372 (this PR): the cache-relative-start branch.
+372. Stage 372: the cache-relative-start branch.
+373. Stage 373 (this PR): the Q-tile early guard.
