@@ -1,9 +1,7 @@
 -- SPDX-License-Identifier: Apache-2.0
 module
 
-public import Intel.Fp32AluModel
-public import Intel.Fp32Add
-public import Intel.Fp32Fma
+public import Intel.Fp32AluConcreteBase
 public import Intel.FmhaEpilogueFloat
 public import Intel.FmhaLseFloat
 
@@ -25,35 +23,6 @@ PC 1975 value laws with the concrete budgets instead of abstract ones.
 -/
 
 namespace IntelGpu
-
-/-- The finite-normal class used by the FMA contract. -/
-def f32FmaOk (a b c : Word) : Prop :=
-  FmaNormalInputs a b c ∧ 2 ^ 174 ≤ (fmaScaledInt a b c).natAbs ∧
-    fmaRoundedFine (fmaScaledInt a b c).natAbs < 2 ^ 428
-
-/-- The FP32 fused multiply-add contract, in the `Fp32AluModel` shape. -/
-theorem fp32Fma_value (a b c : Word) (h : f32FmaOk a b c) :
-    (f32SignedValue (fmaResultWord a b c) -
-        (f32SignedValue a * f32SignedValue b + f32SignedValue c)).abs ≤
-      f32HalfUlp (fmaResultWord a b c) :=
-  fmaResult_halfUlp a b c h.1 h.2.1 h.2.2
-
-/-- The concrete FP32 scalar ALU model. -/
-def fp32AluModel : Fp32AluModel where
-  mul := fp32Mul
-  mulErr := fun a b => f32HalfUlp (fp32Mul a b)
-  mulOk := f32MulOk
-  mul_value := by
-    intro a b h
-    exact f32SignedValue_fp32Mul_halfUlp a b h.2.2.1 h.2.2.2.1 h.2.2.2.2
-  add := f32AddNormal
-  addErr := fun a b => f32HalfUlp (f32AddNormal a b)
-  addOk := f32AddOk
-  add_value := fp32Add_value
-  mad := fmaResultWord
-  madErr := fun a b c => f32HalfUlp (fmaResultWord a b c)
-  madOk := f32FmaOk
-  mad_value := fp32Fma_value
 
 /-- PC 1777 with the concrete `fp32Mul` half-ulp budget. -/
 theorem fmhaNormMul_value_concrete (st : TlaState) (k : Nat) (hk : k < 16)

@@ -1025,6 +1025,13 @@ KNOWN = {
     "IntelGpu.fmhaNormMulEntries_src2Sub_lt": {"Classical.choice"},
     "IntelGpu.fp32AluMul_lane_value": {"Classical.choice"},
     "IntelGpu.fmha_norm_all_float_summary": {"Classical.choice"},
+    # Stage 418: LSE MUFU specs and software log2 anchors.
+    "IntelGpu.lseInv_spec": {"Classical.choice"},
+    "IntelGpu.lseLog_spec": {"Classical.choice"},
+    "IntelGpu.lseLogMant_float_value": {"Classical.choice"},
+    "IntelGpu.lseLogExp_float_value": {"Classical.choice"},
+    "IntelGpu.lseLogFinal_float_value": {"Classical.choice"},
+    "IntelGpu.fp32_lse_log_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
@@ -4375,6 +4382,12 @@ THEOREMS = [
     ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fmhaNormMulEntries_src2Sub_lt"),
     ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fp32AluMul_lane_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_norm_all_float_summary"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseInv_spec"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseLog_spec"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseLogMant_float_value"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseLogExp_float_value"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseLogFinal_float_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_lse_log_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),

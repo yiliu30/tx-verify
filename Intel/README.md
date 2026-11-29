@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 418: LSE MUFU specs and log2 anchors
+
+`Intel/FmhaLseFloat.lean` now carries the LSE MUFU contracts and the software
+log2 anchors:
+
+* `lseInv_spec` and `lseLog_spec` discharge the `invErr`/`logErr` budgets
+  from `MufuModel.Spec`;
+* `lseLogMant_float_value` and `lseLogExp_float_value` cover the integer
+  mantissa/exponent extraction under the float step;
+* `lseLogFinal_float_value` evaluates PC 1972 with `fmaResultWord` and its
+  half-ulp budget.
+
+The concrete model moved to `Intel/Fp32AluConcreteBase.lean` so the LSE
+modules can consume it without a dependency cycle. `Fp32LseLogSummary` is
+wired into `Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3434 theorems, 1498 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 417: all 76 epilogue normalization muls
 
 `Intel/FmhaEpilogueAllFloat.lean` records every normalization mul in PCs
@@ -6161,4 +6180,5 @@ lake build Intel
 414. Stage 414: finite-normal FP32 addition.
 415. Stage 415: finite-normal FP32 FMA and the concrete ALU model.
 416. Stage 416: the softmax denominator add.
-417. Stage 417 (this PR): all 76 epilogue normalization muls.
+417. Stage 417: all 76 epilogue normalization muls.
+418. Stage 418 (this PR): LSE MUFU specs and log2 anchors.
