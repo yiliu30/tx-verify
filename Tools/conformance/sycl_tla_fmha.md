@@ -168,6 +168,9 @@ model is the prerequisite for upgrading those laws to float semantics.
 `Intel/Fp32Decode` now partitions the word into the five IEEE classes with
 sign/exponent/fraction accessors, the first step of that model.
 
+`Intel/Fp32MulBase` proves the exact 24-bit significand product lies in
+`[2^46, 2^48)` and the normalization shift brings it to `[2^23, 2^25)`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
