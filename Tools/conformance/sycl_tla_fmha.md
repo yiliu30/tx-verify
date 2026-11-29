@@ -214,6 +214,11 @@ Stage 410 adds the value-level reading: `f32Value_eq_scaled_div` proves
 exact scaled identity into a rational value. The same products now check as
 1.0 x 2.0 = 2, 1.5 x 2.0 = 3, 3.0 x 3.0 = 9, and -1.0 x 2.0 has magnitude 2.
 
+Stage 411 closes the rounding loop: `fp32MulExp_add` factors the result
+exponent, `f32Scaled300_fp32Mul_error` bounds the integer-scaled product by
+`2^(E+149)`, and `f32Value_fp32Mul_halfUlp` restates the two-sided bound as
+half an ulp in `f32Value`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

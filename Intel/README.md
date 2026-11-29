@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 411: the FP32 value error
+
+`Intel/Fp32ValueError.lean` translates the 24-bit rounding bound into the
+value domain. `fp32MulExp_add` factors `E + 150` as
+`ea + eb + shift + carry`; `fp32Scaled300_fp32Mul_error` proves the
+two-sided integer bound
+`|f32Scaled300 (mul) - f32Scaled a * f32Scaled b| ≤ 2^(E+149)`;
+`f32Value_fp32Mul_error` divides it back by `2^300`; and
+`f32Value_fp32Mul_halfUlp` states the result as
+`|value mul - value a * value b| ≤ f32HalfUlp (mul a b)`.
+The theorem requires `127 <= exp a + exp b` and a normal finite result
+(`1 <= fp32MulExp a b <= 254`); subnormal/underflow results stay out of
+scope.
+
+`Fp32ValueErrorSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3322 theorems, 1428 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 410: the FP32 value-level checks
 
 `Intel/Fp32ValueAlg.lean` reads the value domain back as a scaled integer:
@@ -6035,4 +6053,5 @@ lake build Intel
 407. Stage 407: the 1.5 x 2.0 rounding check.
 408. Stage 408: binade and sign checks.
 409. Stage 409: the 24-bit shift exponent fix.
-410. Stage 410 (this PR): the FP32 value-level checks.
+410. Stage 410: the FP32 value-level checks.
+411. Stage 411 (this PR): the FP32 value error.
