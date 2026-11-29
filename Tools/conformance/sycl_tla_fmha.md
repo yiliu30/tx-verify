@@ -165,6 +165,9 @@ The scalar `.mul`/`.mad` value laws above use the `TlaAlu` word-level model;
 the hardware `:f` FP32 rounding is not modeled. An FP32 mul/add/mad rounding
 model is the prerequisite for upgrading those laws to float semantics.
 
+`Intel/Fp32Decode` now partitions the word into the five IEEE classes with
+sign/exponent/fraction accessors, the first step of that model.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
