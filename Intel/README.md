@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 362: the scheduler KV-tile count and loop bound
+
+`Intel/FmhaSchedulerLoop.lean` connects the scheduler's KV-tile count to the
+assembly loop bound:
+
+* `fmhaKvTileCount_eq_div`: the count is `seqKv / 32`;
+* `fmhaKvTileCount_word`: `(seqKv >>> 5).toNat` is the same count;
+* `fmhaLoopBound_kvTileCount`: the decoded PC 1677 bound step writes exactly
+  the scheduler count;
+* `fmhaKvTileCount_samples`: 256/512/1024 map to 8/16/32 tiles.
+
+`fmha_kvloop_summary` wires the result into `fmha_prefill_summary`.
+
+Gates: `lake build Intel` 291 jobs; audit **3019 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 361: the Individual scheduler coordinate map
 
 `Intel/FmhaScheduler.lean` now includes the upstream Individual scheduler's
@@ -5241,4 +5257,5 @@ lake build Intel
 358. Stage 358: the FP32 half-ulp chain, kernel-checked.
 359. Stage 359: native-certificate-free audit enforcement.
 360. Stage 360: the FMHA scheduler enumeration contract.
-361. Stage 361 (this PR): the Individual scheduler coordinate map.
+361. Stage 361: the Individual scheduler coordinate map.
+362. Stage 362 (this PR): the scheduler KV-tile count and loop bound.

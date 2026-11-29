@@ -255,7 +255,8 @@
     <tr><td>Audit fails on any new <code>bv_decide</code> native certificate</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Workgroup/Q-tile and KV-tile scheduler enumeration</td><td><code>mem_fmhaWorkgroups</code>, <code>fmhaWorkgroups_length</code>, <code>fmhaKvTiles_length</code></td></tr>
     <tr><td>Individual scheduler coordinate map (Q/V/head/batch)</td><td><code>fmhaIndividualCoord_bounds</code>, <code>fmhaIndividualCoord_batch_head</code></td></tr>
-    <tr><td>Audit reads every report: 3014 theorems, 1249 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Scheduler KV-tile count equals the decoded loop bound</td><td><code>fmhaKvTileCount_word</code>, <code>fmhaLoopBound_kvTileCount</code></td></tr>
+    <tr><td>Audit reads every report: 3019 theorems, 1249 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
