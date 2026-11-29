@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 351: a kernel-checked exponent-carry case split
+
+`Intel/FmhaHalfUlpBits.lean`'s `fpRExp_bv_cases` (the exponent field of
+`((x + 0x8000) >>> 16)` either stays or increments by one) is now proved at
+the `Nat` level: the field is `(x / 2^23) % 256`, and adding `2^15` raises
+the quotient by at most one; the hypothesis `exponent <= 254` rules out the
+`255 -> 0` wrap.
+
+Native-certificate theorems drop from 71 to **69** (the theorem and one
+downstream dependent).
+
 ## Stage 350: a kernel-checked rounded-significand bound
 
 `Intel/FmhaHalfUlpBits.lean`'s `fpRSigBV_lt` (the rounded significand fits
@@ -5054,4 +5065,5 @@ lake build Intel
 347. Stage 347: telescoping the rescale factors.
 348. Stage 348: unrolling the KV loop into the tile fold.
 349. Stage 349: the KV loop counter sequence.
-350. Stage 350 (this PR): a kernel-checked rounded-significand bound.
+350. Stage 350: a kernel-checked rounded-significand bound.
+351. Stage 351 (this PR): a kernel-checked exponent-carry case split.
