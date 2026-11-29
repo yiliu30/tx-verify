@@ -190,6 +190,10 @@ the renormalized final significand for the encoder.
 `decodeF32_fp32Mul` proves it decodes to the sign, exponent and final
 fraction for normal operands whose product exponent stays in range.
 
+`Intel/FmhaSummary.fp32_model_summary` conjoins the completed FP32 multiply
+phase; `Intel/FP32_ALU_PLAN.md` records the status and remaining FMA/model
+work.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

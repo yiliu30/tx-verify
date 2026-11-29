@@ -49,6 +49,27 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
+## Status (stage 404)
+
+Done:
+
+- `Intel/Fp32Decode.lean`: five IEEE classes, field accessors and bounds.
+- `Intel/Fp32MulBase.lean`: 24-bit significand, exact product bounds and the
+  normalization shift.
+- `Intel/Fp32MulRound.lean`: grid rounding (`roundEvenNat`), half-quantum
+  error, exactness on multiples, significand range.
+- `Intel/Fp32Encode.lean`: normal encoder and the three-field roundtrip.
+- `Intel/Fp32MulResult.lean`: sign/carry/final-significand composition and
+  the `fp32Mul` decode theorem.
+
+Remaining:
+
+- `Fp32Mad`: fused multiply-add with a single rounding.
+- Value-level error translation (half-ulp from `fpMulRoundNat_half` to the
+  rational value domain).
+- `Fp32AluModel` contract and the `TlaAlu`/`TlaMath` integration that
+  upgrades the epilogue and LSE value laws.
+
 ## Acceptance
 
 - `Fp32Mul` proves round-to-nearest-even for a representative normal grid and
