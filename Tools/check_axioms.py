@@ -1018,6 +1018,13 @@ KNOWN = {
     # Stage 416: the softmax denominator add under the concrete model.
     "IntelGpu.fmhaSumFinal_float_value": {"Classical.choice"},
     "IntelGpu.fmha_sum_float_summary": {"Classical.choice"},
+    # Stage 417: all 76 epilogue normalization muls.
+    "IntelGpu.fmhaNormMulEntries_eq_extracted": {"Classical.choice"},
+    "IntelGpu.fmhaNormMulEntries_length": {"Classical.choice"},
+    "IntelGpu.fmhaNormMulEntries_parse": {"Classical.choice"},
+    "IntelGpu.fmhaNormMulEntries_src2Sub_lt": {"Classical.choice"},
+    "IntelGpu.fp32AluMul_lane_value": {"Classical.choice"},
+    "IntelGpu.fmha_norm_all_float_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
@@ -4362,6 +4369,12 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fp32_alu_concrete_summary"),
     ("Intel.FmhaSumFloat", "IntelGpu.fmhaSumFinal_float_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_sum_float_summary"),
+    ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fmhaNormMulEntries_eq_extracted"),
+    ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fmhaNormMulEntries_length"),
+    ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fmhaNormMulEntries_parse"),
+    ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fmhaNormMulEntries_src2Sub_lt"),
+    ("Intel.FmhaEpilogueAllFloat", "IntelGpu.fp32AluMul_lane_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_norm_all_float_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),

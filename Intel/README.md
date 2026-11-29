@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 417: all 76 epilogue normalization muls
+
+`Intel/FmhaEpilogueAllFloat.lean` records every normalization mul in PCs
+1777-1880 as `(pc, dstReg, src1Reg, src1Sub, src2Sub)`. It proves the table
+equals the parser-derived list, has 76 entries, parses as the recorded
+`mul r4.j` shape, and that every `r4.j` is below 16. The generic
+`fp32AluMul_lane_value` gives each active unit-stride destination lane the
+concrete `fp32Mul` word and its half-ulp signed bound under `f32MulOk`.
+
+`FmhaNormAllFloatSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3428 theorems, 1492 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 416: the softmax denominator add
 
 `Intel/FmhaSumFloat.lean` executes PC 1773 (`add r4 = r7 + r4`) through
@@ -6147,4 +6160,5 @@ lake build Intel
 413. Stage 413: the FP32 scalar ALU model.
 414. Stage 414: finite-normal FP32 addition.
 415. Stage 415: finite-normal FP32 FMA and the concrete ALU model.
-416. Stage 416 (this PR): the softmax denominator add.
+416. Stage 416: the softmax denominator add.
+417. Stage 417 (this PR): all 76 epilogue normalization muls.

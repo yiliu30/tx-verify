@@ -237,6 +237,10 @@ and `fmaResultWord`. PC 1777 and PC 1975 now have concrete half-ulp budgets.
 Stage 416 puts the PC 1773 softmax denominator add under the same concrete
 model with the `f32AddNormal` half-ulp budget.
 
+Stage 417 covers all 76 epilogue normalization muls: the table matches the
+parser-derived list, has 76 entries, and `fp32AluMul_lane_value` gives each
+active lane the concrete `fp32Mul` half-ulp bound.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
