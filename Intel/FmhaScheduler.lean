@@ -86,4 +86,58 @@ theorem fmhaKvTiles_length (kvTileCount : Nat) :
     (fmhaKvTiles kvTileCount).length = kvTileCount := by
   simp [fmhaKvTiles]
 
+/-- A coordinate produced by the Individual tile scheduler. -/
+structure FmhaBlockCoord where
+  qBlock : Nat
+  vBlock : Nat
+  head : Nat
+  batch : Nat
+  deriving DecidableEq, Repr
+
+/-- The Individual scheduler's `get_block_coord`, with `(x,y,z)` as the
+three `BlockIdx` components. The Q axis is reversed: `grid.y - 1 - y`. -/
+def fmhaIndividualCoord (qBlocks _vBlocks heads z y x : Nat) : FmhaBlockCoord :=
+  { qBlock := qBlocks - 1 - y
+    vBlock := x
+    head := z % heads
+    batch := z / heads }
+
+theorem fmhaIndividualCoord_head_lt (qBlocks vBlocks heads z y x : Nat)
+    (hh : 0 < heads) :
+    (fmhaIndividualCoord qBlocks vBlocks heads z y x).head < heads := by
+  simp [fmhaIndividualCoord, Nat.mod_lt _ hh]
+
+theorem fmhaIndividualCoord_batch_lt (qBlocks vBlocks heads batchCount z y x : Nat)
+    (hh : 0 < heads) (hz : z < batchCount * heads) :
+    (fmhaIndividualCoord qBlocks vBlocks heads z y x).batch < batchCount := by
+  unfold fmhaIndividualCoord
+  rw [Nat.div_lt_iff_lt_mul hh]
+  exact hz
+
+theorem fmhaIndividualCoord_q_lt (qBlocks vBlocks heads z y x : Nat)
+    (hy : y < qBlocks) :
+    (fmhaIndividualCoord qBlocks vBlocks heads z y x).qBlock < qBlocks := by
+  dsimp [fmhaIndividualCoord]
+  omega
+
+/-- The scheduler's merged `z` axis splits into batch and head. -/
+theorem fmhaIndividualCoord_batch_head (qBlocks vBlocks heads z y x : Nat) :
+    (fmhaIndividualCoord qBlocks vBlocks heads z y x).batch * heads +
+        (fmhaIndividualCoord qBlocks vBlocks heads z y x).head = z := by
+  unfold fmhaIndividualCoord
+  rw [Nat.mul_comm]
+  exact Nat.div_add_mod z heads
+
+/-- The Individual scheduler coordinate is in range for every valid block id. -/
+theorem fmhaIndividualCoord_bounds (qBlocks vBlocks heads batchCount z y x : Nat)
+    (hh : 0 < heads) (hx : x < vBlocks) (hy : y < qBlocks)
+    (hz : z < batchCount * heads) :
+    let c := fmhaIndividualCoord qBlocks vBlocks heads z y x
+    c.vBlock < vBlocks ∧ c.qBlock < qBlocks ∧ c.head < heads ∧
+      c.batch < batchCount := by
+  dsimp only
+  exact ⟨hx, fmhaIndividualCoord_q_lt qBlocks vBlocks heads z y x hy,
+    fmhaIndividualCoord_head_lt qBlocks vBlocks heads z y x hh,
+    fmhaIndividualCoord_batch_lt qBlocks vBlocks heads batchCount z y x hh hz⟩
+
 end IntelGpu
