@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 412: the signed FP32 value
+
+`Intel/Fp32SignedValue.lean` adds the signed rational reading of a normal
+word: `f32SignedValue x = -f32Value x` for a negative sign and `f32Value x`
+otherwise. `f32SignedValue_abs` recovers the magnitude, and
+`f32SignedValue_fp32Mul_halfUlp` lifts the stage-411 bound to signed
+products:
+`|signed(mul a b) - signed a * signed b| <= f32HalfUlp (mul a b)`.
+The concrete `-1.0 x 2.0` check reads `-2`. This is the value domain the
+epilogue and LSE laws consume; the FMA model is still open.
+
+`Fp32SignedValueSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3335 theorems, 1439 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 411: the FP32 value error
 
 `Intel/Fp32ValueError.lean` translates the 24-bit rounding bound into the
@@ -6054,4 +6069,5 @@ lake build Intel
 408. Stage 408: binade and sign checks.
 409. Stage 409: the 24-bit shift exponent fix.
 410. Stage 410: the FP32 value-level checks.
-411. Stage 411 (this PR): the FP32 value error.
+411. Stage 411: the FP32 value error.
+412. Stage 412 (this PR): the signed FP32 value.

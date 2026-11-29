@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 411)
+## Status (stage 412)
 
 Done:
 
@@ -67,6 +67,8 @@ Done:
 - `Intel/Fp32ValueError.lean`: the exponent factorization, the two-sided
   integer-scaled bound, the rational error bound and the half-ulp statement
   `f32Value_fp32Mul_halfUlp`.
+- `Intel/Fp32SignedValue.lean`: the signed value domain and the signed
+  half-ulp product bound.
 
 Remaining:
 
