@@ -179,6 +179,22 @@ theorem tlaSelStep_fused_ge (st : TlaState) (s : TlaSel) (i : Nat)
     s.value st i = readSelSrc st s.src1 i := by
   simp [TlaSel.value, hc, tlaSelCmpHolds, h]
 
+/-- A true `lt` comparison selects the first source. -/
+theorem tlaSelStep_fused_lt (st : TlaState) (s : TlaSel) (i : Nat)
+    (hc : s.fusedCmp? = some "lt")
+    (h : (readSelSrc st s.src1 i).toInt < (readSelSrc st s.src2 i).toInt) :
+    s.value st i = readSelSrc st s.src1 i := by
+  simp [TlaSel.value, hc, tlaSelCmpHolds, h]
+
+/-- A false `lt` comparison selects the second source. -/
+theorem tlaSelStep_fused_lt_false (st : TlaState) (s : TlaSel) (i : Nat)
+    (hc : s.fusedCmp? = some "lt")
+    (h : (readSelSrc st s.src2 i).toInt ≤ (readSelSrc st s.src1 i).toInt) :
+    s.value st i = readSelSrc st s.src2 i := by
+  have hlt : ¬ ((readSelSrc st s.src1 i).toInt < (readSelSrc st s.src2 i).toInt) := by
+    omega
+  simp [TlaSel.value, hc, tlaSelCmpHolds, hlt]
+
 /-- A `sel` to a GRF frames other registers. -/
 theorem tlaSelStep_frame (st : TlaState) (s : TlaSel) (g : Grf)
     (hd : s.dst = .r g) (r j : Nat) (hr : r ≠ g.num) :

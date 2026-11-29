@@ -107,6 +107,10 @@ The mask select at PC 1169/1170 compares the mask coordinate and writes the
 score or `0xFF800000`; `Intel/FmhaMask` proves both outcomes under the
 outer-predicate `sel` semantics.
 
+The mask is then broadcast to the 32 score registers `r42`-`r73` by
+`sel (lt)f0.0 rX rX acc0.0` (PC 1171-1202); the fused `lt` select is the
+minimum. `Intel/FmhaMaskApply` proves both branches and the write.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
