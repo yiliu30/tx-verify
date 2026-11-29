@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 381: the final sum and reciprocal
+
+The softmax denominator is closed:
+
+* PC 1773: `add r4.0 = r7.0 + r4.0` (the two partial sums);
+* PC 1774: `math.inv r4.0 = 1 / r4.0`;
+* `fmhaSumInv_step` writes `MufuModel.invFun` of the denominator into every
+  active lane.
+
+`FmhaSumInvSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3181 theorems, 1353 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 380: the row max and running max
 
 The softmax max chain is now verified:
@@ -5600,4 +5614,5 @@ lake build Intel
 377. Stage 377: running the zero-fill.
 378. Stage 378: the masked-score select.
 379. Stage 379: the mask broadcast.
-380. Stage 380 (this PR): the row max and running max.
+380. Stage 380: the row max and running max.
+381. Stage 381 (this PR): the final sum and reciprocal.
