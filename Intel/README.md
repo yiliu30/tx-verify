@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 395: the FP32 scalar ALU plan
+
+`Intel/FP32_ALU_PLAN.md` scopes the model needed to upgrade the word-level
+`.mul`/`.mad` laws to hardware `:f` semantics: decode/encode, exact
+product/sum, round-to-nearest-even, overflow/FTZ/NaN rules, and an
+`Fp32AluModel` contract mirroring `MufuModel`. It lists the reusable pieces
+(`Fp32Rounding`, the FP16 IEEE developments, `FmhaHalfUlp`) and the staged
+upgrade path. No Lean declarations change in this stage.
+
 ## Stage 394: scalar float ALU scope correction
 
 The recent epilogue and LSE stages use `TlaAlu` `.mul`/`.mad` value laws.
@@ -5815,4 +5824,5 @@ lake build Intel
 391. Stage 391: the LSE software log2 anchors.
 392. Stage 392: the LSE log2 Horner chain.
 393. Stage 393: the software log2 contract boundary.
-394. Stage 394 (this PR): scalar float ALU scope correction.
+394. Stage 394: scalar float ALU scope correction.
+395. Stage 395 (this PR): the FP32 scalar ALU plan.
