@@ -248,7 +248,8 @@
     <tr><td>Half-ulp rounding core (floor grid, bounds, low zero) kernel-checked</td><td><code>halfUpRoundBits_toNat'</code>, <code>halfUpRoundBits_upper</code>, <code>halfUpRoundBits_lower</code>, <code>halfUpRoundBits_low_zero</code></td></tr>
     <tr><td>FP32 field accessors in Nat form (exponent, mantissa, top 7 bits, half-up)</td><td><code>word_exp_toNat</code>, <code>word_mant_toNat</code>, <code>word_hi7_toNat</code>, <code>bf16_toNat</code></td></tr>
     <tr><td>Surviving-payload NaN stays NaN (kernel-checked)</td><td><code>bf16RoundHalfUp_nan_high</code></td></tr>
-    <tr><td>Audit reads every report: 2971 theorems, 1239 documented exceptions, 51 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Packed-half roundtrips (pack/unpack, pair rebuild) kernel-checked</td><td><code>bf16Pair_low</code>, <code>bf16Pair_high</code>, <code>bf16Lo_pair</code>, <code>bf16Hi_pair</code>, <code>bf16Pair_lo_hi</code></td></tr>
+    <tr><td>Audit reads every report: 2980 theorems, 1245 documented exceptions, 46 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
