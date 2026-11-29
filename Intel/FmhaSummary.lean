@@ -1986,10 +1986,17 @@ def Fp32ValueSummary : Prop :=
   (∀ (a b : Word), fp32MulExp a b ≤ 254 →
     f32Value (fp32Mul a b) =
       (fpMulSigFinal (fpMulSig a b) : Rat) * (2 : Rat) ^ fp32MulExp a b /
-        (2 : Rat) ^ 150)
+        (2 : Rat) ^ 150) ∧
+  (∀ p : Nat,
+    (fpMulRoundNat p : Int) - (p : Int) ≤ (2 ^ (fpMulShift p - 1) : Nat) ∧
+    (p : Int) - (fpMulRoundNat p : Int) ≤ (2 ^ (fpMulShift p - 1) : Nat)) ∧
+  f32Exp (fp32Mul f32One f32Two) = 128 ∧
+  f32Frac (fp32Mul f32One f32Two) = 0 ∧
+  f32Sign (fp32Mul f32One f32Two) = false
 
 theorem fp32_value_summary : Fp32ValueSummary :=
-  ⟨f32Value_encodeF32Normal, f32Value_fp32Mul⟩
+  ⟨f32Value_encodeF32Normal, f32Value_fp32Mul, fpMulRoundNat_error,
+    f32Exp_mul_one_two, f32Frac_mul_one_two, f32Sign_mul_one_two⟩
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where

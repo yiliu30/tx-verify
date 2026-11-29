@@ -867,6 +867,11 @@ KNOWN = {
     # Stage 405: the FP32 value monomials.
     "IntelGpu.f32Value_encodeF32Normal": {"Classical.choice"},
     "IntelGpu.f32Value_fp32Mul": {"Classical.choice"},
+    "IntelGpu.fpMulRoundNat_error": {"Classical.choice"},
+    "IntelGpu.fpMulSig_one_two": {"Classical.choice"},
+    "IntelGpu.f32Exp_mul_one_two": {"Classical.choice"},
+    "IntelGpu.f32Frac_mul_one_two": {"Classical.choice"},
+    "IntelGpu.f32Sign_mul_one_two": {"Classical.choice"},
     "IntelGpu.fp32_value_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
@@ -4067,6 +4072,11 @@ THEOREMS = [
     ("Intel.Fp32Value", "IntelGpu.f32Value_encodeF32Normal"),
     ("Intel.Fp32Value", "IntelGpu.f32Value_fp32Mul"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_value_summary"),
+    ("Intel.Fp32Value", "IntelGpu.fpMulRoundNat_error"),
+    ("Intel.Fp32Value", "IntelGpu.fpMulSig_one_two"),
+    ("Intel.Fp32Value", "IntelGpu.f32Exp_mul_one_two"),
+    ("Intel.Fp32Value", "IntelGpu.f32Frac_mul_one_two"),
+    ("Intel.Fp32Value", "IntelGpu.f32Sign_mul_one_two"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),

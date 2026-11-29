@@ -49,4 +49,39 @@ theorem f32Value_fp32Mul (a b : Word) (he2 : fp32MulExp a b ≤ 254) :
     omega
   rw [hs, f32Exp_encodeF32Normal _ _ _ hle hfrac]
 
+/-- The integer half-ulp bound on the rounded product. -/
+theorem fpMulRoundNat_error (p : Nat) :
+    (fpMulRoundNat p : Int) - (p : Int) ≤ (2 ^ (fpMulShift p - 1) : Nat) ∧
+    (p : Int) - (fpMulRoundNat p : Int) ≤ (2 ^ (fpMulShift p - 1) : Nat) := by
+  obtain ⟨hlo, hhi⟩ := fpMulRoundNat_half p
+  constructor <;> omega
+
+/-- The FP32 value 1.0. -/
+def f32One : Word := encodeF32Normal false 127 0
+
+/-- The FP32 value 2.0. -/
+def f32Two : Word := encodeF32Normal false 128 0
+
+set_option maxRecDepth 1000000 in
+/-- The 1.0 x 2.0 significand product is exactly two 24-bit significands. -/
+theorem fpMulSig_one_two : fpMulSig f32One f32Two = 2 ^ 23 * 2 ^ 23 := by
+  unfold fpMulSig f32Sig f32Frac f32One f32Two encodeF32Normal
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- The 1.0 x 2.0 product has biased exponent 128. -/
+theorem f32Exp_mul_one_two : f32Exp (fp32Mul f32One f32Two) = 128 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- The 1.0 x 2.0 product has zero fraction. -/
+theorem f32Frac_mul_one_two : f32Frac (fp32Mul f32One f32Two) = 0 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- The 1.0 x 2.0 product is positive. -/
+theorem f32Sign_mul_one_two : f32Sign (fp32Mul f32One f32Two) = false := by
+  decide
+
 end IntelGpu
+

@@ -197,6 +197,9 @@ work.
 `Intel/Fp32Value` reads normal words as rationals and proves the encoder
 and rounded product monomials, the base for the value-level error bound.
 
+`fpMulRoundNat_error` gives the integer half-ulp bound, and the concrete
+1.0 x 2.0 checks pin the encoded exponent, fraction and sign.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
