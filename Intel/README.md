@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 382: the epilogue normalization
+
+The O normalization by the reciprocal is now verified:
+
+* PC 1777: `mul r218.0 = r74.0 * r4.0` (per-lane output times a scalar
+  reciprocal sub-register);
+* 76 normalization muls in PC 1777-1880, targeting `r7`-`r58` and the
+  `r202`-`r225` output fragments;
+* `fmhaNormMul_value` writes `r218.k = r74.k * r4.0` for every lane.
+
+`FmhaEpilogueNormSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3186 theorems, 1357 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 381: the final sum and reciprocal
 
 The softmax denominator is closed:
@@ -5615,4 +5630,5 @@ lake build Intel
 378. Stage 378: the masked-score select.
 379. Stage 379: the mask broadcast.
 380. Stage 380: the row max and running max.
-381. Stage 381 (this PR): the final sum and reciprocal.
+381. Stage 381: the final sum and reciprocal.
+382. Stage 382 (this PR): the epilogue normalization.

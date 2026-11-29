@@ -29,6 +29,7 @@ public import Intel.FmhaMask
 public import Intel.FmhaMaskApply
 public import Intel.FmhaRowMax
 public import Intel.FmhaSumInv
+public import Intel.FmhaEpilogueNorm
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -668,6 +669,20 @@ def FmhaSumInvSummary : Prop :=
 theorem fmha_sum_inv_summary : FmhaSumInvSummary :=
   ⟨parseFmhaSumFinal, parseFmhaSumInv, fmhaSumFinal_value,
     fun model rf i hi => fmhaSumInv_step model rf i hi⟩
+
+/-- The epilogue normalization by the reciprocal. -/
+def FmhaEpilogueNormSummary : Prop :=
+  (fmhaParsedAt 1777).bind parseTlaAluPlain = some fmhaNormMul ∧
+  (∀ (st : TlaState) (k : Nat), k < 16 → ∃ st',
+    tlaAluStateStep? st fmhaNormMul = some st' ∧
+      st'.regs 218 k = st.regs 74 k * st.regs 4 0) ∧
+  ((fmhaPrefillPc.filter (fun p => 1777 ≤ p.1 ∧ p.1 ≤ 1880)).filterMap
+    (fun p => fmhaNormMulDst p.2)).length = 76 ∧
+  fmhaNormDsts = (List.range 52).map (fun i => 7 + i) ++
+    (List.range 24).map (fun i => 202 + i)
+
+theorem fmha_epilogue_norm_summary : FmhaEpilogueNormSummary :=
+  ⟨parseFmhaNormMul, fmhaNormMul_value, fmhaNorm_count, fmhaNorm_dsts⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1628,7 +1643,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1658,7 +1673,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,

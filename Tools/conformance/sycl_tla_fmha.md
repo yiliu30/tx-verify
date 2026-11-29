@@ -120,6 +120,11 @@ The sum tree ends at PC 1773 with `r4 = r7 + r4`; PC 1774 takes the
 reciprocal with `math.inv`. `Intel/FmhaSumInv` proves the final add and the
 `MufuModel.invFun` write.
 
+The epilogue then scales the O fragments by the reciprocal: 76 `mul`
+statements in PC 1777-1880 target `r7`-`r58` and `r202`-`r225`.
+`Intel/FmhaEpilogueNorm` proves a representative lane and records the
+census.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

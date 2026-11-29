@@ -275,7 +275,8 @@
     <tr><td>Mask broadcast: 32 <code>sel (lt)</code> statements apply <code>min(score, maskedScore)</code> to <code>r42</code>-<code>r73</code></td><td><code>fmhaMaskApplySel_step</code></td></tr>
     <tr><td>Row max and running max: PC 1266/1268 <code>max(r7,r4)</code> and <code>max(r251,acc0)</code></td><td><code>fmhaRowMaxSel_step</code>, <code>fmhaRunningMaxSel_step</code></td></tr>
     <tr><td>Final sum and reciprocal: PC 1773 <code>r4 = r7 + r4</code>; PC 1774 <code>math.inv</code></td><td><code>fmhaSumFinal_value</code>, <code>fmhaSumInv_step</code></td></tr>
-    <tr><td>Audit reads every report: 3181 theorems, 1353 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Epilogue normalization: 76 <code>mul</code> statements scale <code>r7</code>-<code>r58</code> and <code>r202</code>-<code>r225</code> by the reciprocal</td><td><code>fmhaNormMul_value</code>, <code>fmhaNorm_count</code></td></tr>
+    <tr><td>Audit reads every report: 3186 theorems, 1357 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
