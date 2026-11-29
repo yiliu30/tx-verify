@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 389: the LSE combination and first store
+
+The LSE value is combined and stored:
+
+* PC 1975: `mad r2.1 = r7.0 * r2.4 + r1.2` (log result times a constant
+  plus the running max);
+* PC 1977: `mov r5.0 = r2.1`;
+* PC 1979: `store.ugm.d32.a64 [r10:2], r5:1`.
+
+`lseMad_value`, `lseMov_value` and `lseStore5_value` compose the three
+steps; the stored lane is the combined LSE value. `FmhaLseMadSummary` is
+wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3221 theorems, 1379 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 388: the LSE input reciprocal
 
 The LSE log subroutine starts from a reciprocal:
@@ -5717,4 +5733,5 @@ lake build Intel
 385. Stage 385: the generic output store window.
 386. Stage 386: the LSE log value.
 387. Stage 387: the final LSE store.
-388. Stage 388 (this PR): the LSE input reciprocal.
+388. Stage 388: the LSE input reciprocal.
+389. Stage 389 (this PR): the LSE combination and first store.

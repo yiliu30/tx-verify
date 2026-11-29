@@ -36,6 +36,7 @@ public import Intel.FmhaOStoreAll
 public import Intel.FmhaLseLog
 public import Intel.FmhaLseStore
 public import Intel.FmhaLseInv
+public import Intel.FmhaLseMad
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -797,6 +798,31 @@ def FmhaLseInvSummary : Prop :=
 
 theorem fmha_lse_inv_summary : FmhaLseInvSummary :=
   ⟨parseLseInv, lse_inv_count, fun model rf => lseInv_value model rf⟩
+
+/-- The LSE combination and its first store. -/
+def FmhaLseMadSummary : Prop :=
+  (lseParsedAt 1975).bind parseTlaAluInstr = some lseMad ∧
+  (lseParsedAt 1977).bind parseTlaMovPlain = some lseMov ∧
+  (lseParsedAt 1979).bind parseTlaBlock2dPlainStore = some lseStore5 ∧
+  (∀ (st : TlaState), ∃ st',
+    tlaAluStateStep? st lseMad = some st' ∧
+      st'.regs 2 1 = st.regs 7 0 * st.regs 2 4 + st.regs 1 2) ∧
+  (∀ (rf : RegFile) (col : Nat), col < 16 →
+    tlaMovStep rf lseMov 5 col = rf 2 1) ∧
+  (∀ (st : TlaState) (mem : TlaMem) (bti : Nat → Word)
+      (b : TlaBlock2d) (p : TlaState × TlaMem),
+    tlaBlock2dStoreW? st mem bti ⟨5, 1⟩ b = some p →
+    ∀ (a : TlaAddr), parseTlaAddr b.addr = some a →
+    ∀ (col : Nat), col < 8 →
+    b.exec.elementActive col = true →
+    st.regs 5 col = st.regs 2 1 →
+      p.2.loadTile (a.effAddr st bti) col = st.regs 2 1)
+
+theorem fmha_lse_mad_summary : FmhaLseMadSummary :=
+  ⟨parseLseMad, parseLseMov, parseLseStore5, lseMad_value,
+    fun rf col hc => lseMov_value rf col hc,
+    fun st mem bti b p h a hp col hc ha hv =>
+      lseStore5_value st mem bti b p h a hp col hc ha hv⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1757,7 +1783,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1787,7 +1813,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
