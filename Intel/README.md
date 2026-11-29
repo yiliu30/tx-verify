@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 360: the FMHA scheduler enumeration contract
+
+`Intel/FmhaScheduler.lean` fixes the scheduler-level enumeration:
+
+* `FmhaWorkgroup` is a batch/head/Q-block triple;
+* `fmhaWorkgroups` enumerates the launch and `mem_fmhaWorkgroups`
+  characterizes membership by the three bounds;
+* `fmhaWorkgroups_length` counts the launch as
+  `batch * (head * qBlock)`;
+* `fmhaKvTiles` enumerates the KV-tile loop, with membership and length laws.
+
+`fmha_scheduler_summary` wires these facts into `fmha_prefill_summary`. The
+remaining bridge is the assembly's `r1.10 = r10.0 + r9.0` launch-id
+arithmetic; the module keeps that mapping explicit rather than assuming it.
+
+Gates: `lake build Intel` 290 jobs; audit **3009 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 359: native-certificate-free audit enforcement
 
 `Tools/check_axioms.py` now fails when any theorem depends on a `bv_decide`
@@ -5203,4 +5221,5 @@ lake build Intel
 356. Stage 356: the loop guard, packing and word views, kernel-checked.
 357. Stage 357: the RNE BF16 conversion, kernel-checked.
 358. Stage 358: the FP32 half-ulp chain, kernel-checked.
-359. Stage 359 (this PR): native-certificate-free audit enforcement.
+359. Stage 359: native-certificate-free audit enforcement.
+360. Stage 360 (this PR): the FMHA scheduler enumeration contract.

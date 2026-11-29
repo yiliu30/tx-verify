@@ -16,6 +16,7 @@ public import Intel.FmhaHalfUlp
 public import Intel.TlaWordView
 public import Intel.WordPack
 public import Intel.FmhaCfg
+public import Intel.FmhaScheduler
 public import Intel.FmhaLoop
 public import Intel.FmhaLoopTail
 public import Intel.FmhaLoopCounter
@@ -336,6 +337,21 @@ def FmhaWordPackSummary : Prop :=
 
 theorem fmha_wordpack_summary : FmhaWordPackSummary :=
   ⟨packWords_eq_append, packWords_truncate, packWords_shift_truncate, packWords_id⟩
+
+/-- The workgroup/Q-tile and KV-tile scheduler enumeration. -/
+def FmhaSchedulerSummary : Prop :=
+  (∀ (batchCount headCount qBlockCount : Nat) (w : FmhaWorkgroup),
+    w ∈ fmhaWorkgroups batchCount headCount qBlockCount ↔
+      w.batch < batchCount ∧ w.head < headCount ∧ w.qBlock < qBlockCount) ∧
+  (∀ batchCount headCount qBlockCount : Nat,
+    (fmhaWorkgroups batchCount headCount qBlockCount).length =
+      batchCount * (headCount * qBlockCount)) ∧
+  (∀ (kvTileCount i : Nat), i ∈ fmhaKvTiles kvTileCount ↔ i < kvTileCount) ∧
+  (∀ kvTileCount : Nat, (fmhaKvTiles kvTileCount).length = kvTileCount)
+
+theorem fmha_scheduler_summary : FmhaSchedulerSummary :=
+  ⟨mem_fmhaWorkgroups, fmhaWorkgroups_length, mem_fmhaKvTiles,
+    fmhaKvTiles_length⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1292,7 +1308,8 @@ theorem fmha_prefill_summary :
     FmhaLseDumpSummary ∧ FmhaMufuSummary ∧ FmhaPhysSummary ∧ FmhaVLoadSummary ∧
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
-    FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaWordPackSummary ∧ FmhaCfgSummary ∧
+    FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaWordPackSummary ∧
+    FmhaSchedulerSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1318,7 +1335,8 @@ theorem fmha_prefill_summary :
    fmha_vload_summary, fmha_window_summary, fmha_vdataflow_summary,
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
-   fmha_wordpack_summary, fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
+   fmha_wordpack_summary, fmha_scheduler_summary, fmha_cfg_summary,
+   fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
