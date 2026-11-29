@@ -75,6 +75,12 @@ compare-select `sel (ge)f0.0` semantics, and derives
 `FmhaIndividualLoopBridge`; the zero-cache specialization recovers the
 zero-start prefill bridge.
 
+The zero cache-relative start also selects the straight-line path: PC 496's
+`(gt)f0.1` comparison clears the flag and PC 503's `(W&~f0.1) jmpi _0_030`
+jumps to PC 577, skipping the payload-offset update block at `_0_031`
+(PC 504). `Intel/FmhaEntryBranch` proves the branch is taken under the
+`FmhaIndividualLoopBridge` zero-start invariant.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

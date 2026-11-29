@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 372: the cache-relative-start branch
+
+The zero cache-relative start skips the payload-offset update block:
+
+* PC 496: `(W) cmp (gt)f0.1 null r2.2 0:w` clears `f0.1` when `r2.2 = 0`;
+* PC 503: `(W&~f0.1) jmpi _0_030` is taken;
+* `_0_030` is PC 577, while the skipped block `_0_031` starts at PC 504.
+
+`fmhaStartBranch` composes the `FmhaIndividualLoopBridge` zero-start fact
+with the comparison and jump predicates, so the entry path reaches the
+mainloop preheader without the payload update. `fmha_start_branch_summary`
+is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3085 theorems, 1272 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 371: the Individual-path inputs and the cache-tile entry
 
 Stage 370's source conditions were wrong, and this stage replaces them with
@@ -5447,4 +5463,5 @@ lake build Intel
 368. Stage 368: B70 dump identity and the Individual zero-start bridge.
 369. Stage 369: the first prologue launch-register writes.
 370. Stage 370: the final loop-entry writes.
-371. Stage 371 (this PR): the Individual-path inputs and the cache-tile entry.
+371. Stage 371: the Individual-path inputs and the cache-tile entry.
+372. Stage 372 (this PR): the cache-relative-start branch.

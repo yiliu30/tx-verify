@@ -265,7 +265,8 @@
     <tr><td>First prologue writes: <code>r1.10 = ~r6.6</code>, <code>r1.14 = r1.10 + r10.7</code></td><td><code>fmhaCounterBound_first</code></td></tr>
     <tr><td>Input ABI: <code>r2.6 = seq_len_kv</code>, <code>r2.7 = seq_len_kv_cache</code>; PC 100 is the LSC width, not the counter</td><td><code>FmhaIndividualInputs</code>, <code>fmhaCacheShift_ofNat</code></td></tr>
     <tr><td>Cache-tile entry: PC 477/482/487/492 compute <code>smax((cache + 31) &gt;&gt; 5, 0)</code> and start 0</td><td><code>fmhaIndividualInputs_entry</code>, <code>fmhaIndividualLoopBridge_zeroCache</code></td></tr>
-    <tr><td>Audit reads every report: 3075 theorems, 1263 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Zero start skips the payload update: PC 496 clears <code>f0.1</code>; PC 503 jumps to <code>_0_030</code> (PC 577)</td><td><code>fmhaStartBranch</code>, <code>fmhaSkippedBlock</code></td></tr>
+    <tr><td>Audit reads every report: 3085 theorems, 1272 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
