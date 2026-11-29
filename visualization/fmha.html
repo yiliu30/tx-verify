@@ -307,7 +307,8 @@
     <tr><td>FP32 value error: exponent factorization and two-sided half-ulp bound in <code>f32Value</code></td><td><code>f32Scaled300_fp32Mul_error</code>, <code>f32Value_fp32Mul_halfUlp</code></td></tr>
     <tr><td>Signed FP32 value: magnitude recovery and signed half-ulp product bound; <code>-1.0x2.0 = -2</code></td><td><code>f32SignedValue_abs</code>, <code>f32SignedValue_fp32Mul_halfUlp</code></td></tr>
     <tr><td>FP32 scalar ALU model: mul/add/mad contracts and float ALU step; epilogue PC 1777 and LSE PC 1975 carry the model budgets</td><td><code>Fp32AluModel</code>, <code>fmhaNormMul_float_value</code>, <code>lseMad_float_value</code></td></tr>
-    <tr><td>Audit reads every report: 3341 theorems, 1445 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Finite-normal FP32 add: exact <code>2^-300</code> alignment, <code>Nat.log2</code> binade, one <code>roundEvenNat</code>, signed half-ulp bound</td><td><code>f32AddNormal_scaled300</code>, <code>f32AddNormal_halfUlp</code></td></tr>
+    <tr><td>Audit reads every report: 3378 theorems, 1465 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

@@ -22,6 +22,10 @@ The sign convention is `-0 = 0` in the rational value domain.
 
 namespace IntelGpu
 
+/-- A normal finite FP32 word. -/
+def f32Normal (x : Word) : Prop :=
+  1 ≤ f32Exp x ∧ f32Exp x ≤ 254
+
 /-- The encoded product sign is `fpMulSign`. -/
 theorem f32Sign_fp32Mul (a b : Word) (he2 : fp32MulExp a b ≤ 254) :
     f32Sign (fp32Mul a b) = fpMulSign a b := by

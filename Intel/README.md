@@ -2846,6 +2846,27 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 414: finite-normal FP32 addition
+
+`Intel/Fp32Add.lean` models one-rounding addition for normal finite words:
+
+* `f32AddExactScaled` is the exact signed alignment at scale `2^-300`;
+* `f32AddDestExp`/`f32AddQuantum` select the destination binade and quantum
+  with `Nat.log2`;
+* `f32AddRounded` applies one `roundEvenNat`;
+* `f32AddNormal` encodes the normal result, including the `2^24` carry;
+* `f32AddNormal_scaled300` proves the encoded word has exactly the rounded
+  numerator;
+* `f32AddNormal_halfUlp` bounds the signed value error by `f32HalfUlp`.
+
+The proved class requires normal operands, exact magnitude at least
+`2^174`, and selected result exponent at most `254`; zero/cancellation,
+subnormal results and overflow are out of scope. `Fp32AddSummary` is wired
+into `Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3378 theorems, 1465 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 413: the FP32 scalar ALU model
 
 `Intel/Fp32AluModel.lean` separates the word-level `TlaAlu` from the FP32
@@ -6090,4 +6111,5 @@ lake build Intel
 410. Stage 410: the FP32 value-level checks.
 411. Stage 411: the FP32 value error.
 412. Stage 412: the signed FP32 value.
-413. Stage 413 (this PR): the FP32 scalar ALU model.
+413. Stage 413: the FP32 scalar ALU model.
+414. Stage 414 (this PR): finite-normal FP32 addition.
