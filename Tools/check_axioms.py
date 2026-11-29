@@ -4369,6 +4369,8 @@ def main() -> int:
                         help="audit every theorem in every Intel module, not just the headlines")
     parser.add_argument("--md", action="store_true",
                         help="emit the curated stage table as Markdown")
+    parser.add_argument("--allow-native", action="store_true",
+                        help="report bv_decide certificates instead of failing")
     args = parser.parse_args()
 
     if args.all:
@@ -4403,6 +4405,10 @@ def main() -> int:
             print(f"DIRTY: {theorem} depends on {', '.join(extra)}")
         if bad:
             print(f"{len(bad)} dirty of {count} theorems")
+            return 1
+        if native_hits and not args.allow_native:
+            print(f"{len(native_hits)} theorem(s) with native certificates "
+                  "(pass --allow-native to inspect legacy proofs)")
             return 1
         print(f"OK: all {count} theorems, {len(known)} documented exception(s), "
               f"{len(native_hits)} native-certificate theorem(s)")
@@ -4460,8 +4466,11 @@ def main() -> int:
         print(f"KNOWN: {theorem} also depends on {', '.join(extra)} (documented)")
     for theorem, extra in failures:
         print(f"DIRTY: {theorem} depends on {', '.join(extra)}")
-    if missing or failures:
+    if missing or failures or (native_hits and not args.allow_native):
         print(f"{len(missing)} missing, {len(failures)} dirty of {len(entries)}")
+        if native_hits and not args.allow_native:
+            print(f"{len(native_hits)} theorem(s) with native certificates "
+                  "(pass --allow-native to inspect legacy proofs)")
         return 1
 
     print(f"OK: {len(entries)} theorems, {len(known)} documented exception(s), "

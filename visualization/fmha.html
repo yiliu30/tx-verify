@@ -252,6 +252,7 @@
     <tr><td>Loop guard, packed size and dword/qword views kernel-checked</td><td><code>packWords_id</code>, <code>or_shift_lt</code>, <code>vaGuard32_eq</code>, <code>vaLoopSize_id</code></td></tr>
     <tr><td>RNE BF16 conversion kernel-checked (packed low zero, trunc-or-succ, round-up test)</td><td><code>bf16RoundWord_trunc_or_succ</code>, <code>bf16RoundWord_rounds_up</code></td></tr>
     <tr><td>FP32 half-ulp chain and half-up truncation kernel-checked</td><td><code>halfUpRoundBits_bits_bv</code>, <code>bf16RoundHalfUp_word_halfUlp</code>, <code>bf16RoundHalfUpWord_trunc_or_succ</code></td></tr>
+    <tr><td>Audit fails on any new <code>bv_decide</code> native certificate</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Audit reads every report: 3003 theorems, 1249 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>

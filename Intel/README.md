@@ -12,9 +12,9 @@ subset — one headline per layer — not every stage, and the numbers are table
 entries, not stage numbers. The full sweep is `--all`, which reports three
 categories: the allowed kernel axioms (`propext`, `Quot.sound`), documented
 extra dependencies (all `Classical.choice`, from string and `decide`
-evaluation), and degree-of-trust notes for theorems that still depend on
-`bv_decide` native certificates. The last group is printed as `NATIVE:` lines
-and is a trusted-base item, not a proved-by-the-kernel result.
+evaluation), and `bv_decide` native certificates. The last group is printed
+as `NATIVE:` lines and fails the audit by default; `--allow-native` downgrades
+it to a trusted-base report for legacy inspection.
 
 | # | Module | Headline theorem | Axioms |
 |---|---|---|---|
@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 359: native-certificate-free audit enforcement
+
+`Tools/check_axioms.py` now fails when any theorem depends on a `bv_decide`
+native certificate. The `NATIVE:` lines remain visible for diagnosis, and
+`--allow-native` provides an explicit opt-out for inspecting legacy proofs.
+
+The current tree reports **3003 theorems, 1249 documented exceptions and 0
+native-certificate theorems**, so this locks in the stage-358 milestone.
+
 ## Stage 358: the FP32 half-ulp chain, kernel-checked
 
 The last native-certificate cluster is now kernel-checked:
@@ -5193,4 +5202,5 @@ lake build Intel
 355. Stage 355: the packed-half roundtrips, kernel-checked.
 356. Stage 356: the loop guard, packing and word views, kernel-checked.
 357. Stage 357: the RNE BF16 conversion, kernel-checked.
-358. Stage 358 (this PR): the FP32 half-ulp chain, kernel-checked.
+358. Stage 358: the FP32 half-ulp chain, kernel-checked.
+359. Stage 359 (this PR): native-certificate-free audit enforcement.
