@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 375: the pre-loop guard
+
+The mainloop preheader recomputes the KV tile bound and tests the counter:
+
+* PC 580: `r1.12 = r1.14 >> 5` (the tile bound);
+* PC 583: `(W) cmp (lt)f0.0 null r1.10:ud r1.12:ud`;
+* PC 588: `(W&f0.0) jmpi _0_032`.
+
+With the zero-start bridge and a non-empty KV loop (`32 <= seq_kv`), the
+shifted bound is positive, the comparison sets `f0.0`, and the jump to
+`_0_032` (PC 773) is taken. `FmhaPreLoopSummary` is wired into
+`fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3130 theorems, 1307 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 374: the one-head launch path to the Q guard
 
 For the one-head conformance launch, the FastDivmod branch is not taken and
@@ -5504,4 +5520,5 @@ lake build Intel
 371. Stage 371: the Individual-path inputs and the cache-tile entry.
 372. Stage 372: the cache-relative-start branch.
 373. Stage 373: the Q-tile early guard.
-374. Stage 374 (this PR): the one-head launch path to the Q guard.
+374. Stage 374: the one-head launch path to the Q guard.
+375. Stage 375 (this PR): the pre-loop guard.

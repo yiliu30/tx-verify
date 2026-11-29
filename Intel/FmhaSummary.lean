@@ -22,6 +22,7 @@ public import Intel.FmhaLaunchEntry
 public import Intel.FmhaEntryBranch
 public import Intel.FmhaQGuard
 public import Intel.FmhaQBlock
+public import Intel.FmhaPreLoop
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -558,6 +559,23 @@ def FmhaQBlockSummary : Prop :=
 theorem fmha_q_block_summary : FmhaQBlockSummary :=
   ⟨parseFmhaHeadsCmp, parseFmhaDivMacl, parseFmhaDivAdd, parseFmhaDivMov,
     fmhaPathAJmp_target, fmhaQGuard_from_inputs⟩
+
+/-- A non-empty zero-start KV loop enters the body at `_0_032`. -/
+def FmhaPreLoopSummary : Prop :=
+  (fmhaParsedAt 580).bind parseTlaAluInstr = some fmhaPreLoopBound ∧
+  (fmhaParsedAt 583).bind parseTlaCmpInstr = some fmhaPreLoopCmp ∧
+  (fmhaParsedAt 588).bind parseTlaJmpInstr = some fmhaPreLoopJmp ∧
+  fmhaLabelPc "_0_032" = some 773 ∧
+  (∀ (st st1 st2 : TlaState) (seqKv : Nat),
+    FmhaIndividualLoopBridge st seqKv 0 → 32 ≤ seqKv → seqKv < 2 ^ 32 →
+    tlaAluStateStep? st fmhaPreLoopBound = some st1 →
+    TlaCmp.step st1 fmhaPreLoopCmp = st2 →
+      st2.flags 0 0 ≠ 0 ∧
+        (parseTlaCond fmhaPreLoopJmp.predicate).taken st2 = true)
+
+theorem fmha_pre_loop_summary : FmhaPreLoopSummary :=
+  ⟨parseFmhaPreLoopBound, parseFmhaPreLoopCmp, parseFmhaPreLoopJmp,
+    fmhaPreLoop_target, fmhaPreLoop_enters⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1518,7 +1536,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1548,7 +1566,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
