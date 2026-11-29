@@ -87,6 +87,12 @@ the comparison sets `f1.1` and the `_0_025` jump is not taken. The body
 label `_0_026` is PC 45; the skip target `_0_025` is PC 1957.
 `Intel/FmhaQGuard` proves the comparison and the fall-through.
 
+For the one-head conformance launch, PC 20's `(eq)f2.0` comparison sees
+`num_heads_q = 1`, so the PC 29 `(W&~f2.0)` FastDivmod jump is not taken.
+PCs 24/26 write `r1.14 = ~blockY + gridY`, PCs 27/28 and the PC 31 `mov`
+preserve it, and PC 32 reaches `_0_024` (PC 41). `Intel/FmhaQBlock` proves
+this path and composes it with the Q guard.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
