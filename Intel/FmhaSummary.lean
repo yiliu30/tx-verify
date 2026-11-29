@@ -1881,10 +1881,15 @@ def Fp32EncodeSummary : Prop :=
     (encodeF32Normal sign e f).toNat =
       (if sign then 1 else 0) * 2 ^ 31 + e * 2 ^ 23 + f) ∧
   (∀ (sign : Bool) (e f : Nat), e ≤ 255 → f < 2 ^ 23 →
-    f32Frac (encodeF32Normal sign e f) = f)
+    f32Frac (encodeF32Normal sign e f) = f) ∧
+  (∀ (sign : Bool) (e f : Nat), e ≤ 255 → f < 2 ^ 23 →
+    f32Sign (encodeF32Normal sign e f) = sign) ∧
+  (∀ (sign : Bool) (e f : Nat), e ≤ 255 → f < 2 ^ 23 →
+    f32Exp (encodeF32Normal sign e f) = e)
 
 theorem fp32_encode_summary : Fp32EncodeSummary :=
-  ⟨encodeF32Normal_toNat, f32Frac_encodeF32Normal⟩
+  ⟨encodeF32Normal_toNat, f32Frac_encodeF32Normal,
+    f32Sign_encodeF32Normal, f32Exp_encodeF32Normal⟩
 
 /-- The stage 371-389 coverage as one audited structure. -/
 structure FmhaStage371to389Summary where

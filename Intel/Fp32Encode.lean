@@ -52,4 +52,61 @@ theorem f32Frac_encodeF32Normal (sign : Bool) (e f : Nat)
     rw [show (2 ^ 23 : Nat) = 8388608 by decide]
     rw [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hf8]
 
+theorem f32Sign_encodeF32Normal (sign : Bool) (e f : Nat)
+    (he : e ≤ 255) (hf : f < 2 ^ 23) :
+    f32Sign (encodeF32Normal sign e f) = sign := by
+  unfold f32Sign
+  have hbound : e * 2 ^ 23 + f < 2 ^ 31 := by
+    have hle : e * 2 ^ 23 ≤ 255 * 2 ^ 23 := Nat.mul_le_mul_right _ he
+    have h255 : 255 * 2 ^ 23 = 2 ^ 31 - 2 ^ 23 := by decide
+    omega
+  have hval : ((encodeF32Normal sign e f >>> 31) &&& 1) =
+      (if sign then 1#32 else 0#32) := by
+    apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_and, BitVec.toNat_ushiftRight,
+      encodeF32Normal_toNat sign e f he hf, Nat.shiftRight_eq_div_pow]
+    have hone : BitVec.toNat (1 : Word) = 1 := by decide
+    rw [hone]
+    by_cases h : sign
+    · simp [h]
+      have hdiv : (1 * 2 ^ 31 + e * 2 ^ 23 + f) / 2 ^ 31 = 1 := by
+        rw [show (1 * 2 ^ 31 + e * 2 ^ 23 + f) =
+          ((e * 2 ^ 23 + f) + 1 * 2 ^ 31) by omega]
+        rw [Nat.add_mul_div_right (e * 2 ^ 23 + f) 1 (by decide : 0 < 2 ^ 31)]
+        rw [Nat.div_eq_of_lt hbound, Nat.zero_add]
+      rw [hdiv]
+    · simp [h]
+      have hb : e * 8388608 + f < 2147483648 := by
+        omega
+      rw [Nat.div_eq_of_lt hb]
+  rw [hval]
+  by_cases h : sign <;> simp [h]
+
+theorem f32Exp_encodeF32Normal (sign : Bool) (e f : Nat)
+    (he : e ≤ 255) (hf : f < 2 ^ 23) :
+    f32Exp (encodeF32Normal sign e f) = e := by
+  unfold f32Exp
+  rw [word_exp_toNat, encodeF32Normal_toNat sign e f he hf]
+  have hdiv1 : ((2 ^ 8 + e) * 2 ^ 23 + f) / 2 ^ 23 = 2 ^ 8 + e := by
+    rw [Nat.add_comm ((2 ^ 8 + e) * 2 ^ 23) f]
+    rw [Nat.add_mul_div_right f (2 ^ 8 + e) (by decide : 0 < 2 ^ 23)]
+    rw [Nat.div_eq_of_lt hf, Nat.zero_add]
+  have hmod : (2 ^ 8 + e) % 256 = e := by
+    have hpow : (2 ^ 8 : Nat) = 256 := by decide
+    rw [show (2 ^ 8 + e) = e + 1 * 256 by omega]
+    rw [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (by omega)]
+  by_cases h : sign
+  · rw [if_pos h]
+    rw [show (1 * 2 ^ 31 + e * 2 ^ 23 + f) = ((2 ^ 8 + e) * 2 ^ 23 + f) by omega]
+    rw [hdiv1, hmod]
+  · rw [if_neg h]
+    rw [show (0 * 2 ^ 31 + e * 2 ^ 23 + f) = (e * 2 ^ 23 + f) by omega]
+    rw [show (e * 2 ^ 23 + f) = ((0 + e) * 2 ^ 23 + f) by omega]
+    rw [show ((0 + e) * 2 ^ 23 + f) / 2 ^ 23 % 256 = e from by
+      rw [Nat.add_comm ((0 + e) * 2 ^ 23) f]
+      rw [Nat.add_mul_div_right f (0 + e) (by decide : 0 < 2 ^ 23)]
+      rw [Nat.div_eq_of_lt hf, Nat.zero_add]
+      rw [Nat.zero_add, Nat.mod_eq_of_lt (by omega)]]
+
 end IntelGpu
+
