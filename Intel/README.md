@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 344: the exp-1308 and exp-1327 residual words
+
+`Intel/TlaPExp1308.lean` values the last nine exp-sourced residual words:
+
+* exp 1308 (`r45 <- r10`) -> add 1379 (`r18 <- r45`) -> move 1390 -> move
+  1391 (-> move 1394 for the r14/r16 words): `r14` 6/7 and `r16` 3 read
+  `rf 11 3`, `rf 11 7`, `rf 11 7`; `r30` 12-15 read `rf 11 1`, `rf 11 3`,
+  `rf 11 5`, `rf 11 7` (`row14e6`, `row14e7`, `row16e3`, `row30e12` ...
+  `row30e15`).
+* exp 1327 (`r36 <- r25`) -> add 1373 (`r23 <- r35`) -> move 1391 -> move
+  1394 -> move 1399: `r16` 0/1 read `rf 25 3` and `rf 25 7` (`row16x0`,
+  `row16x1`).
+
+`row1308_residual` and `row1327_residual` confirm these are exactly the
+exp-1308 and exp-1327 parts of the residual. A-window value coverage is
+now 264 of 272; the only words without a value theorem are the eight
+PC 1367 spill-reload words.
+
 ## Stage 343: the exp-1332 residual words
 
 `Intel/TlaPExp1332.lean` values the five residual words sourced from
@@ -4938,4 +4956,5 @@ lake build Intel
 340. Stage 340: two-move fragments at r14 and r16.
 341. Stage 341: closure census of the A window.
 342. Stage 342: the exp-1375 residual words.
-343. Stage 343 (this PR): the exp-1332 residual words.
+343. Stage 343: the exp-1332 residual words.
+344. Stage 344 (this PR): the exp-1308 and exp-1327 residual words.

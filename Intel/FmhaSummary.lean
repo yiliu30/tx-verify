@@ -63,6 +63,7 @@ public import Intel.TlaPFrags
 public import Intel.TlaPAWindowCensus
 public import Intel.TlaPExpFrags
 public import Intel.TlaPExp1332
+public import Intel.TlaPExp1308
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -959,6 +960,31 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The nine exp-1308/1327 residual words. -/
+def FmhaPExp1308Summary : Prop :=
+  (∀ (model : MufuModel) (rf : RegFile),
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩) ⟨14, 30⟩)
+        (14 * 16 + 6) = (model.expFun (rf 11 3) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩) ⟨14, 30⟩)
+        (14 * 16 + 7) = (model.expFun (rf 11 7) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩) ⟨14, 30⟩) ⟨15, 12⟩)
+        (16 * 16 + 3) = (model.expFun (rf 11 7) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩)
+        (30 * 16 + 12) = (model.expFun (rf 11 1) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩)
+        (30 * 16 + 13) = (model.expFun (rf 11 3) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩)
+        (30 * 16 + 14) = (model.expFun (rf 11 5) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 45 10) 18 45) ⟨25, 18⟩) ⟨29, 22⟩)
+        (30 * 16 + 15) = (model.expFun (rf 11 7) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 36 25) 23 35) ⟨29, 22⟩) ⟨14, 30⟩) ⟨15, 12⟩)
+        (16 * 16 + 0) = (model.expFun (rf 25 3) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 36 25) 23 35) ⟨29, 22⟩) ⟨14, 30⟩) ⟨15, 12⟩)
+        (16 * 16 + 1) = (model.expFun (rf 25 7) + 0x8000) >>> 16)
+
+theorem fmha_pexp1308_summary : FmhaPExp1308Summary :=
+  fun model rf => row1308_value model rf
 
 /-- The five exp-1332 residual words. -/
 def FmhaPExp1332Summary : Prop :=
