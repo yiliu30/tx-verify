@@ -347,11 +347,20 @@ def FmhaSchedulerSummary : Prop :=
     (fmhaWorkgroups batchCount headCount qBlockCount).length =
       batchCount * (headCount * qBlockCount)) ∧
   (∀ (kvTileCount i : Nat), i ∈ fmhaKvTiles kvTileCount ↔ i < kvTileCount) ∧
-  (∀ kvTileCount : Nat, (fmhaKvTiles kvTileCount).length = kvTileCount)
+  (∀ kvTileCount : Nat, (fmhaKvTiles kvTileCount).length = kvTileCount) ∧
+  (∀ qBlocks vBlocks heads z y x : Nat,
+    let c := fmhaIndividualCoord qBlocks vBlocks heads z y x
+    c.batch * heads + c.head = z) ∧
+  (∀ qBlocks vBlocks heads batchCount z y x : Nat,
+    0 < heads → x < vBlocks → y < qBlocks → z < batchCount * heads →
+      let c := fmhaIndividualCoord qBlocks vBlocks heads z y x
+      c.vBlock < vBlocks ∧ c.qBlock < qBlocks ∧ c.head < heads ∧
+        c.batch < batchCount)
 
 theorem fmha_scheduler_summary : FmhaSchedulerSummary :=
   ⟨mem_fmhaWorkgroups, fmhaWorkgroups_length, mem_fmhaKvTiles,
-    fmhaKvTiles_length⟩
+    fmhaKvTiles_length, fmhaIndividualCoord_batch_head,
+    fmhaIndividualCoord_bounds⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
