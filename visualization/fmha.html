@@ -242,7 +242,8 @@
     <tr><td>Loop-carried tile accumulator: fold, append, affine decomposition</td><td><code>tileRun_append</code>, <code>tileRun_decomp</code>, <code>tileRun_single</code></td></tr>
     <tr><td>Rescale telescoping: product of exp rescales = <code>exp (m0 - m_last)</code></td><td><code>rescales_prod</code>, <code>tileRun_maxima</code></td></tr>
     <tr><td>KV loop unrolls into the tile fold; <code>kvBodyCount</code> included</td><td><code>iterStep_eq</code>, <code>iterStep_prod</code>, <code>iterStep_kvBody</code></td></tr>
-    <tr><td>Audit reads every report: 2960 theorems, 1249 documented exceptions, 74 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Counter after n increments = init + n; visited KV tiles stay in range</td><td><code>loopIncN_value</code>, <code>kvTiles_in_range</code></td></tr>
+    <tr><td>Audit reads every report: 2965 theorems, 1249 documented exceptions, 74 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
