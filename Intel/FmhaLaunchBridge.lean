@@ -59,4 +59,35 @@ theorem fmhaLaunchBridge_firstSlice (st : TlaState) (wg blocksPerWg localK : Nat
   rw [fmhaLaunchBridge_counter_toNat st wg blocksPerWg localK h]
   exact fmhaNumComputedBlocks_slice_bounds wg blocksPerWg localK h.localK_pos
 
+/-- The launch contract for the dumped Individual-scheduler kernel: its
+mainloop is entered with `blk_k0 = 0`. -/
+structure FmhaIndividualLaunchBridge (st : TlaState) (localK : Nat) : Prop where
+  counter : st.regs 1 10 = 0#32
+  bound : st.regs 1 14 = BitVec.ofNat 32 localK
+  localK_pos : 0 < localK
+  localK_word : localK < 2 ^ 32
+
+theorem fmhaIndividualLaunchBridge_counter (st : TlaState) (localK : Nat)
+    (h : FmhaIndividualLaunchBridge st localK) :
+    (st.regs 1 10).toNat = 0 := by
+  rw [h.counter]
+  decide
+
+theorem fmhaIndividualLaunchBridge_bound (st : TlaState) (localK : Nat)
+    (h : FmhaIndividualLaunchBridge st localK) :
+    (st.regs 1 14).toNat = localK := by
+  rw [h.bound, BitVec.toNat_ofNat, Nat.mod_eq_of_lt h.localK_word]
+
+theorem fmhaIndividualLaunchBridge_kvTileCount (st : TlaState) (localK : Nat)
+    (h : FmhaIndividualLaunchBridge st localK) :
+    ((st.regs 1 14) >>> 5).toNat = fmhaKvTileCount localK := by
+  rw [fmhaKvTileCount_word, fmhaIndividualLaunchBridge_bound st localK h]
+
+theorem fmhaIndividualLaunchBridge_firstSlice (st : TlaState) (localK : Nat)
+    (_h : FmhaIndividualLaunchBridge st localK) :
+    let r := fmhaKvSlice 0 localK localK
+    r.1.start ≤ r.1.stop ∧ r.1.stop ≤ localK ∧
+      (r.1.stop = localK ∨ r.2 = 0) :=
+  fmhaKvSlice_bounds 0 localK localK (Nat.zero_le _)
+
 end IntelGpu
