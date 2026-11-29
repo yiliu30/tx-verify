@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 334: the row-16 chains
+
+`Intel/TlaPRow16.lean` resolves the last eight-word depth-2 block. The chain
+is add 1352 (`r31 <- r12`), add 1353 (`r33 <- r17`), add 1384
+(`r32 <- r32`), move 1394 (`r14 <- r30`), move 1399 (`r15 <- r12`). The
+outer move takes the high half of the inner move's dword pair, so the value
+comes from the second source word. Lanes 8-11 read the incoming `r13`
+window at `2w-15` (`row16_lo11`); lanes 12-15 read the incoming `r17`
+window at `2w-23` (`row16_hi15`). `row16_depth` pins the eight words to the
+depth-2 census: the depth-2 set is now complete except row 29's two words.
+
 ## Stage 333: the row-23, row-26 and row-28 chains
 
 `Intel/TlaPRows2328.lean` resolves twenty-four more depth-2 A-window words.
@@ -4741,4 +4752,5 @@ lake build Intel
 330. Stage 330: the row-19 double-add chains.
 331. Stage 331: the audit reads every report.
 332. Stage 332: kernel-checked word-bit algebra.
-333. Stage 333 (this PR): the row-23, row-26 and row-28 chains.
+333. Stage 333: the row-23, row-26 and row-28 chains.
+334. Stage 334 (this PR): the row-16 chains.
