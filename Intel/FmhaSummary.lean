@@ -18,6 +18,7 @@ public import Intel.WordPack
 public import Intel.FmhaCfg
 public import Intel.FmhaScheduler
 public import Intel.FmhaSchedulerLoop
+public import Intel.FmhaScheduler256
 public import Intel.FmhaLoop
 public import Intel.FmhaLoopTail
 public import Intel.FmhaLoopCounter
@@ -386,6 +387,15 @@ def FmhaAWindowClosedSummary : Prop :=
 
 theorem fmha_awindowclosed_summary : FmhaAWindowClosedSummary :=
   ⟨residualValueWords_eq, valueCoveredClosed_count, awindow_value_or_load_closed⟩
+
+/-- The concrete scheduler instance for the hardware-tested 256x256 shape. -/
+def FmhaScheduler256Summary : Prop :=
+  fmhaWorkgroups 1 1 1 = [⟨0, 0, 0⟩] ∧
+  fmhaKvTiles 8 = [0, 1, 2, 3, 4, 5, 6, 7] ∧
+  fmhaIndividualCoord 1 1 1 0 0 0 = ⟨0, 0, 0, 0⟩
+
+theorem fmha_scheduler256_summary : FmhaScheduler256Summary :=
+  fmha_scheduler_256
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1344,7 +1354,7 @@ theorem fmha_prefill_summary :
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaWordPackSummary ∧
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
-    FmhaCfgSummary ∧
+    FmhaScheduler256Summary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1371,8 +1381,8 @@ theorem fmha_prefill_summary :
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_wordpack_summary, fmha_scheduler_summary, fmha_kvloop_summary,
-   fmha_awindowclosed_summary, fmha_cfg_summary, fmha_loop_summary,
-   fmha_looptail_summary,
+   fmha_awindowclosed_summary, fmha_scheduler256_summary, fmha_cfg_summary,
+   fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,

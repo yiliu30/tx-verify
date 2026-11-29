@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 364: the 256x256 scheduler instance
+
+`Intel/FmhaScheduler256.lean` instantiates the scheduler at the hardware-tested
+256x256, batch-1, one-head shape:
+
+* `fmhaWorkgroups_256`: exactly one workgroup `(0,0,0)`;
+* `fmhaKvTiles_256`: KV tiles `0..7`;
+* `fmhaIndividualCoord_256`: the Individual coordinate is `(0,0,0,0)`;
+* `fmha_scheduler_256`: the combined instance.
+
+`fmha_scheduler256_summary` wires the instance into `fmha_prefill_summary`.
+
+Gates: `lake build Intel` 293 jobs; audit **3028 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 363: closed value coverage of the A window
 
 `Intel/TlaPAWindowClosed.lean` consolidates the exp-residual stages:
@@ -5275,4 +5290,5 @@ lake build Intel
 360. Stage 360: the FMHA scheduler enumeration contract.
 361. Stage 361: the Individual scheduler coordinate map.
 362. Stage 362: the scheduler KV-tile count and loop bound.
-363. Stage 363 (this PR): closed value coverage of the A window.
+363. Stage 363: closed value coverage of the A window.
+364. Stage 364 (this PR): the 256x256 scheduler instance.
