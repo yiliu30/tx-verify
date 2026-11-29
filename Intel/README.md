@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 374: the one-head launch path to the Q guard
+
+For the one-head conformance launch, the FastDivmod branch is not taken and
+the Q block reaches the guard:
+
+* PC 20 `(eq)f2.0` sees `num_heads_q = 1`, so PC 29's `(W&~f2.0)` jump is
+  not taken;
+* PC 24/26 write `r1.14 = ~blockY + gridY` (the scheduler Q block);
+* PCs 27/28 and the PC 31 `mov` preserve `r1.14`, `r10.7` and `r2.5`;
+* PC 32 jumps to `_0_024` (PC 41), where stage 373's guard runs.
+
+New: `FmhaQBlockInputs`, `fmhaQBlock_ofNat`, `fmhaHeadsCmp`,
+`fmhaHeadsJmp`, `fmhaPathAJmp`, `fmhaDivMacl`, `fmhaDivAdd`,
+`fmhaDivMov`, `fmhaQBlock_from_inputs`, `fmhaQGuard_from_inputs` and
+`FmhaQBlockSummary` (wired into `fmha_prefill_summary`).
+
+Gates: `lake build Intel`; audit **3118 theorems, 1298 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 373: the Q-tile early guard
 
 The scheduler's Q block is shifted and compared before the mainloop:
@@ -5484,4 +5503,5 @@ lake build Intel
 370. Stage 370: the final loop-entry writes.
 371. Stage 371: the Individual-path inputs and the cache-tile entry.
 372. Stage 372: the cache-relative-start branch.
-373. Stage 373 (this PR): the Q-tile early guard.
+373. Stage 373: the Q-tile early guard.
+374. Stage 374 (this PR): the one-head launch path to the Q guard.

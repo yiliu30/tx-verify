@@ -21,6 +21,7 @@ public import Intel.FmhaSchedulerLoop
 public import Intel.FmhaLaunchEntry
 public import Intel.FmhaEntryBranch
 public import Intel.FmhaQGuard
+public import Intel.FmhaQBlock
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -532,6 +533,31 @@ def FmhaQGuardSummary : Prop :=
 theorem fmha_q_guard_summary : FmhaQGuardSummary :=
   ⟨parseFmhaQGuardShift, parseFmhaQGuardCmp, parseFmhaQGuardJmp,
     fmhaQGuard_targets.1, fmhaQGuard_targets.2, fmhaQGuard_passes⟩
+
+/-- The one-head launch path reaches the Q guard, which passes. -/
+def FmhaQBlockSummary : Prop :=
+  (fmhaParsedAt 20).bind parseTlaCmpInstr = some fmhaHeadsCmp ∧
+  (fmhaParsedAt 27).bind parseTlaAluInstr = some fmhaDivMacl ∧
+  (fmhaParsedAt 28).bind parseTlaAluInstr = some fmhaDivAdd ∧
+  (fmhaParsedAt 31).bind parseTlaMovInstr = some fmhaDivMov ∧
+  fmhaLabelPc "_0_024" = some 41 ∧
+  (∀ (st st1 st2 st3 st4 st5 st6 st7 st8 : TlaState)
+      (qBlocks seqLenQo y : Nat),
+    FmhaQBlockInputs st qBlocks seqLenQo y →
+    TlaCmp.step st fmhaHeadsCmp = st1 →
+    tlaAluStateStep? st1 fmhaCounterNot = some st2 →
+    tlaAluStateStep? st2 fmhaBoundAdd = some st3 →
+    tlaAluStateStep? st3 fmhaDivMacl = some st4 →
+    tlaAluStateStep? st4 fmhaDivAdd = some st5 →
+    st6.regs = tlaMovStep st5.regs fmhaDivMov →
+    tlaAluStateStep? st6 fmhaQGuardShift = some st7 →
+    TlaCmp.step st7 fmhaQGuardCmp = st8 →
+      st8.flags 1 1 ≠ 0 ∧
+        (parseTlaCond fmhaQGuardJmp.predicate).taken st8 = false)
+
+theorem fmha_q_block_summary : FmhaQBlockSummary :=
+  ⟨parseFmhaHeadsCmp, parseFmhaDivMacl, parseFmhaDivAdd, parseFmhaDivMov,
+    fmhaPathAJmp_target, fmhaQGuard_from_inputs⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1492,7 +1518,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1522,7 +1548,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
