@@ -850,6 +850,10 @@ KNOWN = {
     "IntelGpu.fpMulRoundSig_exact": {"Classical.choice"},
     "IntelGpu.fpMulRoundSig_range": {"Classical.choice"},
     "IntelGpu.fp32_mul_round_summary": {"Classical.choice"},
+    # Stage 400: the FP32 normal encoder.
+    "IntelGpu.encodeF32Normal_toNat": {"Classical.choice"},
+    "IntelGpu.f32Frac_encodeF32Normal": {"Classical.choice"},
+    "IntelGpu.fp32_encode_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -4033,6 +4037,9 @@ THEOREMS = [
     ("Intel.Fp32MulRound", "IntelGpu.fpMulRoundSig_exact"),
     ("Intel.Fp32MulRound", "IntelGpu.fpMulRoundSig_range"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_mul_round_summary"),
+    ("Intel.Fp32Encode", "IntelGpu.encodeF32Normal_toNat"),
+    ("Intel.Fp32Encode", "IntelGpu.f32Frac_encodeF32Normal"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_encode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
