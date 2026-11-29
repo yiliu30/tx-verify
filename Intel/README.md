@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 400: the FP32 normal encoder
+
+The encoder packs sign, exponent and fraction by adding disjoint fields:
+
+* `encodeF32Normal_toNat`: the packed word's value is
+  `sign*2^31 + e*2^23 + f`;
+* `f32Frac_encodeF32Normal`: the fraction roundtrips.
+
+Remaining for the multiply result: the sign/exponent roundtrip and the
+FMA/contract. `Fp32EncodeSummary` is wired into the consolidated summary
+and headline.
+
+Gates: `lake build Intel`; audit **3267 theorems, 1400 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 399: the FP32 significand range
 
 `fpMulRoundSig_range`: for every exact product in `[2^46, 2^48)`, the
@@ -5885,4 +5900,5 @@ lake build Intel
 396. Stage 396: the FP32 decode classes.
 397. Stage 397: the FP32 multiply significand.
 398. Stage 398: the FP32 rounded multiply core.
-399. Stage 399 (this PR): the FP32 significand range.
+399. Stage 399: the FP32 significand range.
+400. Stage 400 (this PR): the FP32 normal encoder.
