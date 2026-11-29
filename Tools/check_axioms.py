@@ -802,6 +802,14 @@ KNOWN = {
     "IntelGpu.store3_readTileC": {"Classical.choice"},
     "IntelGpu.lseStore5_value": {"Classical.choice"},
     "IntelGpu.fmha_lse_mad_summary": {"Classical.choice"},
+    # Stage 391: the LSE software log2 path anchors.
+    "IntelGpu.parseLseLogMant": {"Classical.choice"},
+    "IntelGpu.parseLseLogExp": {"Classical.choice"},
+    "IntelGpu.parseLseLogFinal": {"Classical.choice"},
+    "IntelGpu.lseLogMant_value": {"Classical.choice"},
+    "IntelGpu.lseLogExp_value": {"Classical.choice"},
+    "IntelGpu.lseLogFinal_value": {"Classical.choice"},
+    "IntelGpu.fmha_lse_log_poly_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -3952,6 +3960,13 @@ THEOREMS = [
     ("Intel.FmhaLseMad", "IntelGpu.lseMov_value"),
     ("Intel.FmhaLseMad", "IntelGpu.lseStore5_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_lse_mad_summary"),
+    ("Intel.FmhaLseLogPoly", "IntelGpu.parseLseLogMant"),
+    ("Intel.FmhaLseLogPoly", "IntelGpu.parseLseLogExp"),
+    ("Intel.FmhaLseLogPoly", "IntelGpu.parseLseLogFinal"),
+    ("Intel.FmhaLseLogPoly", "IntelGpu.lseLogMant_value"),
+    ("Intel.FmhaLseLogPoly", "IntelGpu.lseLogExp_value"),
+    ("Intel.FmhaLseLogPoly", "IntelGpu.lseLogFinal_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_lse_log_poly_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),

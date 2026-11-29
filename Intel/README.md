@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 391: the LSE software log2 anchors
+
+Positive finite inputs take the software log2 path (PCs 1948-1972):
+
+* PC 1955: `and r2.1 = r2.2 & 0x7FFFFF` (mantissa);
+* PC 1957: `asr r2.1 = r2.2 >>> 23` (exponent);
+* PC 1972: `mad r2.4 = r2.1 * r1.3 + r2.3` (final polynomial step).
+
+`FmhaLseLogPolySummary` records the three anchors and is wired into
+`FmhaStage371to389Summary` and the headline.
+
+Gates: `lake build Intel`; audit **3229 theorems, 1384 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 390: consolidated stage 371-389 coverage
 
 `FmhaStage371to389Summary` conjoins the nineteen stage summaries from
@@ -5749,4 +5763,5 @@ lake build Intel
 387. Stage 387: the final LSE store.
 388. Stage 388: the LSE input reciprocal.
 389. Stage 389: the LSE combination and first store.
-390. Stage 390 (this PR): consolidated stage 371-389 coverage.
+390. Stage 390: consolidated stage 371-389 coverage.
+391. Stage 391 (this PR): the LSE software log2 anchors.

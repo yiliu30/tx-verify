@@ -37,6 +37,7 @@ public import Intel.FmhaLseLog
 public import Intel.FmhaLseStore
 public import Intel.FmhaLseInv
 public import Intel.FmhaLseMad
+public import Intel.FmhaLseLogPoly
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -1771,25 +1772,71 @@ theorem fmha_pvmixed_summary : FmhaPvMixedSummary :=
    pv74_mixed_sum, pv82_mixed_sum, pv106_mixed_sum, pv114_mixed_sum,
    pv138_mixed_sum, pv146_mixed_sum, pv170_mixed_sum, pv178_mixed_sum⟩
 
-/-- The stage 371-389 coverage as one audited conjunction. -/
-def FmhaStage371to389Summary : Prop :=
-  FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧
-  FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧
-  FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧
-  FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧
-  FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧
-  FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧
-  FmhaLseMadSummary
+/-- The LSE software log2 path anchors. -/
+def FmhaLseLogPolySummary : Prop :=
+  (lseParsedAt 1955).bind parseTlaAluInstr = some lseLogMant ∧
+  (lseParsedAt 1957).bind parseTlaAluInstr = some lseLogExp ∧
+  (lseParsedAt 1972).bind parseTlaAluInstr = some lseLogFinal ∧
+  (∀ (st : TlaState), ∃ st',
+    tlaAluStateStep? st lseLogMant = some st' ∧
+      st'.regs 2 1 = st.regs 2 2 &&& 8388607) ∧
+  (∀ (st : TlaState), ∃ st',
+    tlaAluStateStep? st lseLogExp = some st' ∧
+      st'.regs 2 1 = (st.regs 2 2).sshiftRight 23) ∧
+  (∀ (st : TlaState), ∃ st',
+    tlaAluStateStep? st lseLogFinal = some st' ∧
+      st'.regs 2 4 = st.regs 2 1 * st.regs 1 3 + st.regs 2 3)
+
+theorem fmha_lse_log_poly_summary : FmhaLseLogPolySummary :=
+  ⟨parseLseLogMant, parseLseLogExp, parseLseLogFinal,
+    lseLogMant_value, lseLogExp_value, lseLogFinal_value⟩
+
+/-- The stage 371-389 coverage as one audited structure. -/
+structure FmhaStage371to389Summary where
+  launchEntry : FmhaLaunchEntrySummary
+  startBranch : FmhaStartBranchSummary
+  qGuard : FmhaQGuardSummary
+  qBlock : FmhaQBlockSummary
+  preLoop : FmhaPreLoopSummary
+  zeroFill : FmhaZeroFillSummary
+  zeroFillRun : FmhaZeroFillRunSummary
+  mask : FmhaMaskSummary
+  maskApply : FmhaMaskApplySummary
+  rowMax : FmhaRowMaxSummary
+  sumInv : FmhaSumInvSummary
+  epilogueNorm : FmhaEpilogueNormSummary
+  oStore : FmhaOStoreSummary
+  oStoreValue : FmhaOStoreValueSummary
+  oStoreAll : FmhaOStoreAllSummary
+  lseLog : FmhaLseLogSummary
+  lseStore : FmhaLseStoreSummary
+  lseInv : FmhaLseInvSummary
+  lseMad : FmhaLseMadSummary
+  lseLogPoly : FmhaLseLogPolySummary
 
 theorem fmha_stage371_389_summary : FmhaStage371to389Summary :=
-  ⟨fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary,
-    fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary,
-    fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary,
-    fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary,
-    fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary,
-    fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary,
-    fmha_lse_mad_summary⟩
+  { launchEntry := fmha_launch_entry_summary
+    startBranch := fmha_start_branch_summary
+    qGuard := fmha_q_guard_summary
+    qBlock := fmha_q_block_summary
+    preLoop := fmha_pre_loop_summary
+    zeroFill := fmha_zero_fill_summary
+    zeroFillRun := fmha_zero_fill_run_summary
+    mask := fmha_mask_summary
+    maskApply := fmha_mask_apply_summary
+    rowMax := fmha_row_max_summary
+    sumInv := fmha_sum_inv_summary
+    epilogueNorm := fmha_epilogue_norm_summary
+    oStore := fmha_o_store_summary
+    oStoreValue := fmha_o_store_value_summary
+    oStoreAll := fmha_o_store_all_summary
+    lseLog := fmha_lse_log_summary
+    lseStore := fmha_lse_store_summary
+    lseInv := fmha_lse_inv_summary
+    lseMad := fmha_lse_mad_summary
+    lseLogPoly := fmha_lse_log_poly_summary }
 
+set_option maxRecDepth 10000000 in
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
@@ -1802,7 +1849,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1832,7 +1879,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,

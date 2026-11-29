@@ -150,6 +150,10 @@ The LSE log subroutine starts at PC 1940 with `math.inv r2.2 = inv(r4.0)`;
 The log result is combined at PC 1975 (`r7.0 * r2.4 + r1.2`), moved to
 `r5`, and stored at PC 1979; `Intel/FmhaLseMad` proves the three steps.
 
+Positive finite inputs take the software log2 path (PC 1948-1972):
+mantissa `and 0x7FFFFF` (PC 1955), exponent `asr 23` (PC 1957), and the
+final polynomial `mad` (PC 1972). `Intel/FmhaLseLogPoly` anchors all three.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
