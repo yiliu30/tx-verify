@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 413)
+## Status (stage 414)
 
 Done:
 
@@ -73,13 +73,13 @@ Done:
   ALU step; `fp32MulModel` instantiates the multiply contract.
 - `Intel/FmhaEpilogueFloat.lean`/`Intel/FmhaLseFloat.lean`: PC 1777 and
   PC 1975 value laws carrying the `Fp32AluModel` error budgets.
+- `Intel/Fp32Add.lean`: finite-normal FP32 addition with exact alignment,
+  `Nat.log2` binade selection, one `roundEvenNat` and the half-ulp bound.
 
 Remaining:
 
 - `Fp32Mad`: fused multiply-add with a single rounding (discharges
   `Fp32AluModel.mad_value`).
-- `Fp32Add`: finite normal addition with a single rounding (discharges
-  `Fp32AluModel.add_value`).
 - The remaining epilogue normalization and LSE chain sites under the model.
 
 ## Acceptance

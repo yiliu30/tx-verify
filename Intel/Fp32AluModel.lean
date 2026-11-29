@@ -27,10 +27,6 @@ the model and its error budgets in its statement, like `MufuModel`.
 
 namespace IntelGpu
 
-/-- A normal finite FP32 word. -/
-def f32Normal (x : Word) : Prop :=
-  1 ≤ f32Exp x ∧ f32Exp x ≤ 254
-
 /-- The product-specific normal range used by the stage-411 bound. -/
 def f32MulOk (a b : Word) : Prop :=
   f32Normal a ∧ f32Normal b ∧ 127 ≤ f32Exp a + f32Exp b ∧

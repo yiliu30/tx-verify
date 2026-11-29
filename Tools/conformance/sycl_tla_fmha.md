@@ -226,6 +226,10 @@ Stage 413 adds the `Fp32AluModel` contract and a float ALU step. PC 1777
 (normalization `mul`) and PC 1975 (LSE `mad`) now have value laws carrying
 the model's `mulErr`/`madErr`; the concrete add/FMA models are still open.
 
+Stage 414 adds finite-normal FP32 addition: exact alignment at `2^-300`,
+`Nat.log2` binade selection, one `roundEvenNat`, and the signed half-ulp
+bound `f32AddNormal_halfUlp`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
