@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 348: unrolling the KV loop into the tile fold
+
+`Intel/TlaPIterStep.lean` connects the machine loop to the algebraic fold.
+`iterStep n p T` is the loop shape: apply the step for iteration `0`, then
+`1`, ... `n-1`.
+
+* `iterStep_eq`: the n-fold iteration equals `tileRun` of the per-iteration
+  parameter list in program order.
+* `iterStep_prod`: per-element product decomposition.
+* `iterStep_telescope`: when the factors are the online-softmax rescales
+  over successive maxima, the initial tile is scaled by the single
+  telescoped factor.
+* `iterStep_kvBody`: stage 321's `kvBodyCount` unrolls into the same fold.
+
 ## Stage 347: telescoping the rescale factors
 
 `Intel/TlaPRescale.lean` collapses the product of successive online-softmax
@@ -5012,4 +5026,5 @@ lake build Intel
 344. Stage 344: the exp-1308 and exp-1327 residual words.
 345. Stage 345: the PC 1367 load words.
 346. Stage 346: the loop-carried tile accumulator.
-347. Stage 347 (this PR): telescoping the rescale factors.
+347. Stage 347: telescoping the rescale factors.
+348. Stage 348 (this PR): unrolling the KV loop into the tile fold.

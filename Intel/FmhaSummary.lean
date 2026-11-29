@@ -67,6 +67,7 @@ public import Intel.TlaPExp1308
 public import Intel.TlaPLoadWords
 public import Intel.TlaPTileAcc
 public import Intel.TlaPRescale
+public import Intel.TlaPIterStep
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -963,6 +964,21 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- Unrolling the KV loop into the tile fold. -/
+def FmhaPIterStepSummary : Prop :=
+  (∀ (n : Nat) (p : Nat → Rat × Tile) (T : Tile),
+    iterStep n p T = tileRun ((List.range n).map p) T) ∧
+  (∀ (n : Nat) (p : Nat → Rat × Tile) (T : Tile) (m k : Nat),
+    iterStep n p T m k =
+      ((List.range n).map (fun i => (p i).1)).prod * T m k +
+        tileRun ((List.range n).map p) (fun _ _ => 0) m k) ∧
+  (∀ (init bound : Nat) (p : Nat → Rat × Tile) (T : Tile),
+    iterStep (kvBodyCount init bound) p T =
+      tileRun ((List.range (kvBodyCount init bound)).map p) T)
+
+theorem fmha_piterstep_summary : FmhaPIterStepSummary :=
+  ⟨iterStep_eq, iterStep_prod, iterStep_kvBody⟩
 
 /-- The telescoping of the online-softmax rescale factors. -/
 def FmhaPRescaleSummary : Prop :=
