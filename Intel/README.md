@@ -2841,6 +2841,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 330: the row-19 double-add chains
+
+`Intel/TlaPRow19.lean` resolves the sixteen depth-2 A-window words in `r19`.
+The chain is add 1352 (`r31 <- r12`), add 1353 (`r33 <- r17`), add 1384
+(`r32 <- r32`), move 1396 (`r19 <- r32`). Lanes 0-7 read the incoming `r13`
+window, lanes 8-15 the incoming `r17` window, and both halves are two
+half-ups away from the pre-block value (`row19_lo`, `row19_hi`,
+`row19_value`). `row19_depth` confirms these are exactly the row-19 entries
+of the depth-2 census, cutting the depth-2 gap from 50 words to 34.
+
+Trust note: the word-read lemmas of stage 292 (`gWordAt_land`,
+`gWordAt_pMoveReg_dst`) are closed with `bv_decide`, which leaves native
+certificate axioms in the kernel footprint. The audit's single-line parser
+does not display multi-line axiom reports, so the chain theorems of stages
+315, 330 (and their descendants) are outside the headline audit. Replacing
+those `bv_decide` steps with kernel-checked bit-vector lemmas is a
+trusted-base task.
+
 ## Stage 329: the PV phase at the word level
 
 `Intel/TlaFmhaPvWord.lean` rewrites both A functions of every phase slab
@@ -4658,4 +4676,5 @@ lake build Intel
 326. Stage 326: mixed PV groups.
 327. Stage 327: the whole PV phase.
 328. Stage 328: the PV phase under the V load.
-329. Stage 329 (this PR): the PV phase at the word level.
+329. Stage 329: the PV phase at the word level.
+330. Stage 330 (this PR): the row-19 double-add chains.
