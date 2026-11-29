@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 410: the FP32 value-level checks
+
+`Intel/Fp32ValueAlg.lean` reads the value domain back as a scaled integer:
+`f32Scaled x = f32Sig x * 2^f32Exp x`, with
+`f32Value_eq_scaled_div : f32Value x = f32Scaled x / 2^150`.
+`f32Value_of_scaled_eq` turns an exact scaled identity into a rational value.
+The concrete products now have rational values: 1.0 x 2.0 = 2,
+1.5 x 2.0 = 3, 3.0 x 3.0 = 9 (the stage-409 regression), and -1.0 x 2.0 has
+magnitude 2. The bridge stays inside core Lean (`Rat.natCast_mul`,
+`Rat.natCast_pow`, `Rat.mul_div_cancel`); the `Intel` library still does not
+import Mathlib.
+
+`Fp32ValueAlgSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3306 theorems, 1415 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 409: the 24-bit shift exponent fix
 
 The 3.0 x 3.0 check exposed a model bug: `fp32MulExp` added only the
@@ -6018,4 +6034,5 @@ lake build Intel
 406. Stage 406: the FP32 half-ulp bound and concrete tests.
 407. Stage 407: the 1.5 x 2.0 rounding check.
 408. Stage 408: binade and sign checks.
-409. Stage 409 (this PR): the 24-bit shift exponent fix.
+409. Stage 409: the 24-bit shift exponent fix.
+410. Stage 410 (this PR): the FP32 value-level checks.

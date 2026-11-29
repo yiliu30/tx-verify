@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 404)
+## Status (stage 410)
 
 Done:
 
@@ -61,12 +61,16 @@ Done:
 - `Intel/Fp32Encode.lean`: normal encoder and the three-field roundtrip.
 - `Intel/Fp32MulResult.lean`: sign/carry/final-significand composition and
   the `fp32Mul` decode theorem.
+- `Intel/Fp32ValueAlg.lean`: the scaled-value bridge
+  (`f32Value = f32Scaled / 2^150`) and exact rational checks for 1.0x2.0,
+  1.5x2.0, 3.0x3.0 and -1.0x2.0.
 
 Remaining:
 
 - `Fp32Mad`: fused multiply-add with a single rounding.
-- Value-level error translation (half-ulp from `fpMulRoundNat_half` to the
-  rational value domain).
+- General value-level error translation (the half-ulp bound from
+  `fpMulRoundNat_half` to the rational value domain), beyond the exact
+  scaled checks.
 - `Fp32AluModel` contract and the `TlaAlu`/`TlaMath` integration that
   upgrades the epilogue and LSE value laws.
 

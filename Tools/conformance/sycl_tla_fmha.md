@@ -209,6 +209,11 @@ and xor-sign paths.
 The 3.0 x 3.0 regression exposed and fixed the missing 24-bit-shift
 renormalization +1 in `fp32MulExp` (9.0 = exponent 130, fraction 2^20).
 
+Stage 410 adds the value-level reading: `f32Value_eq_scaled_div` proves
+`f32Value x = f32Scaled x / 2^150`, and `f32Value_of_scaled_eq` turns an
+exact scaled identity into a rational value. The same products now check as
+1.0 x 2.0 = 2, 1.5 x 2.0 = 3, 3.0 x 3.0 = 9, and -1.0 x 2.0 has magnitude 2.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
