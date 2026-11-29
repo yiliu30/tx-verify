@@ -289,7 +289,8 @@
     <tr><td>Software log2 contract: bit-level polynomial + explicit <code>LseLog2Model.Spec</code> error boundary</td><td><code>LseLog2Model</code>, <code>lseLog2_poly</code></td></tr>
     <tr><td>Scope: scalar <code>:f</code> mul/mad laws are word-level; FP32 rounding model is a prerequisite for float semantics</td><td>module docs of <code>FmhaEpilogueNorm</code>, <code>FmhaLse*</code></td></tr>
     <tr><td>FP32 scalar ALU plan: decode/encode, round-even, FTZ/NaN, <code>Fp32AluModel</code> contract</td><td><code>Intel/FP32_ALU_PLAN.md</code></td></tr>
-    <tr><td>Audit reads every report: 3245 theorems, 1392 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>FP32 decode: five IEEE classes with sign/exponent/fraction bounds</td><td><code>decodeF32</code>, <code>fp32_decode_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3253 theorems, 1395 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

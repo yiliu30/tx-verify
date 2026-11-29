@@ -828,6 +828,15 @@ KNOWN = {
     # Stage 393: the software log2 contract boundary.
     "IntelGpu.lseLog2_poly": {"Classical.choice"},
     "IntelGpu.fmha_lse_log2_model_summary": {"Classical.choice"},
+    # Stage 396: the FP32 decode classes.
+    "IntelGpu.f32Exp_le": {"Classical.choice"},
+    "IntelGpu.f32Frac_lt": {"Classical.choice"},
+    "IntelGpu.decodeF32_normal": {"Classical.choice"},
+    "IntelGpu.decodeF32_inf": {"Classical.choice"},
+    "IntelGpu.decodeF32_nan": {"Classical.choice"},
+    "IntelGpu.decodeF32_zero": {"Classical.choice"},
+    "IntelGpu.decodeF32_subnormal": {"Classical.choice"},
+    "IntelGpu.fp32_decode_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -3993,6 +4002,14 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fmha_lse_horner_summary"),
     ("Intel.FmhaLseLog2Model", "IntelGpu.lseLog2_poly"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_lse_log2_model_summary"),
+    ("Intel.Fp32Decode", "IntelGpu.f32Exp_le"),
+    ("Intel.Fp32Decode", "IntelGpu.f32Frac_lt"),
+    ("Intel.Fp32Decode", "IntelGpu.decodeF32_normal"),
+    ("Intel.Fp32Decode", "IntelGpu.decodeF32_inf"),
+    ("Intel.Fp32Decode", "IntelGpu.decodeF32_nan"),
+    ("Intel.Fp32Decode", "IntelGpu.decodeF32_zero"),
+    ("Intel.Fp32Decode", "IntelGpu.decodeF32_subnormal"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_decode_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),

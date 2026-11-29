@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 396: the FP32 decode classes
+
+First step of the FP32 ALU plan:
+
+* `F32Class` partitions the 32-bit word into NaN, infinity, zero,
+  subnormal and normal (with sign, biased exponent and 23-bit fraction);
+* `f32Exp ≤ 255` and `f32Frac < 2^23` bound the fields;
+* `decodeF32_*` classify the five cases.
+
+`Fp32DecodeSummary` is wired into the consolidated summary and headline.
+
+Gates: `lake build Intel`; audit **3253 theorems, 1395 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 395: the FP32 scalar ALU plan
 
 `Intel/FP32_ALU_PLAN.md` scopes the model needed to upgrade the word-level
@@ -5825,4 +5839,5 @@ lake build Intel
 392. Stage 392: the LSE log2 Horner chain.
 393. Stage 393: the software log2 contract boundary.
 394. Stage 394: scalar float ALU scope correction.
-395. Stage 395 (this PR): the FP32 scalar ALU plan.
+395. Stage 395: the FP32 scalar ALU plan.
+396. Stage 396 (this PR): the FP32 decode classes.
