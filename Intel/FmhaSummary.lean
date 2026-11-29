@@ -50,6 +50,7 @@ public import Intel.TlaFmhaPvGroups
 public import Intel.TlaFmhaPvB30
 public import Intel.TlaFmhaPvMixed
 public import Intel.TlaFmhaPvPhase
+public import Intel.TlaFmhaPvVState
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -944,6 +945,12 @@ def FmhaPvPhaseSummary : Prop :=
     readTileC (physRun pvDpas rf) a m n =
       readTileC rf a m n + ((pvGroup a).map (fun d => physSlab rf d m n)).sum)
 
+/-- The PV phase under the V load: sixteen uniform two-slab groups. -/
+def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+theorem fmha_pvvstate_summary : FmhaPvVStateSummary :=
+  ⟨pvGroupsV_all, pvPhaseV_all⟩
+
 theorem fmha_pvphase_summary : FmhaPvPhaseSummary :=
   ⟨pvDpas_sourceOk, fun a ha => pvDpas_accOk a ha,
    fun a ha rf m n hm hn => pvPhase_sum a ha rf m n hm hn⟩
@@ -976,7 +983,7 @@ theorem fmha_prefill_summary :
     FmhaPRepackSpillSummary ∧ FmhaGlobalViewSummary ∧ FmhaGlobalViewFlatSummary ∧
     FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary ∧ FmhaPv98Summary ∧
     FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary ∧
-    FmhaPvMixedSummary ∧ FmhaPvPhaseSummary :=
+    FmhaPvMixedSummary ∧ FmhaPvPhaseSummary ∧ FmhaPvVStateSummary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -998,7 +1005,7 @@ theorem fmha_prefill_summary :
    fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary,
    fmha_loopcount_summary, fmha_pv98_summary, fmha_pvgroup_summary,
    fmha_pvgroups_summary, fmha_pvb30_summary, fmha_pvmixed_summary,
-   fmha_pvphase_summary⟩
+   fmha_pvphase_summary, fmha_pvvstate_summary⟩
 
 
 end IntelGpu
