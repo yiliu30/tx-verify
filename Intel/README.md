@@ -2846,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 342: the exp-1375 residual words
+
+`Intel/TlaPExpFrags.lean` values the four residual words sourced from
+exp 1375, carried through three moves:
+
+exp 1375 (`r7 <- r7`) -> add 1378 (`r7 <- r7`) -> move 1381 (`r17 <- r7`)
+-> move 1389 (`r21 <- r14`) -> move 1391 (`r29 <- r22`).
+
+The four values are `(expFun (rf 7 3) + 0x8000) >>> 16`,
+`(expFun (rf 7 7) + 0x8000) >>> 16`, `(expFun (rf 8 3) + 0x8000) >>> 16`
+and `(expFun (rf 8 7) + 0x8000) >>> 16` (`row29exp4` ... `row29exp7`,
+bundled in `row29exp_value`). `row29exp_residual` confirms these are
+exactly the exp-1375 part of the residual.
+
+A-window value coverage: 250 of 272. The remaining 22 are the eight
+spill-reload words and 14 exp-sourced words (exps 1308, 1327, 1332).
+
 ## Stage 341: closure census of the A window
 
 `Intel/TlaPAWindowCensus.lean` records the set of A-window words covered by
@@ -4903,4 +4920,5 @@ lake build Intel
 338. Stage 338: the rows-18/20/22/24 clusters.
 339. Stage 339: the rows-25/30 clusters.
 340. Stage 340: two-move fragments at r14 and r16.
-341. Stage 341 (this PR): closure census of the A window.
+341. Stage 341: closure census of the A window.
+342. Stage 342 (this PR): the exp-1375 residual words.
