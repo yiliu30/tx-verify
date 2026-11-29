@@ -14,6 +14,9 @@ separate contract, mirroring `MufuModel`. `LseLog2Model` carries the seven
 rational coefficients and the approximation error, and `Spec` states the
 error bound on `[1, 2)`. The measured LSE budget (`1.5e-05` absolute) is the
 current evidence for the instantiated error.
+The `Spec` contract is stated on the word-level polynomial (`hornerEval`);
+the hardware `:f` rounding is not modeled here, so the measured LSE budget is
+evidence for the end-to-end behavior, not a proof of the bit-level contract.
 -/
 
 namespace IntelGpu

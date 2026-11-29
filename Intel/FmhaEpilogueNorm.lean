@@ -11,6 +11,9 @@ public import Intel.FmhaSumInv
 PC 1777 starts the epilogue: `r218.0 = r74.0 * r4.0`. The first source is
 per-lane and the reciprocal is a scalar sub-register; the remaining
 normalization muls use `r4.1` through `r4.15`.
+The `mul` value law is the word-level algebraic model (`TlaAlu` multiplies
+the 32-bit words); FP32 rounding of the hardware `:f` multiply is not modeled
+here. The stage verifies the dataflow/register targeting under that model.
 -/
 
 namespace IntelGpu

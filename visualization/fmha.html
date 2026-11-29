@@ -287,6 +287,7 @@
     <tr><td>LSE software log2 anchors: mantissa <code>&amp; 0x7FFFFF</code>, exponent <code>asr 23</code>, final polynomial <code>mad</code></td><td><code>lseLogMant_value</code>, <code>lseLogExp_value</code>, <code>lseLogFinal_value</code></td></tr>
     <tr><td>LSE log2 Horner chain: PCs 1962-1968 fold to <code>hornerEval</code> of r1.12..r1.5</td><td><code>lseHornerChain_value</code></td></tr>
     <tr><td>Software log2 contract: bit-level polynomial + explicit <code>LseLog2Model.Spec</code> error boundary</td><td><code>LseLog2Model</code>, <code>lseLog2_poly</code></td></tr>
+    <tr><td>Scope: scalar <code>:f</code> mul/mad laws are word-level; FP32 rounding model is a prerequisite for float semantics</td><td>module docs of <code>FmhaEpilogueNorm</code>, <code>FmhaLse*</code></td></tr>
     <tr><td>Audit reads every report: 3245 theorems, 1392 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
