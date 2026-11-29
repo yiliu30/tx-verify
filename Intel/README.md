@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 405: the FP32 value domain
+
+`f32Value x = f32Sig x * 2^exp / 2^150` reads a normal word as a rational.
+The encoder and the rounded product become monomials:
+`f32Value_encodeF32Normal` and `f32Value_fp32Mul`. This is the base for
+translating the half-ulp significand bound to a value-level error.
+
+`Fp32ValueSummary` is wired into the consolidated summary and headline.
+Gates: `lake build Intel`; audit **3279 theorems, 1408 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 404: consolidated FP32 multiply phase
 
 `Fp32ModelSummary` conjoins the completed FP32 multiply model — decode,
@@ -5954,4 +5965,5 @@ lake build Intel
 401. Stage 401: the FP32 encoder roundtrip.
 402. Stage 402: the FP32 multiply result composition.
 403. Stage 403: the FP32 product decode.
-404. Stage 404 (this PR): consolidated FP32 multiply phase.
+404. Stage 404: consolidated FP32 multiply phase.
+405. Stage 405 (this PR): the FP32 value domain.

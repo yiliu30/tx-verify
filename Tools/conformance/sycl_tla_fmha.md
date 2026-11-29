@@ -194,6 +194,9 @@ fraction for normal operands whose product exponent stays in range.
 phase; `Intel/FP32_ALU_PLAN.md` records the status and remaining FMA/model
 work.
 
+`Intel/Fp32Value` reads normal words as rationals and proves the encoder
+and rounded product monomials, the base for the value-level error bound.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
