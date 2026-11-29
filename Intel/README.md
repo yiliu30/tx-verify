@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 408: binade and sign checks
+
+Two more concrete products validate the exponent and sign paths:
+
+* 3.0 x 0.5 gives exponent 127 and fraction `2^22` (binade crossing);
+* -1.0 x 2.0 gives sign true, exponent 128 and zero fraction.
+
+`Fp32ValueSummary` now carries both checks. Gates: `lake build Intel`;
+audit **3292 theorems, 1408 documented exceptions, 0 native-certificate
+theorems**.
+
 ## Stage 407: the 1.5 x 2.0 rounding check
 
 `f32OneHalf` adds a non-trivial fraction case:
@@ -5992,4 +6003,5 @@ lake build Intel
 404. Stage 404: consolidated FP32 multiply phase.
 405. Stage 405: the FP32 value domain.
 406. Stage 406: the FP32 half-ulp bound and concrete tests.
-407. Stage 407 (this PR): the 1.5 x 2.0 rounding check.
+407. Stage 407: the 1.5 x 2.0 rounding check.
+408. Stage 408 (this PR): binade and sign checks.

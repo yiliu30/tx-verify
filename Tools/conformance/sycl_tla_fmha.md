@@ -203,6 +203,9 @@ and rounded product monomials, the base for the value-level error bound.
 The 1.5 x 2.0 case (`f32OneHalf`) pins the fraction, exponent and
 significand through the rounded product.
 
+The 3.0 x 0.5 binade-crossing and -1.0 x 2.0 sign cases pin the exponent
+and xor-sign paths.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

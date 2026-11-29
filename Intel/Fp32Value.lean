@@ -103,6 +103,36 @@ theorem f32Sig_mul_onehalf_two :
   unfold f32Sig
   rw [show f32Frac (fp32Mul f32OneHalf f32Two) = 2 ^ 22 by decide]
 
+/-- The FP32 value 3.0. -/
+def f32Three : Word := encodeF32Normal false 128 (2 ^ 22)
+
+/-- The FP32 value 0.5. -/
+def f32Half : Word := encodeF32Normal false 126 0
+
+/-- The FP32 value -1.0. -/
+def f32NegOne : Word := encodeF32Normal true 127 0
+
+set_option maxRecDepth 1000000 in
+theorem f32Exp_mul_three_half : f32Exp (fp32Mul f32Three f32Half) = 127 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem f32Frac_mul_three_half : f32Frac (fp32Mul f32Three f32Half) = 2 ^ 22 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem f32Sign_mul_negone_two : f32Sign (fp32Mul f32NegOne f32Two) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem f32Exp_mul_negone_two : f32Exp (fp32Mul f32NegOne f32Two) = 128 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem f32Frac_mul_negone_two : f32Frac (fp32Mul f32NegOne f32Two) = 0 := by
+  decide
+
 end IntelGpu
+
 
 
