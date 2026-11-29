@@ -180,6 +180,9 @@ ties-to-even: grid multiple, half-quantum error, and exact on multiples.
 `Intel/Fp32Encode` packs normal values by adding disjoint sign/exponent/
 fraction fields and proves the `toNat` formula and fraction roundtrip.
 
+The encoder roundtrip is complete: sign (`f32Sign_encodeF32Normal`),
+exponent (`f32Exp_encodeF32Normal`) and fraction all match.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
