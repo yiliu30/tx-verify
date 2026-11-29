@@ -707,6 +707,11 @@ KNOWN = {
     "IntelGpu.fmhaZeroFill_regs": {"Classical.choice"},
     "IntelGpu.fmhaZeroFill_accCovered": {"Classical.choice"},
     "IntelGpu.fmha_zero_fill_summary": {"Classical.choice"},
+    # Stage 377: the executable zero-fill run.
+    "IntelGpu.fmhaPrologueSlice_noJumps": {"Classical.choice"},
+    "IntelGpu.fmhaPrologueAfter_some": {"Classical.choice"},
+    "IntelGpu.fmhaZeroFill_run": {"Classical.choice"},
+    "IntelGpu.fmha_zero_fill_run_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
     "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
     "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
@@ -3788,6 +3793,10 @@ THEOREMS = [
     ("Intel.FmhaZeroFill", "IntelGpu.tlaMovStep_zero"),
     ("Intel.FmhaZeroFill", "IntelGpu.tlaMovStep_zero16"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_zero_fill_summary"),
+    ("Intel.FmhaZeroFillRun", "IntelGpu.fmhaPrologueSlice_noJumps"),
+    ("Intel.FmhaZeroFillRun", "IntelGpu.fmhaPrologueAfter_some"),
+    ("Intel.FmhaZeroFillRun", "IntelGpu.fmhaZeroFill_run"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_zero_fill_run_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_predicated"),
