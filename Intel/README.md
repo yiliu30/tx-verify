@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 376: the accumulator zero-fill census
+
+The mainloop prologue clears the accumulators with 16-lane zero moves:
+
+* 144 `mov (16|M0) rX.0 = 0` statements in PC 773-959;
+* the distinct targets are `r4` and the full `r74`-`r201` fragment;
+* `fmhaZeroFill_accCovered` checks all 128 accumulator registers;
+* `tlaMovStep_zero16` proves each covered element is written as zero.
+
+`FmhaZeroFillSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3137 theorems, 1312 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 375: the pre-loop guard
 
 The mainloop preheader recomputes the KV tile bound and tests the counter:
@@ -5521,4 +5535,5 @@ lake build Intel
 372. Stage 372: the cache-relative-start branch.
 373. Stage 373: the Q-tile early guard.
 374. Stage 374: the one-head launch path to the Q guard.
-375. Stage 375 (this PR): the pre-loop guard.
+375. Stage 375: the pre-loop guard.
+376. Stage 376 (this PR): the accumulator zero-fill census.

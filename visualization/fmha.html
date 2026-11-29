@@ -269,7 +269,8 @@
     <tr><td>Q-tile guard: <code>qBlock &lt; ceil(seq_qo / 256)</code> sets <code>f1.1</code>, so PC 44 falls through to <code>_0_026</code></td><td><code>fmhaQGuard_passes</code>, <code>fmhaQBlock_mul_lt</code></td></tr>
     <tr><td>One-head launch path: PC 20 clears the FastDivmod branch; PCs 24-31 write and preserve the Q block at PC 41</td><td><code>fmhaQBlock_from_inputs</code>, <code>fmhaQGuard_from_inputs</code></td></tr>
     <tr><td>Pre-loop guard: PC 580/583 compute the tile bound and counter test; PC 588 jumps to <code>_0_032</code> (PC 773)</td><td><code>fmhaPreLoop_enters</code></td></tr>
-    <tr><td>Audit reads every report: 3130 theorems, 1307 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Accumulator zero-fill: 144 moves cover <code>r4</code> and all of <code>r74</code>-<code>r201</code></td><td><code>fmhaZeroFill_regs</code>, <code>tlaMovStep_zero16</code></td></tr>
+    <tr><td>Audit reads every report: 3137 theorems, 1312 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
