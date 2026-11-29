@@ -19,6 +19,7 @@ public import Intel.FmhaCfg
 public import Intel.FmhaScheduler
 public import Intel.FmhaSchedulerLoop
 public import Intel.FmhaScheduler256
+public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
 public import Intel.FmhaLoopTail
 public import Intel.FmhaLoopCounter
@@ -428,6 +429,22 @@ theorem fmha_persistent_scheduler_summary : FmhaPersistentSchedulerSummary := by
   intro qBlock vBlock heads batchCount batchHead hh hb
   exact ⟨fmhaPersistentCoord_head_lt qBlock vBlock heads batchHead hh,
     fmhaPersistentCoord_batch_lt qBlock vBlock heads batchCount batchHead hh hb⟩
+
+/-- Consequences of the remaining assembly-to-scheduler launch bridge. -/
+def FmhaLaunchBridgeSummary : Prop :=
+  (∀ (st : TlaState) (wg blocksPerWg localK : Nat),
+    FmhaLaunchBridge st wg blocksPerWg localK →
+      (st.regs 1 10).toNat = fmhaNumComputedBlocks wg blocksPerWg localK ∧
+      (st.regs 1 10).toNat < localK ∧
+      (st.regs 1 14).toNat = localK ∧
+      ((st.regs 1 14) >>> 5).toNat = fmhaKvTileCount localK)
+
+theorem fmha_launchbridge_summary : FmhaLaunchBridgeSummary := by
+  intro st wg blocksPerWg localK h
+  exact ⟨fmhaLaunchBridge_counter_toNat st wg blocksPerWg localK h,
+    fmhaLaunchBridge_counter_lt st wg blocksPerWg localK h,
+    fmhaLaunchBridge_bound_toNat st wg blocksPerWg localK h,
+    fmhaLaunchBridge_kvTileCount st wg blocksPerWg localK h⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1386,7 +1403,8 @@ theorem fmha_prefill_summary :
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaWordPackSummary ∧
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
-    FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧ FmhaCfgSummary ∧
+    FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
+    FmhaLaunchBridgeSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1414,8 +1432,8 @@ theorem fmha_prefill_summary :
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_wordpack_summary, fmha_scheduler_summary, fmha_kvloop_summary,
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
-   fmha_persistent_scheduler_summary, fmha_cfg_summary, fmha_loop_summary,
-   fmha_looptail_summary,
+   fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
+   fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,

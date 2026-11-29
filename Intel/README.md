@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 367: the explicit launch bridge
+
+`Intel/FmhaLaunchBridge.lean` isolates the remaining assembly-to-scheduler
+assumption in one named contract:
+
+* `FmhaLaunchBridge.counter` identifies `r1.10` with
+  `fmhaNumComputedBlocks`;
+* `.bound` identifies `r1.14` with the local KV-block count;
+* `fmhaLaunchBridge_counter_lt`, `_bound_toNat` and `_kvTileCount` derive the
+  loop's numeric start, bound and tile count;
+* `fmhaLaunchBridge_firstSlice` derives the first bounded KV slice.
+
+`fmha_launchbridge_summary` wires the consequences into
+`fmha_prefill_summary`. The bridge itself remains a trusted contract; proving
+it directly from the prologue is the remaining assembly task.
+
+Gates: `lake build Intel` 294 jobs; audit **3042 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 366: the persistent launch-start remainder
 
 The persistent prefill K-loop start is now expressed as the remainder left
@@ -5329,4 +5348,5 @@ lake build Intel
 363. Stage 363: closed value coverage of the A window.
 364. Stage 364: the 256x256 scheduler instance.
 365. Stage 365: the persistent prefill scheduler path.
-366. Stage 366 (this PR): the persistent launch-start remainder.
+366. Stage 366: the persistent launch-start remainder.
+367. Stage 367 (this PR): the explicit launch bridge.
