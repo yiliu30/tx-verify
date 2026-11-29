@@ -259,7 +259,8 @@
     <tr><td>A window closed: 264 valued words + 8 PC 1367 load words</td><td><code>valueCoveredClosed_count</code>, <code>awindow_value_or_load_closed</code></td></tr>
     <tr><td>256x256 scheduler instance: one workgroup, eight KV tiles</td><td><code>fmha_scheduler_256</code></td></tr>
     <tr><td>Persistent prefill scheduler: batch-head split and bounded KV slices</td><td><code>fmhaPersistentCoord_bounds</code>, <code>fmhaKvSlice_bounds</code></td></tr>
-    <tr><td>Audit reads every report: 3033 theorems, 1249 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Persistent launch start as the local-K remainder</td><td><code>fmhaNumComputedBlocks_eq_sub</code>, <code>fmhaNumComputedBlocks_slice_bounds</code></td></tr>
+    <tr><td>Audit reads every report: 3036 theorems, 1249 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

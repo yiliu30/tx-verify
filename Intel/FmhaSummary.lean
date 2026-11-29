@@ -409,10 +409,22 @@ def FmhaPersistentSchedulerSummary : Prop :=
   (∀ (computed budget localK : Nat), computed ≤ localK →
     let r := fmhaKvSlice computed budget localK
     r.1.start ≤ r.1.stop ∧ r.1.stop ≤ localK ∧
+      (r.1.stop = localK ∨ r.2 = 0)) ∧
+  (∀ wg blocksPerWg localK : Nat,
+    fmhaNumComputedBlocks wg blocksPerWg localK =
+      wg * blocksPerWg - fmhaStartBatchHead wg blocksPerWg localK * localK) ∧
+  (∀ wg blocksPerWg localK : Nat, 0 < localK →
+    fmhaNumComputedBlocks wg blocksPerWg localK < localK) ∧
+  (∀ wg blocksPerWg localK : Nat, 0 < localK →
+    let c := fmhaNumComputedBlocks wg blocksPerWg localK
+    let r := fmhaKvSlice c blocksPerWg localK
+    r.1.start ≤ r.1.stop ∧ r.1.stop ≤ localK ∧
       (r.1.stop = localK ∨ r.2 = 0))
 
 theorem fmha_persistent_scheduler_summary : FmhaPersistentSchedulerSummary := by
-  refine ⟨fmhaPersistentCoord_batch_head, ?_, fmhaKvSlice_bounds⟩
+  refine ⟨fmhaPersistentCoord_batch_head, ?_, fmhaKvSlice_bounds,
+    fmhaNumComputedBlocks_eq_sub, fmhaNumComputedBlocks_lt,
+    fmhaNumComputedBlocks_slice_bounds⟩
   intro qBlock vBlock heads batchCount batchHead hh hb
   exact ⟨fmhaPersistentCoord_head_lt qBlock vBlock heads batchHead hh,
     fmhaPersistentCoord_batch_lt qBlock vBlock heads batchCount batchHead hh hb⟩

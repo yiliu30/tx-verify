@@ -217,4 +217,35 @@ theorem fmhaKvSlice_bounds (computed budget localK : Nat)
     simp only
     exact ⟨by omega, by omega, Or.inr trivial⟩
 
+/-- The first KV block of a persistent workgroup: the remainder after
+assigning whole local-K spans to earlier batch heads. -/
+def fmhaNumComputedBlocks (wg blocksPerWg localK : Nat) : Nat :=
+  wg * blocksPerWg % localK
+
+theorem fmhaNumComputedBlocks_eq_sub (wg blocksPerWg localK : Nat) :
+    fmhaNumComputedBlocks wg blocksPerWg localK =
+      wg * blocksPerWg - fmhaStartBatchHead wg blocksPerWg localK * localK := by
+  unfold fmhaNumComputedBlocks fmhaStartBatchHead
+  have h := Nat.div_add_mod (wg * blocksPerWg) localK
+  calc
+    wg * blocksPerWg % localK =
+        (localK * (wg * blocksPerWg / localK) + wg * blocksPerWg % localK) -
+          (wg * blocksPerWg / localK) * localK := by
+      rw [Nat.mul_comm localK (wg * blocksPerWg / localK),
+        Nat.add_sub_cancel_left]
+    _ = wg * blocksPerWg - (wg * blocksPerWg / localK) * localK := by rw [h]
+
+theorem fmhaNumComputedBlocks_lt (wg blocksPerWg localK : Nat) (hL : 0 < localK) :
+    fmhaNumComputedBlocks wg blocksPerWg localK < localK := by
+  unfold fmhaNumComputedBlocks
+  exact Nat.mod_lt _ hL
+
+theorem fmhaNumComputedBlocks_slice_bounds (wg blocksPerWg localK : Nat)
+    (hL : 0 < localK) :
+    let c := fmhaNumComputedBlocks wg blocksPerWg localK
+    let r := fmhaKvSlice c blocksPerWg localK
+    r.1.start ≤ r.1.stop ∧ r.1.stop ≤ localK ∧
+      (r.1.stop = localK ∨ r.2 = 0) :=
+  fmhaKvSlice_bounds _ _ _ (Nat.le_of_lt (fmhaNumComputedBlocks_lt _ _ _ hL))
+
 end IntelGpu
