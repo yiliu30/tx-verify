@@ -68,9 +68,32 @@ theorem fpRExp_bv_cases (x : Word) (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word))
   bv_decide
 
 set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 8000000 in
+/-- Kernel-checked: the rounded significand fits in 24 bits. -/
 theorem fpRSigBV_lt (x : Word) : fpRSigBV x < (0x1000000 : BitVec 25) := by
+  rw [BitVec.lt_def]
   unfold fpRSigBV
-  bv_decide
+  rw [BitVec.toNat_add, BitVec.toNat_shiftLeft, BitVec.toNat_setWidth, BitVec.toNat_and]
+  have hbase : BitVec.toNat (0x800000 : BitVec 25) = 8388608 := by decide
+  have h127 : BitVec.toNat (0x7F : BitVec 32) = 127 := by decide
+  have hlim : BitVec.toNat (0x1000000 : BitVec 25) = 16777216 := by decide
+  rw [hbase, h127, hlim]
+  have hm : (((x + 0x8000) >>> 16).toNat &&& 127) < 128 :=
+    Nat.and_lt_two_pow _ (y := 127) (n := 7) (by decide)
+  have hmod : (((x + 0x8000) >>> 16).toNat &&& 127) % 2 ^ 25 = ((x + 0x8000) >>> 16).toNat &&& 127 :=
+    Nat.mod_eq_of_lt (by omega)
+  rw [hmod, Nat.shiftLeft_eq]
+  have hsmall : (((x + 0x8000) >>> 16).toNat &&& 127) * 2 ^ 16 < 2 ^ 25 := by
+    have h16 : (2:Nat) ^ 16 = 65536 := by decide
+    have h25 : (2:Nat) ^ 25 = 33554432 := by decide
+    omega
+  rw [Nat.mod_eq_of_lt hsmall]
+  have hsum : 8388608 + ((((x + 0x8000) >>> 16).toNat &&& 127) * 2 ^ 16) < 2 ^ 25 := by
+    have h16 : (2:Nat) ^ 16 = 65536 := by decide
+    have h25 : (2:Nat) ^ 25 = 33554432 := by decide
+    omega
+  rw [Nat.mod_eq_of_lt hsum]
+  omega
 
 theorem fpRSigBV_toNat_lt (x : Word) : (fpRSigBV x).toNat < 2 ^ 24 := by
   have h := fpRSigBV_lt x

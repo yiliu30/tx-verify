@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 350: a kernel-checked rounded-significand bound
+
+`Intel/FmhaHalfUlpBits.lean`'s `fpRSigBV_lt` (the rounded significand fits
+in 24 bits) is now proved at the `Nat` level instead of by `bv_decide`:
+the masked mantissa is below `2^7`, its left shift by 16 stays below
+`2^23`, and the sum with the implicit leading bit stays below `2^24`.
+
+Native-certificate theorems drop from 74 to **71** (the theorem and two
+downstream dependents).
+
 ## Stage 349: the KV loop counter sequence
 
 `Intel/TlaPKvTiles.lean` turns the loop-body count into the actual tile
@@ -5043,4 +5053,5 @@ lake build Intel
 346. Stage 346: the loop-carried tile accumulator.
 347. Stage 347: telescoping the rescale factors.
 348. Stage 348: unrolling the KV loop into the tile fold.
-349. Stage 349 (this PR): the KV loop counter sequence.
+349. Stage 349: the KV loop counter sequence.
+350. Stage 350 (this PR): a kernel-checked rounded-significand bound.
