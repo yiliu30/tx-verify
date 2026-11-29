@@ -27,19 +27,79 @@ namespace IntelGpu
 def halfUpRoundBits (m : BitVec 24) : BitVec 25 :=
   (((m.zeroExtend 25) + 0x8000) >>> 16) <<< 16
 
+theorem halfUpRoundBits_toNat' (m : BitVec 24) :
+    (halfUpRoundBits m).toNat =
+      ((m.zeroExtend 25).toNat + 32768) / 2 ^ 16 * 2 ^ 16 := by
+  unfold halfUpRoundBits
+  rw [BitVec.toNat_shiftLeft, BitVec.toNat_ushiftRight, BitVec.toNat_add]
+  have h25 : BitVec.toNat (0x8000 : BitVec 25) = 32768 := by decide
+  rw [h25, Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq]
+  have hm : (m.zeroExtend 25).toNat < 2 ^ 24 := by
+    rw [BitVec.toNat_setWidth, Nat.mod_eq_of_lt (by have := m.isLt; omega)]
+    exact m.isLt
+  have hlt : (m.zeroExtend 25).toNat + 32768 < 2 ^ 25 := by
+    have h24 : (2 : Nat) ^ 24 = 16777216 := by decide
+    have h25' : (2 : Nat) ^ 25 = 33554432 := by decide
+    omega
+  rw [Nat.mod_eq_of_lt hlt]
+  have hmul : ((m.zeroExtend 25).toNat + 32768) / 2 ^ 16 * 2 ^ 16 < 2 ^ 25 := by
+    have := Nat.div_mul_le_self ((m.zeroExtend 25).toNat + 32768) (2 ^ 16)
+    omega
+  exact Nat.mod_eq_of_lt hmul
+
+/-- Rounding down to the `2^16` grid never exceeds the shifted value. -/
 theorem halfUpRoundBits_upper (m : BitVec 24) :
     halfUpRoundBits m ≤ m.zeroExtend 25 + 0x8000 := by
-  unfold halfUpRoundBits
-  bv_decide
+  rw [BitVec.le_def]
+  rw [halfUpRoundBits_toNat', BitVec.toNat_add]
+  have h25 : BitVec.toNat (0x8000 : BitVec 25) = 32768 := by decide
+  rw [h25]
+  have hm : (m.zeroExtend 25).toNat < 2 ^ 24 := by
+    rw [BitVec.toNat_setWidth, Nat.mod_eq_of_lt (by have := m.isLt; omega)]
+    exact m.isLt
+  have hlt : (m.zeroExtend 25).toNat + 32768 < 2 ^ 25 := by
+    have h24 : (2 : Nat) ^ 24 = 16777216 := by decide
+    have h25' : (2 : Nat) ^ 25 = 33554432 := by decide
+    omega
+  rw [Nat.mod_eq_of_lt hlt]
+  have := Nat.div_mul_le_self ((m.zeroExtend 25).toNat + 32768) (2 ^ 16)
+  omega
 
+/-- The rounded value is within half a grid step below the input. -/
 theorem halfUpRoundBits_lower (m : BitVec 24) :
     m.zeroExtend 25 ≤ halfUpRoundBits m + 0x8000 := by
-  unfold halfUpRoundBits
-  bv_decide
+  rw [BitVec.le_def]
+  rw [BitVec.toNat_add]
+  have h25 : BitVec.toNat (0x8000 : BitVec 25) = 32768 := by decide
+  rw [h25, halfUpRoundBits_toNat']
+  have hm : (m.zeroExtend 25).toNat < 2 ^ 24 := by
+    rw [BitVec.toNat_setWidth, Nat.mod_eq_of_lt (by have := m.isLt; omega)]
+    exact m.isLt
+  have hA : (m.zeroExtend 25).toNat + 32768 < 2 ^ 25 := by
+    have h24 : (2 : Nat) ^ 24 = 16777216 := by decide
+    have h25' : (2 : Nat) ^ 25 = 33554432 := by decide
+    omega
+  have hk : ((m.zeroExtend 25).toNat + 32768) / 2 ^ 16 * 2 ^ 16 + 32768 < 2 ^ 25 := by
+    have := Nat.div_mul_le_self ((m.zeroExtend 25).toNat + 32768) (2 ^ 16)
+    have h25' : (2 : Nat) ^ 25 = 33554432 := by decide
+    omega
+  rw [Nat.mod_eq_of_lt hk]
+  have := Nat.div_add_mod ((m.zeroExtend 25).toNat + 32768) (2 ^ 16)
+  have h16 : (2 : Nat) ^ 16 = 65536 := by decide
+  omega
 
+/-- The rounded value has zero low 16 bits. -/
 theorem halfUpRoundBits_low_zero (m : BitVec 24) :
     halfUpRoundBits m &&& 0xFFFF = 0 := by
-  unfold halfUpRoundBits
-  bv_decide
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_and, halfUpRoundBits_toNat']
+  have h255 : BitVec.toNat (0xFFFF : BitVec 25) = 65535 := by decide
+  rw [h255]
+  have h16 : (2 : Nat) ^ 16 = 65536 := by decide
+  have h2 : (65535 : Nat) = 2 ^ 16 - 1 := by decide
+  rw [h2, Nat.and_two_pow_sub_one_eq_mod]
+  have h0 : BitVec.toNat (0 : BitVec 25) = 0 := by decide
+  rw [h0]
+  omega
 
 end IntelGpu

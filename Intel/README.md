@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 352: the half-ulp rounding core, kernel-checked
+
+`Intel/FmhaHalfUlp.lean`'s three rounding lemmas are now proved at the
+`Nat` level instead of by `bv_decide`:
+
+* `halfUpRoundBits_toNat'`: the rounded value is
+  `((m + 2^15) / 2^16) * 2^16`;
+* `halfUpRoundBits_upper`: rounding down never exceeds `m + 2^15`;
+* `halfUpRoundBits_lower`: the result is within `2^15` below `m`;
+* `halfUpRoundBits_low_zero`: the rounded value has zero low 16 bits.
+
+These were load-bearing: native-certificate theorems drop from 69 to
+**53**, and documented `Classical.choice` exceptions drop by eleven.
+
 ## Stage 351: a kernel-checked exponent-carry case split
 
 `Intel/FmhaHalfUlpBits.lean`'s `fpRExp_bv_cases` (the exponent field of
@@ -5066,4 +5080,5 @@ lake build Intel
 348. Stage 348: unrolling the KV loop into the tile fold.
 349. Stage 349: the KV loop counter sequence.
 350. Stage 350: a kernel-checked rounded-significand bound.
-351. Stage 351 (this PR): a kernel-checked exponent-carry case split.
+351. Stage 351: a kernel-checked exponent-carry case split.
+352. Stage 352 (this PR): the half-ulp rounding core, kernel-checked.
