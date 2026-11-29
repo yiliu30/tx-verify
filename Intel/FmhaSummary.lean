@@ -65,6 +65,7 @@ public import Intel.TlaPExpFrags
 public import Intel.TlaPExp1332
 public import Intel.TlaPExp1308
 public import Intel.TlaPLoadWords
+public import Intel.TlaPTileAcc
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -961,6 +962,18 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The loop-carried tile accumulator laws. -/
+def FmhaPTileAccSummary : Prop :=
+  (∀ (l₁ l₂ : List (Rat × Tile)) (T : Tile),
+    tileRun (l₁ ++ l₂) T = tileRun l₂ (tileRun l₁ T)) ∧
+  (∀ (l : List (Rat × Tile)) (T : Tile) (m n : Nat),
+    tileRun l T m n = (l.map Prod.fst).prod * T m n + tileRun l (fun _ _ => 0) m n) ∧
+  (∀ (p : Rat × Tile) (T : Tile) (m n : Nat),
+    tileRun [p] T m n = p.1 * T m n + p.2 m n)
+
+theorem fmha_ptileacc_summary : FmhaPTileAccSummary :=
+  ⟨tileRun_append, tileRun_decomp, tileRun_single⟩
 
 /-- The eight PC 1367 load words and the load-window lemma. -/
 def FmhaPLoadWordsSummary : Prop :=

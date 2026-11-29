@@ -2846,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 346: the loop-carried tile accumulator
+
+`Intel/TlaPTileAcc.lean` isolates the algebraic skeleton of the KV loop's
+output accumulator: each iteration rescales the tile by `alpha` (the
+online-softmax factor `exp (m_old - m_new)`) and adds the iteration's PV
+tile `S`.
+
+* `tileStep`/`tileRun`: one iteration and the fold over a list of
+  `(alpha, S)` pairs in program order.
+* `tileRun_append`: prefix/suffix composition.
+* `tileRun_decomp`: the result is the initial tile scaled by the product of
+  all factors plus the zero-initialised fold.
+* `tileRun_single`: one-step unfolding.
+
+The factors and PV tiles come from `TlaOnlineSoftmax` and the physical PV
+phase (`pvPhase_sum`); this module is the bookkeeping that connects them.
+
 ## Stage 345: the PC 1367 load words
 
 `Intel/TlaPLoadWords.lean` closes the census: `awindow_classified` leaves
@@ -4977,4 +4994,5 @@ lake build Intel
 342. Stage 342: the exp-1375 residual words.
 343. Stage 343: the exp-1332 residual words.
 344. Stage 344: the exp-1308 and exp-1327 residual words.
-345. Stage 345 (this PR): the PC 1367 load words.
+345. Stage 345: the PC 1367 load words.
+346. Stage 346 (this PR): the loop-carried tile accumulator.
