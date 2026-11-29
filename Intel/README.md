@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 419: the LSE mad-move-store composition
+
+`Intel/FmhaLseFloat.lean` now composes the LSE output path:
+`lseMad_float_word` gives the concrete fused word in `r2.1`;
+`lseMad_mov_store5_concrete` threads the move to `r5` and the store at
+PC 1979, proving the stored lane is exactly `fmaResultWord` of the three
+source words under `f32FmaOk`. `Fp32LseStoreSummary` is wired into
+`Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3437 theorems, 1501 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 418: LSE MUFU specs and log2 anchors
 
 `Intel/FmhaLseFloat.lean` now carries the LSE MUFU contracts and the software
@@ -6181,4 +6193,5 @@ lake build Intel
 415. Stage 415: finite-normal FP32 FMA and the concrete ALU model.
 416. Stage 416: the softmax denominator add.
 417. Stage 417: all 76 epilogue normalization muls.
-418. Stage 418 (this PR): LSE MUFU specs and log2 anchors.
+418. Stage 418: LSE MUFU specs and log2 anchors.
+419. Stage 419 (this PR): the LSE mad-move-store composition.
