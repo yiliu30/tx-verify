@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 388: the LSE input reciprocal
+
+The LSE log subroutine starts from a reciprocal:
+
+* PC 1940: `(W) math.inv r2.2 = inv(r4.0)`;
+* `lseInv_value` writes `MufuModel.invFun` of the source;
+* the 17 `math.inv` instructions of the LSE kernel stay censused.
+
+`FmhaLseInvSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3212 theorems, 1374 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 387: the final LSE store
 
 The LSE output path ends at PC 2683:
@@ -5703,4 +5716,5 @@ lake build Intel
 384. Stage 384: the normalized O value.
 385. Stage 385: the generic output store window.
 386. Stage 386: the LSE log value.
-387. Stage 387 (this PR): the final LSE store.
+387. Stage 387: the final LSE store.
+388. Stage 388 (this PR): the LSE input reciprocal.

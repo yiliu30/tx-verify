@@ -144,6 +144,9 @@ value law and records the lookup.
 The final LSE store is PC 2683, `store.ugm.d32.a64 [r4:2], r3:1`.
 `Intel/FmhaLseStore` proves the eight-lane `r3` window value law.
 
+The LSE log subroutine starts at PC 1940 with `math.inv r2.2 = inv(r4.0)`;
+`Intel/FmhaLseInv` proves the `MufuModel.invFun` value law.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

@@ -281,7 +281,8 @@
     <tr><td>Generic output store window: every <code>rBASE:8</code> store writes <code>readTileC</code> at <code>base+row</code></td><td><code>storeWindow_readTileC</code>, <code>storeWindow_norm_value</code></td></tr>
     <tr><td>LSE log: PC 1946 <code>math.log r2.4 = log(r2.2)</code>; 16 log instructions anchored</td><td><code>lseLog_value</code>, <code>fmha_lse_log_summary</code></td></tr>
     <tr><td>Final LSE store: PC 2683 <code>[r4:2], r3:1</code>; eight lanes from <code>r3</code></td><td><code>store3_readTileC</code>, <code>fmha_lse_store_summary</code></td></tr>
-    <tr><td>Audit reads every report: 3209 theorems, 1372 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>LSE input reciprocal: PC 1940 <code>math.inv r2.2 = inv(r4.0)</code></td><td><code>lseInv_value</code>, <code>fmha_lse_inv_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3212 theorems, 1374 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
