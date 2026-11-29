@@ -856,6 +856,11 @@ KNOWN = {
     "IntelGpu.f32Sign_encodeF32Normal": {"Classical.choice"},
     "IntelGpu.f32Exp_encodeF32Normal": {"Classical.choice"},
     "IntelGpu.fp32_encode_summary": {"Classical.choice"},
+    # Stage 402: the FP32 multiply result composition.
+    "IntelGpu.fpMulCarry_le": {"Classical.choice"},
+    "IntelGpu.fpMulSigFinal_range": {"Classical.choice"},
+    "IntelGpu.fpMulSigFinal_frac_lt": {"Classical.choice"},
+    "IntelGpu.fp32_mul_result_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -4044,6 +4049,10 @@ THEOREMS = [
     ("Intel.Fp32Encode", "IntelGpu.f32Sign_encodeF32Normal"),
     ("Intel.Fp32Encode", "IntelGpu.f32Exp_encodeF32Normal"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_encode_summary"),
+    ("Intel.Fp32MulResult", "IntelGpu.fpMulCarry_le"),
+    ("Intel.Fp32MulResult", "IntelGpu.fpMulSigFinal_range"),
+    ("Intel.Fp32MulResult", "IntelGpu.fpMulSigFinal_frac_lt"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_mul_result_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
