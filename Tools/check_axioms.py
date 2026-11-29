@@ -750,6 +750,11 @@ KNOWN = {
     "IntelGpu.fmhaPairMax_count": {"Classical.choice"},
     "IntelGpu.fmhaPairMax_regs": {"Classical.choice"},
     "IntelGpu.fmha_row_max_summary": {"Classical.choice"},
+    # Stage 381: the final sum and reciprocal.
+    "IntelGpu.parseFmhaSumFinal": {"Classical.choice"},
+    "IntelGpu.parseFmhaSumInv": {"Classical.choice"},
+    "IntelGpu.fmhaSumInv_step": {"Classical.choice"},
+    "IntelGpu.fmha_sum_inv_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
     "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
     "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
@@ -3859,6 +3864,11 @@ THEOREMS = [
     ("Intel.FmhaRowMax", "IntelGpu.fmhaPairMax_count"),
     ("Intel.FmhaRowMax", "IntelGpu.fmhaPairMax_regs"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_row_max_summary"),
+    ("Intel.FmhaSumInv", "IntelGpu.parseFmhaSumFinal"),
+    ("Intel.FmhaSumInv", "IntelGpu.parseFmhaSumInv"),
+    ("Intel.FmhaSumInv", "IntelGpu.fmhaSumFinal_value"),
+    ("Intel.FmhaSumInv", "IntelGpu.fmhaSumInv_step"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_sum_inv_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_predicated"),
