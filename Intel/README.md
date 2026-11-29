@@ -2846,6 +2846,26 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 341: closure census of the A window
+
+`Intel/TlaPAWindowCensus.lean` records the set of A-window words covered by
+the value theorems (`stageRows`: 182 words from stages 330-340) and proves,
+by `decide`:
+
+* `valueCovered_count`: 246 of 272 words have a value theorem (the 64
+  simple exp/mad chains plus the 182 staged words).
+* `awindow_classified`: every one of the 272 words is value-covered, a
+  load (depth 0), or `expSourced` (its add source is a recorded exp
+  output). Nothing falls outside these three classes.
+* `awindowResidual_length`: exactly 18 words are residual (not
+  value-covered, not loads).
+* `awindowResidual_exp`: every residual word's add source is one of the
+  exps 1308, 1327, 1332 or 1375 — so their value forms are
+  `(expFun (rf src lane) + 0x8000) >>> 16` with a longer move chain.
+
+These four theorems depend only on `propext` — no `Classical.choice`, no
+native certificates.
+
 ## Stage 340: two-move fragments at r14 and r16
 
 `Intel/TlaPFrags.lean` handles two of the remaining depth-1 fragments, which
@@ -4882,4 +4902,5 @@ lake build Intel
 337. Stage 337: the first depth-1 move-plus-add clusters.
 338. Stage 338: the rows-18/20/22/24 clusters.
 339. Stage 339: the rows-25/30 clusters.
-340. Stage 340 (this PR): two-move fragments at r14 and r16.
+340. Stage 340: two-move fragments at r14 and r16.
+341. Stage 341 (this PR): closure census of the A window.
