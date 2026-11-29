@@ -45,6 +45,7 @@ public import Intel.Fp32MulBase
 public import Intel.Fp32MulRound
 public import Intel.Fp32Encode
 public import Intel.Fp32MulResult
+public import Intel.Fp32Value
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -1977,6 +1978,19 @@ theorem fmha_stage371_389_summary : FmhaStage371to389Summary :=
     fp32Mul := fp32_mul_summary }
 
 set_option maxRecDepth 10000000 in
+/-- The FP32 value monomials. -/
+def Fp32ValueSummary : Prop :=
+  (∀ (sign : Bool) (e f : Nat), e ≤ 255 → f < 2 ^ 23 →
+    f32Value (encodeF32Normal sign e f) =
+      ((2 ^ 23 + f : Nat) : Rat) * (2 : Rat) ^ e / (2 : Rat) ^ 150) ∧
+  (∀ (a b : Word), fp32MulExp a b ≤ 254 →
+    f32Value (fp32Mul a b) =
+      (fpMulSigFinal (fpMulSig a b) : Rat) * (2 : Rat) ^ fp32MulExp a b /
+        (2 : Rat) ^ 150)
+
+theorem fp32_value_summary : Fp32ValueSummary :=
+  ⟨f32Value_encodeF32Normal, f32Value_fp32Mul⟩
+
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where
   decode : Fp32DecodeSummary
@@ -1985,6 +1999,7 @@ structure Fp32ModelSummary where
   encode : Fp32EncodeSummary
   mulResult : Fp32MulResultSummary
   mul : Fp32MulSummary
+  value : Fp32ValueSummary
 
 theorem fp32_model_summary : Fp32ModelSummary :=
   { decode := fp32_decode_summary
@@ -1992,7 +2007,8 @@ theorem fp32_model_summary : Fp32ModelSummary :=
     mulRound := fp32_mul_round_summary
     encode := fp32_encode_summary
     mulResult := fp32_mul_result_summary
-    mul := fp32_mul_summary }
+    mul := fp32_mul_summary
+    value := fp32_value_summary }
 
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
@@ -2006,7 +2022,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaLseHornerSummary ∧ FmhaLseLog2ModelSummary ∧ Fp32DecodeSummary ∧ Fp32MulBaseSummary ∧ Fp32MulRoundSummary ∧ Fp32EncodeSummary ∧ Fp32MulResultSummary ∧ Fp32MulSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaLseHornerSummary ∧ FmhaLseLog2ModelSummary ∧ Fp32DecodeSummary ∧ Fp32MulBaseSummary ∧ Fp32MulRoundSummary ∧ Fp32EncodeSummary ∧ Fp32MulResultSummary ∧ Fp32MulSummary ∧ Fp32ValueSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -2036,7 +2052,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_lse_horner_summary, fmha_lse_log2_model_summary, fp32_decode_summary, fp32_mul_base_summary, fp32_mul_round_summary, fp32_encode_summary, fp32_mul_result_summary, fp32_mul_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_lse_horner_summary, fmha_lse_log2_model_summary, fp32_decode_summary, fp32_mul_base_summary, fp32_mul_round_summary, fp32_encode_summary, fp32_mul_result_summary, fp32_mul_summary, fp32_value_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,

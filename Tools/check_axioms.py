@@ -864,6 +864,10 @@ KNOWN = {
     # Stage 403: the FP32 product decode.
     "IntelGpu.decodeF32_fp32Mul": {"Classical.choice"},
     "IntelGpu.fp32_mul_summary": {"Classical.choice"},
+    # Stage 405: the FP32 value monomials.
+    "IntelGpu.f32Value_encodeF32Normal": {"Classical.choice"},
+    "IntelGpu.f32Value_fp32Mul": {"Classical.choice"},
+    "IntelGpu.fp32_value_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
@@ -4060,6 +4064,9 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fp32_mul_result_summary"),
     ("Intel.Fp32MulResult", "IntelGpu.decodeF32_fp32Mul"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_mul_summary"),
+    ("Intel.Fp32Value", "IntelGpu.f32Value_encodeF32Normal"),
+    ("Intel.Fp32Value", "IntelGpu.f32Value_fp32Mul"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_value_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
