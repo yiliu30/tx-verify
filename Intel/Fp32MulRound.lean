@@ -66,4 +66,29 @@ theorem fpMulRoundSig_exact (p : Nat) (h : 2 ^ fpMulShift p ∣ p) :
   unfold fpMulRoundSig
   rw [fpMulRoundNat_exact p h]
 
+/-- The significand quotient lies in the 24-bit range for every product in
+`[2^46, 2^48)`. -/
+theorem fpMulRoundSig_range (p : Nat) (h1 : 2 ^ 46 ≤ p) (h2 : p < 2 ^ 48) :
+    2 ^ 23 ≤ fpMulRoundSig p ∧ fpMulRoundSig p ≤ 2 ^ 24 := by
+  obtain ⟨k, hk⟩ := fpMulRoundNat_dvd p
+  have hqpos : 0 < 2 ^ fpMulShift p := Nat.pow_pos (by decide : 0 < 2)
+  have hdiv : fpMulRoundSig p = k := by
+    unfold fpMulRoundSig
+    rw [hk, Nat.mul_div_right _ hqpos]
+  rw [hdiv]
+  obtain ⟨hlo, hhi⟩ := fpMulRoundNat_half p
+  rw [hk] at hlo hhi
+  by_cases hlt : p < 2 ^ 47
+  · have hs : fpMulShift p = 23 := by
+      unfold fpMulShift
+      simp [hlt]
+    rw [hs] at hlo hhi
+    constructor <;> omega
+  · have hs : fpMulShift p = 24 := by
+      unfold fpMulShift
+      simp [hlt]
+    rw [hs] at hlo hhi
+    have hp : 2 ^ 47 ≤ p := Nat.le_of_not_lt hlt
+    constructor <;> omega
+
 end IntelGpu

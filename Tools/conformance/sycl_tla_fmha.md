@@ -174,6 +174,9 @@ sign/exponent/fraction accessors, the first step of that model.
 `Intel/Fp32MulRound` rounds the exact product to the significand grid with
 ties-to-even: grid multiple, half-quantum error, and exact on multiples.
 
+`fpMulRoundSig_range` closes the significand range: every product in
+`[2^46, 2^48)` rounds to a significand in `[2^23, 2^24]`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

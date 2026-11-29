@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 399: the FP32 significand range
+
+`fpMulRoundSig_range`: for every exact product in `[2^46, 2^48)`, the
+rounded significand lies in `[2^23, 2^24]`. The upper end is the carry to
+the next binade. The proof uses the grid representation and the half-quantum
+bounds, split on the 47-bit product threshold.
+
+`Fp32MulRoundSummary` now includes the range; no new module.
+
+Gates: `lake build Intel`; audit **3264 theorems, 1398 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 398: the FP32 rounded multiply core
 
 The rounded multiply is now anchored:
@@ -5872,4 +5884,5 @@ lake build Intel
 395. Stage 395: the FP32 scalar ALU plan.
 396. Stage 396: the FP32 decode classes.
 397. Stage 397: the FP32 multiply significand.
-398. Stage 398 (this PR): the FP32 rounded multiply core.
+398. Stage 398: the FP32 rounded multiply core.
+399. Stage 399 (this PR): the FP32 significand range.

@@ -1866,11 +1866,13 @@ def Fp32MulRoundSummary : Prop :=
     p ≤ fpMulRoundNat p + 2 ^ (fpMulShift p - 1)) ∧
   (∀ p : Nat, 2 ^ fpMulShift p ∣ p → fpMulRoundNat p = p) ∧
   (∀ p : Nat, 2 ^ fpMulShift p ∣ p →
-    fpMulRoundSig p = p / 2 ^ fpMulShift p)
+    fpMulRoundSig p = p / 2 ^ fpMulShift p) ∧
+  (∀ p : Nat, 2 ^ 46 ≤ p → p < 2 ^ 48 →
+    2 ^ 23 ≤ fpMulRoundSig p ∧ fpMulRoundSig p ≤ 2 ^ 24)
 
 theorem fp32_mul_round_summary : Fp32MulRoundSummary :=
   ⟨fpMulShift_pos, fpMulRoundNat_dvd, fpMulRoundNat_half,
-    fpMulRoundNat_exact, fpMulRoundSig_exact⟩
+    fpMulRoundNat_exact, fpMulRoundSig_exact, fpMulRoundSig_range⟩
 
 /-- The stage 371-389 coverage as one audited structure. -/
 structure FmhaStage371to389Summary where
