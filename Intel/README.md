@@ -2846,6 +2846,31 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 336: the depth-3 chains
+
+`Intel/TlaPDeep3.lean` covers the 32 depth-3 A-window words. They fall into
+four eight-lane families, each three nested half-ups of one incoming
+register window:
+
+* `r23` words 0-7: add 1352, add 1382, add 1386, move 1398; three half-ups
+  of `rf 12 w` (`row23deep`).
+* `r26` words 8-15: add 1344, add 1380, add 1383, move 1392; three half-ups
+  of `rf 35 (w-8)` (`row26deep`).
+* `r28` words 8-15: the same adds; move 1393 reads at lane `16 + w` and
+  lands in the same `r43` half (`row28deep`).
+* `r29` words 8-15: add 1349, add 1373, add 1374, move 1391; three
+  half-ups of `rf 34 (w-8)` (`row29deep`).
+
+Every add here reads another add's dword, so no packed-pair carry appears
+(contrast the row-29 depth-2 case). `deep3_depth` pins all 32 words to the
+depth-3 census.
+
+With this stage the multi-add blocks are complete: 146 of the 272 A-window
+words now have value forms (64 simple exp/mad chains plus the 82 words of
+stages 330-336). The remaining 126 are the eight PC 1367 load words and the
+118 depth-1 words whose add source is not a recorded exp destination; those
+need the stage-307 provenance chain extended one level down.
+
 ## Stage 335: the row-29 packed-dword words
 
 `Intel/TlaPRow29.lean` resolves the last two depth-2 A-window words (`r29`
@@ -4771,4 +4796,5 @@ lake build Intel
 332. Stage 332: kernel-checked word-bit algebra.
 333. Stage 333: the row-23, row-26 and row-28 chains.
 334. Stage 334: the row-16 chains.
-335. Stage 335 (this PR): the row-29 packed-dword words.
+335. Stage 335: the row-29 packed-dword words.
+336. Stage 336 (this PR): the depth-3 chains.

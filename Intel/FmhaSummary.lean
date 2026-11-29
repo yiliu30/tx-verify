@@ -55,6 +55,7 @@ public import Intel.TlaFmhaPvWord
 public import Intel.TlaPRows2328
 public import Intel.TlaPRow16
 public import Intel.TlaPRow29
+public import Intel.TlaPDeep3
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -952,6 +953,25 @@ def FmhaPvPhaseSummary : Prop :=
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
 
+/-- The 32 depth-3 words. -/
+def FmhaPDeep3Summary : Prop :=
+  (∀ (rf : RegFile) (w : Nat), w < 8 →
+    gWordAt (row23deepFinal rf) (23 * 16 + w) =
+      (((rf 12 w + 0x8000) + 0x8000) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (w : Nat), 8 ≤ w → w < 16 →
+    gWordAt (pMoveReg (row2628deepMid rf) ⟨26, 42⟩) (26 * 16 + w) =
+      (((rf 35 (w - 8) + 0x8000) + 0x8000) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (w : Nat), 8 ≤ w → w < 16 →
+    gWordAt (pMoveReg (row2628deepMid rf) ⟨27, 40⟩) (28 * 16 + w) =
+      (((rf 35 (w - 8) + 0x8000) + 0x8000) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (w : Nat), 8 ≤ w → w < 16 →
+    gWordAt (pMoveReg (row29deepMid rf) ⟨29, 22⟩) (29 * 16 + w) =
+      (((rf 34 (w - 8) + 0x8000) + 0x8000) + 0x8000) >>> 16)
+
+theorem fmha_pdeep3_summary : FmhaPDeep3Summary :=
+  ⟨fun rf => row23deep rf, fun rf => row26deep rf, fun rf => row28deep rf,
+   fun rf => row29deep rf⟩
+
 /-- The two row-29 words, in packed-dword form. -/
 def FmhaPRow29Summary : Prop :=
   (∀ (rf : RegFile),
@@ -1038,7 +1058,7 @@ theorem fmha_prefill_summary :
     FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary ∧
     FmhaPvMixedSummary ∧ FmhaPvPhaseSummary ∧ FmhaPvVStateSummary ∧
     FmhaPvWordSummary ∧ FmhaPRows2328Summary ∧ FmhaPRow16Summary ∧
-    FmhaPRow29Summary :=
+    FmhaPRow29Summary ∧ FmhaPDeep3Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -1061,7 +1081,8 @@ theorem fmha_prefill_summary :
    fmha_loopcount_summary, fmha_pv98_summary, fmha_pvgroup_summary,
    fmha_pvgroups_summary, fmha_pvb30_summary, fmha_pvmixed_summary,
    fmha_pvphase_summary, fmha_pvvstate_summary, fmha_pvword_summary,
-   fmha_prows2328_summary, fmha_prow16_summary, fmha_prow29_summary⟩
+   fmha_prows2328_summary, fmha_prow16_summary, fmha_prow29_summary,
+   fmha_pdeep3_summary⟩
 
 
 end IntelGpu
