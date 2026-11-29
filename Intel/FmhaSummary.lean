@@ -52,6 +52,7 @@ public import Intel.TlaFmhaPvMixed
 public import Intel.TlaFmhaPvPhase
 public import Intel.TlaFmhaPvVState
 public import Intel.TlaFmhaPvWord
+public import Intel.TlaPRows2328
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -949,6 +950,21 @@ def FmhaPvPhaseSummary : Prop :=
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
 
+/-- The row-23, row-26 and row-28 double-add chains. -/
+def FmhaPRows2328Summary : Prop :=
+  (∀ (rf : RegFile) (l : Nat), 8 ≤ l → l < 16 →
+    gWordAt (row23Final rf) (23 * 16 + l) =
+      ((rf 21 (l - 8) + 0x8000) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (row2628Mid rf) ⟨26, 42⟩) (26 * 16 + l) =
+      ((rf 40 l + 0x8000) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (row2628Mid rf) ⟨27, 40⟩) (28 * 16 + l) =
+      ((rf 40 l + 0x8000) + 0x8000) >>> 16)
+
+theorem fmha_prows2328_summary : FmhaPRows2328Summary :=
+  ⟨fun rf => row23_hi rf, fun rf => row26_lo rf, fun rf => row28_lo rf⟩
+
 /-- The PV phase at the word level. -/
 def FmhaPvWordSummary : Prop := PvPhaseWordAll
 
@@ -991,7 +1007,7 @@ theorem fmha_prefill_summary :
     FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary ∧ FmhaPv98Summary ∧
     FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary ∧
     FmhaPvMixedSummary ∧ FmhaPvPhaseSummary ∧ FmhaPvVStateSummary ∧
-    FmhaPvWordSummary :=
+    FmhaPvWordSummary ∧ FmhaPRows2328Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -1013,7 +1029,8 @@ theorem fmha_prefill_summary :
    fmha_globalview_summary, fmha_globalviewflat_summary, fmha_globalviewdiverge_summary,
    fmha_loopcount_summary, fmha_pv98_summary, fmha_pvgroup_summary,
    fmha_pvgroups_summary, fmha_pvb30_summary, fmha_pvmixed_summary,
-   fmha_pvphase_summary, fmha_pvvstate_summary, fmha_pvword_summary⟩
+   fmha_pvphase_summary, fmha_pvvstate_summary, fmha_pvword_summary,
+   fmha_prows2328_summary⟩
 
 
 end IntelGpu

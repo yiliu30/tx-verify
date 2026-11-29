@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 333: the row-23, row-26 and row-28 chains
+
+`Intel/TlaPRows2328.lean` resolves twenty-four more depth-2 A-window words.
+All three rows have the row-19 shape:
+
+* `r23` words 8-15: add 1345 (`r37 <- r21`), add 1386 (`r36 <- r36`), move
+  1398 (`r23 <- r36`); two half-ups of the incoming `r21` window
+  (`row23_hi`).
+* `r26` words 0-7: add 1339 (`r41 <- r39`), add 1383 (`r42 <- r42`), move
+  1392 (`r26 <- r42`); two half-ups of the incoming `r40` window
+  (`row26_lo`).
+* `r28` words 0-7: the same adds; the move 1393 reads `r40` at lane `16+l`,
+  which lands in the `r42` half, and the value form is the same
+  (`row28_lo`).
+
+`rows2328_depth` pins the twenty-four words to the depth-2 census; the
+depth-2 gap is now 10 words (row 16's eight and row 29's two).
+
 ## Stage 332: kernel-checked word-bit algebra
 
 `Intel/TlaWordBits.lean` replaces the `bv_decide` steps of the word-move
@@ -4722,4 +4740,5 @@ lake build Intel
 329. Stage 329: the PV phase at the word level.
 330. Stage 330: the row-19 double-add chains.
 331. Stage 331: the audit reads every report.
-332. Stage 332 (this PR): kernel-checked word-bit algebra.
+332. Stage 332: kernel-checked word-bit algebra.
+333. Stage 333 (this PR): the row-23, row-26 and row-28 chains.
