@@ -789,6 +789,10 @@ KNOWN = {
     "IntelGpu.laneElem_3": {"Classical.choice"},
     "IntelGpu.store3_readTileC": {"Classical.choice"},
     "IntelGpu.fmha_lse_store_summary": {"Classical.choice"},
+    # Stage 388: the LSE input reciprocal.
+    "IntelGpu.parseLseInv": {"Classical.choice"},
+    "IntelGpu.lseInv_value": {"Classical.choice"},
+    "IntelGpu.fmha_lse_inv_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
     "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
     "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
@@ -3927,6 +3931,9 @@ THEOREMS = [
     ("Intel.FmhaLseStore", "IntelGpu.parseLseStore"),
     ("Intel.FmhaLseStore", "IntelGpu.store3_readTileC"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_lse_store_summary"),
+    ("Intel.FmhaLseInv", "IntelGpu.parseLseInv"),
+    ("Intel.FmhaLseInv", "IntelGpu.lseInv_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_lse_inv_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_predicated"),
