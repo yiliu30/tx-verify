@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 354: the surviving-payload NaN case, kernel-checked
+
+`Intel/FmhaHalfUpSpecial.lean`'s `bf16RoundHalfUp_nan_high` (a NaN whose
+top seven mantissa bits survive and whose low bits do not carry stays a
+NaN) is now proved with the `Nat`-level field accessors instead of by
+`bv_decide`. The accessors moved down to `Intel/Bf16Fields.lean` so the
+special-case module can import them; `Intel/TlaBf16Fields.lean` is now a
+re-export shim.
+
+Native-certificate theorems drop from 53 to **51**.
+
 ## Stage 353: FP32 field accessors at the `Nat` level
 
 `Intel/TlaBf16Fields.lean` gives the remaining bf16 proofs their field
@@ -5096,4 +5107,5 @@ lake build Intel
 350. Stage 350: a kernel-checked rounded-significand bound.
 351. Stage 351: a kernel-checked exponent-carry case split.
 352. Stage 352: the half-ulp rounding core, kernel-checked.
-353. Stage 353 (this PR): FP32 field accessors at the Nat level.
+353. Stage 353: FP32 field accessors at the Nat level.
+354. Stage 354 (this PR): the surviving-payload NaN case, kernel-checked.
