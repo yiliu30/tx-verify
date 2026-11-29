@@ -68,6 +68,7 @@ public import Intel.TlaPLoadWords
 public import Intel.TlaPTileAcc
 public import Intel.TlaPRescale
 public import Intel.TlaPIterStep
+public import Intel.TlaPKvTiles
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -964,6 +965,18 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The KV loop counter sequence and tile coverage. -/
+def FmhaPKvTilesSummary : Prop :=
+  (∀ (n : Nat) (st : TlaState),
+    (loopIncN n st).regs 1 10 = st.regs 1 10 + BitVec.ofNat 32 n) ∧
+  (∀ (n : Nat) (st : TlaState), (st.regs 1 10).toNat + n < 2 ^ 32 →
+    ((loopIncN n st).regs 1 10).toNat = (st.regs 1 10).toNat + n) ∧
+  (∀ (init bound : Nat), init < bound →
+    ∀ i, i < kvBodyCount init bound → init + i < bound)
+
+theorem fmha_pkvtiles_summary : FmhaPKvTilesSummary :=
+  ⟨loopIncN_value, loopIncN_toNat, kvTiles_in_range⟩
 
 /-- Unrolling the KV loop into the tile fold. -/
 def FmhaPIterStepSummary : Prop :=

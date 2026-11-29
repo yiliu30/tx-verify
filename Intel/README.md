@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 349: the KV loop counter sequence
+
+`Intel/TlaPKvTiles.lean` turns the loop-body count into the actual tile
+sequence. Repeating the PC 1675 increment `n` times adds `n` to the counter
+`r1.10`:
+
+* `loopIncN_value`: the counter after `n` iterations is the initial counter
+  plus `BitVec.ofNat 32 n` (the ALU word is 32-bit).
+* `loopIncN_toNat`: without 32-bit wrap the Nat counter is `init + n`.
+* `kvTiles_in_range`: when `init < bound`, every visited iteration
+  `i < kvBodyCount init bound` maps to a KV tile `init + i` inside the range.
+
+All four theorems depend only on `propext` and `Quot.sound` — no
+`Classical.choice`, no native certificates.
+
 ## Stage 348: unrolling the KV loop into the tile fold
 
 `Intel/TlaPIterStep.lean` connects the machine loop to the algebraic fold.
@@ -5027,4 +5042,5 @@ lake build Intel
 345. Stage 345: the PC 1367 load words.
 346. Stage 346: the loop-carried tile accumulator.
 347. Stage 347: telescoping the rescale factors.
-348. Stage 348 (this PR): unrolling the KV loop into the tile fold.
+348. Stage 348: unrolling the KV loop into the tile fold.
+349. Stage 349 (this PR): the KV loop counter sequence.
