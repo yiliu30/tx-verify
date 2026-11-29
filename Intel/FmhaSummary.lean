@@ -57,6 +57,7 @@ public import Intel.TlaPRow16
 public import Intel.TlaPRow29
 public import Intel.TlaPDeep3
 public import Intel.TlaPMoveAdd
+public import Intel.TlaPRows1824
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -954,6 +955,36 @@ def FmhaPvPhaseSummary : Prop :=
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
 
+/-- The rows-18/20/22/24 move-plus-add words. -/
+def FmhaPRows1824Summary : Prop :=
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (pAddStep rf 33 17) ⟨18, 34⟩) (18 * 16 + l) =
+      (rf 18 l + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), 8 ≤ l → l < 16 →
+    gWordAt (pMoveReg (pAddStep rf 35 30) ⟨18, 34⟩) (18 * 16 + l) =
+      (rf 30 (l - 8) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (pAddStep rf 33 17) ⟨19, 32⟩) (20 * 16 + l) =
+      (rf 18 l + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), 8 ≤ l → l < 16 →
+    gWordAt (pMoveReg (pAddStep rf 35 30) ⟨19, 32⟩) (20 * 16 + l) =
+      (rf 30 (l - 8) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (pAddStep rf 37 21) ⟨22, 38⟩) (22 * 16 + l) =
+      (rf 22 l + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), 8 ≤ l → l < 16 →
+    gWordAt (pMoveReg (pAddStep rf 39 34) ⟨22, 38⟩) (22 * 16 + l) =
+      (rf 34 (l - 8) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (pAddStep rf 37 21) ⟨23, 36⟩) (24 * 16 + l) =
+      (rf 22 l + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), 8 ≤ l → l < 16 →
+    gWordAt (pMoveReg (pAddStep rf 39 34) ⟨23, 36⟩) (24 * 16 + l) =
+      (rf 34 (l - 8) + 0x8000) >>> 16)
+
+theorem fmha_prows1824_summary : FmhaPRows1824Summary :=
+  ⟨row18lo, row18hi, row20lo, row20hi, row22lo, row22hi, row24lo, row24hi⟩
+
 /-- The first 56 depth-1 move-plus-add words. -/
 def FmhaPMoveAddSummary : Prop :=
   (∀ (rf : RegFile) (l : Nat), l < 16 →
@@ -1081,7 +1112,8 @@ theorem fmha_prefill_summary :
     FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary ∧
     FmhaPvMixedSummary ∧ FmhaPvPhaseSummary ∧ FmhaPvVStateSummary ∧
     FmhaPvWordSummary ∧ FmhaPRows2328Summary ∧ FmhaPRow16Summary ∧
-    FmhaPRow29Summary ∧ FmhaPDeep3Summary ∧ FmhaPMoveAddSummary :=
+    FmhaPRow29Summary ∧ FmhaPDeep3Summary ∧ FmhaPMoveAddSummary ∧
+    FmhaPRows1824Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -1105,7 +1137,7 @@ theorem fmha_prefill_summary :
    fmha_pvgroups_summary, fmha_pvb30_summary, fmha_pvmixed_summary,
    fmha_pvphase_summary, fmha_pvvstate_summary, fmha_pvword_summary,
    fmha_prows2328_summary, fmha_prow16_summary, fmha_prow29_summary,
-   fmha_pdeep3_summary, fmha_pmoveadd_summary⟩
+   fmha_pdeep3_summary, fmha_pmoveadd_summary, fmha_prows1824_summary⟩
 
 
 end IntelGpu

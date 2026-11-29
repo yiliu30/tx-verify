@@ -34,7 +34,7 @@ namespace IntelGpu
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 8000000
 
-theorem move_pAddStep_word (rf : RegFile) (md ms ad as l : Nat) (hl : l < 16)
+theorem move_pAddStep_word (rf : RegFile) (md ms ad as l : Nat) (hl : l < 32)
     (hlo : ad ≤ ms + l / 8) (hhi : ms + l / 8 < ad + 2) :
     gWordAt (pMoveReg (pAddStep rf ad as) ⟨md, ms⟩) (md * 16 + l) =
       (rf (as + ((ms + l / 8 - ad) * 8 + l % 8) / 8)
@@ -59,21 +59,21 @@ theorem move_pAddStep_word (rf : RegFile) (md ms ad as l : Nat) (hl : l < 16)
 theorem row21deep (rf : RegFile) (l : Nat) (hl : l < 16) :
     gWordAt (pMoveReg (pAddStep rf 14 44) ⟨21, 14⟩) (21 * 16 + l) =
       (rf (44 + l / 8) (l % 8) + 0x8000) >>> 16 := by
-  have h := move_pAddStep_word rf 21 14 14 44 l hl (by omega) (by omega)
+  have h := move_pAddStep_word rf 21 14 14 44 l (by omega) (by omega) (by omega)
   rw [show (14 + l / 8 - 14) * 8 + l % 8 = l by omega] at h
   exact h
 
 theorem row27deep (rf : RegFile) (l : Nat) (hl : l < 16) :
     gWordAt (pMoveReg (pAddStep rf 40 48) ⟨27, 40⟩) (27 * 16 + l) =
       (rf (48 + l / 8) (l % 8) + 0x8000) >>> 16 := by
-  have h := move_pAddStep_word rf 27 40 40 48 l hl (by omega) (by omega)
+  have h := move_pAddStep_word rf 27 40 40 48 l (by omega) (by omega) (by omega)
   rw [show (40 + l / 8 - 40) * 8 + l % 8 = l by omega] at h
   exact h
 
 theorem row14high (rf : RegFile) (l : Nat) (h8 : 8 ≤ l) (hl : l < 16) :
     gWordAt (pMoveReg (pAddStep rf 30 29) ⟨14, 30⟩) (14 * 16 + l) =
       (rf 30 (l - 8) + 0x8000) >>> 16 := by
-  have h := move_pAddStep_word rf 14 30 30 29 l hl (by omega) (by omega)
+  have h := move_pAddStep_word rf 14 30 30 29 l (by omega) (by omega) (by omega)
   rw [show (30 + l / 8 - 30) * 8 + l % 8 = l by omega,
       show 29 + l / 8 = 30 by omega, show l % 8 = l - 8 by omega] at h
   exact h
@@ -89,7 +89,7 @@ theorem row15low (rf : RegFile) (l : Nat) (hl : l < 8) :
 theorem row15high (rf : RegFile) (l : Nat) (h8 : 8 ≤ l) (hl : l < 16) :
     gWordAt (pMoveReg (pAddStep rf 13 10) ⟨15, 12⟩) (15 * 16 + l) =
       (rf 10 (l - 8) + 0x8000) >>> 16 := by
-  have h := move_pAddStep_word rf 15 12 13 10 l hl (by omega) (by omega)
+  have h := move_pAddStep_word rf 15 12 13 10 l (by omega) (by omega) (by omega)
   rw [show (12 + l / 8 - 13) * 8 + l % 8 = l - 8 by omega,
       show 10 + (l - 8) / 8 = 10 by omega, show (l - 8) % 8 = l - 8 by omega] at h
   exact h
