@@ -179,6 +179,15 @@ theorem tlaSelStep_fused_ge (st : TlaState) (s : TlaSel) (i : Nat)
     s.value st i = readSelSrc st s.src1 i := by
   simp [TlaSel.value, hc, tlaSelCmpHolds, h]
 
+/-- A false `ge` comparison selects the second source. -/
+theorem tlaSelStep_fused_ge_false (st : TlaState) (s : TlaSel) (i : Nat)
+    (hc : s.fusedCmp? = some "ge")
+    (h : (readSelSrc st s.src2 i).toInt > (readSelSrc st s.src1 i).toInt) :
+    s.value st i = readSelSrc st s.src2 i := by
+  have hlt : ¬ ((readSelSrc st s.src1 i).toInt ≥ (readSelSrc st s.src2 i).toInt) := by
+    omega
+  simp [TlaSel.value, hc, tlaSelCmpHolds, hlt]
+
 /-- A true `lt` comparison selects the first source. -/
 theorem tlaSelStep_fused_lt (st : TlaState) (s : TlaSel) (i : Nat)
     (hc : s.fusedCmp? = some "lt")

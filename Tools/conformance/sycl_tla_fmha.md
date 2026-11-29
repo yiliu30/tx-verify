@@ -111,6 +111,11 @@ The mask is then broadcast to the 32 score registers `r42`-`r73` by
 `sel (lt)f0.0 rX rX acc0.0` (PC 1171-1202); the fused `lt` select is the
 minimum. `Intel/FmhaMaskApply` proves both branches and the write.
 
+The max tree starts with 16 pair maxima (PC 1204-1236) and ends at
+PC 1266 `max(r7, r4)`; PC 1268 updates the running max with
+`max(r251, acc0)`. `Intel/FmhaRowMax` proves the max-select laws and both
+writes.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
