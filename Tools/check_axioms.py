@@ -1015,6 +1015,9 @@ KNOWN = {
     "IntelGpu.lseMad_value_concrete": {"Classical.choice"},
     "IntelGpu.fp32_fma_summary": {"Classical.choice"},
     "IntelGpu.fp32_alu_concrete_summary": {"Classical.choice"},
+    # Stage 416: the softmax denominator add under the concrete model.
+    "IntelGpu.fmhaSumFinal_float_value": {"Classical.choice"},
+    "IntelGpu.fmha_sum_float_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
@@ -4357,6 +4360,8 @@ THEOREMS = [
     ("Intel.Fp32AluConcrete", "IntelGpu.lseMad_value_concrete"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_fma_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_alu_concrete_summary"),
+    ("Intel.FmhaSumFloat", "IntelGpu.fmhaSumFinal_float_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_sum_float_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),

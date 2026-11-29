@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 415)
+## Status (stage 416)
 
 Done:
 
@@ -79,6 +79,8 @@ Done:
   `roundEvenNat`, encoded normal result and the half-ulp bound.
 - `Intel/Fp32AluConcrete.lean`: the concrete `fp32AluModel` (mul/add/FMA)
   and concrete PC 1777/PC 1975 value laws.
+- `Intel/FmhaSumFloat.lean`: PC 1773 softmax denominator add with the
+  concrete `f32AddNormal` budget.
 
 Remaining:
 
