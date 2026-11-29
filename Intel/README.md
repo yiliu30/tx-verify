@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 353: FP32 field accessors at the `Nat` level
+
+`Intel/TlaBf16Fields.lean` gives the remaining bf16 proofs their field
+extraction in `Nat` form, so they can be reasoned about with `omega` and
+the `Nat` div/mod lemmas instead of `bv_decide`:
+
+* `word_exp_toNat`: the biased exponent is `(x / 2^23) % 256`;
+* `word_mant_toNat`: the mantissa is `x % 2^23`;
+* `word_hi7_toNat`: the top seven mantissa bits are `(x / 2^16) % 128`;
+* `bf16_toNat`: the half-up high half is
+  `((x + 2^15) % 2^32) / 2^16 % 2^16`.
+
+All four are kernel-checked.
+
 ## Stage 352: the half-ulp rounding core, kernel-checked
 
 `Intel/FmhaHalfUlp.lean`'s three rounding lemmas are now proved at the
@@ -5081,4 +5095,5 @@ lake build Intel
 349. Stage 349: the KV loop counter sequence.
 350. Stage 350: a kernel-checked rounded-significand bound.
 351. Stage 351: a kernel-checked exponent-carry case split.
-352. Stage 352 (this PR): the half-ulp rounding core, kernel-checked.
+352. Stage 352: the half-ulp rounding core, kernel-checked.
+353. Stage 353 (this PR): FP32 field accessors at the Nat level.
