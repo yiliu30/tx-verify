@@ -140,4 +140,81 @@ theorem fmhaIndividualCoord_bounds (qBlocks vBlocks heads batchCount z y x : Nat
     fmhaIndividualCoord_head_lt qBlocks vBlocks heads z y x hh,
     fmhaIndividualCoord_batch_lt qBlocks vBlocks heads batchCount z y x hh hz⟩
 
+/-- Ceiling division for the persistent scheduler. -/
+def fmhaCeilDiv (a b : Nat) : Nat := (a + b - 1) / b
+
+/-- The KV tile count used by the persistent scheduler. -/
+def fmhaLocalKBlocks (seqKv tileK : Nat) : Nat := fmhaCeilDiv seqKv tileK
+
+/-- KV blocks assigned to each workgroup. -/
+def fmhaBlocksPerWg (localK numBatchHeads gridZ : Nat) : Nat :=
+  fmhaCeilDiv (localK * numBatchHeads) gridZ
+
+/-- First batch-head index handled by a persistent workgroup. -/
+def fmhaStartBatchHead (wg blocksPerWg localK : Nat) : Nat :=
+  wg * blocksPerWg / localK
+
+/-- A persistent scheduler coordinate. -/
+structure FmhaPersistentCoord where
+  qBlock : Nat
+  vBlock : Nat
+  head : Nat
+  batch : Nat
+  deriving DecidableEq, Repr
+
+/-- Split a batch-head id into head and batch. -/
+def fmhaPersistentCoord (qBlock vBlock heads batchHead : Nat) : FmhaPersistentCoord :=
+  { qBlock := qBlock
+    vBlock := vBlock
+    head := batchHead % heads
+    batch := batchHead / heads }
+
+theorem fmhaPersistentCoord_head_lt (qBlock vBlock heads batchHead : Nat)
+    (hh : 0 < heads) :
+    (fmhaPersistentCoord qBlock vBlock heads batchHead).head < heads := by
+  simp [fmhaPersistentCoord, Nat.mod_lt _ hh]
+
+theorem fmhaPersistentCoord_batch_lt (qBlock vBlock heads batchCount batchHead : Nat)
+    (hh : 0 < heads) (hb : batchHead < batchCount * heads) :
+    (fmhaPersistentCoord qBlock vBlock heads batchHead).batch < batchCount := by
+  unfold fmhaPersistentCoord
+  rw [Nat.div_lt_iff_lt_mul hh]
+  exact hb
+
+theorem fmhaPersistentCoord_batch_head (qBlock vBlock heads batchHead : Nat) :
+    (fmhaPersistentCoord qBlock vBlock heads batchHead).batch * heads +
+        (fmhaPersistentCoord qBlock vBlock heads batchHead).head = batchHead := by
+  unfold fmhaPersistentCoord
+  rw [Nat.mul_comm]
+  exact Nat.div_add_mod batchHead heads
+
+/-- A half-open KV tile interval emitted by one mainloop call. -/
+structure FmhaKvSlice where
+  start : Nat
+  stop : Nat
+  deriving DecidableEq, Repr
+
+/-- One step of the persistent scheduler's K-range/budget update. -/
+def fmhaKvSlice (computed budget localK : Nat) : FmhaKvSlice × Nat :=
+  if localK - computed ≤ budget then
+    (⟨computed, localK⟩, budget - (localK - computed))
+  else
+    (⟨computed, computed + budget⟩, 0)
+
+/-- A KV slice stays ordered and within the local K range; it either finishes
+the batch head or exhausts the workgroup budget. -/
+theorem fmhaKvSlice_bounds (computed budget localK : Nat)
+    (hc : computed ≤ localK) :
+    let r := fmhaKvSlice computed budget localK
+    r.1.start ≤ r.1.stop ∧ r.1.stop ≤ localK ∧ (r.1.stop = localK ∨ r.2 = 0) := by
+  unfold fmhaKvSlice
+  split
+  · rename_i hle
+    simp only
+    exact ⟨hc, Nat.le_refl _, Or.inl trivial⟩
+  · rename_i hnot
+    have hlt : budget < localK - computed := Nat.lt_of_not_ge hnot
+    simp only
+    exact ⟨by omega, by omega, Or.inr trivial⟩
+
 end IntelGpu
