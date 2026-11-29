@@ -2841,6 +2841,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 327: the whole PV phase
+
+`Intel/TlaFmhaPvPhase.lean` composes the sixteen PV accumulator groups into
+the whole DPAS block. All 32 atoms read only words below `r74`, the
+sixteen accumulator windows in `pvAccs` are pairwise disjoint, so running
+the phase program order leaves each accumulator equal to its initial block
+plus the slabs of its own group (`pvPhase_sum`). The bridge is
+`readTileC_physRun_filter`: a full run and a run of just the selected atoms
+agree on the selected tile, given agreement below `r74` and on that tile.
+`FmhaPvPhaseSummary` records the result in `fmha_prefill_summary`.
+
 ## Stage 326: mixed PV groups
 
 `Intel/TlaFmhaPvMixed.lean` covers the eight PV accumulator groups that mix
@@ -4622,4 +4633,5 @@ lake build Intel
 323. Stage 323: generic PV group over the repacked A window.
 324. Stage 324: all B-above PV groups.
 325. Stage 325: the eight B=30 atoms in the V state.
-326. Stage 326 (this PR): mixed PV groups.
+326. Stage 326: mixed PV groups.
+327. Stage 327 (this PR): the whole PV phase.
