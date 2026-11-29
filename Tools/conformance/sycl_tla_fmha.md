@@ -219,6 +219,9 @@ exponent, `f32Scaled300_fp32Mul_error` bounds the integer-scaled product by
 `2^(E+149)`, and `f32Value_fp32Mul_halfUlp` restates the two-sided bound as
 half an ulp in `f32Value`.
 
+Stage 412 adds the signed reading `f32SignedValue`; the signed product is
+within the same half-ulp bound, and `-1.0 x 2.0` reads `-2`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
