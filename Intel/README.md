@@ -2841,6 +2841,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 328: the PV phase under the V load
+
+`Intel/TlaFmhaPvVState.lean` closes the V-load state model. The restored
+window covers `r30..r45`, so B bases `r30` and `r38` both read the constant
+BF16 1.0 pattern (`vOverlay_constant`). Every one of the sixteen groups
+therefore has the same shape: one repacked slab with B above the window
+(`r46` or `r54`) and one repacked slab with B inside it (`physSlab_vOverlay_high`,
+`physSlab_vOverlay_low`). `pvGroupV_two` proves the generic group, the eight
+`(54, 38)` groups join the eight `(46, 30)` groups in `pvGroupsV_all`, and
+`pv74_phaseV` ... `pv194_phaseV` give the whole phase in the two-slab closed
+form (`pvPhaseV_all`).
+
 ## Stage 327: the whole PV phase
 
 `Intel/TlaFmhaPvPhase.lean` composes the sixteen PV accumulator groups into
@@ -4634,4 +4646,5 @@ lake build Intel
 324. Stage 324: all B-above PV groups.
 325. Stage 325: the eight B=30 atoms in the V state.
 326. Stage 326: mixed PV groups.
-327. Stage 327 (this PR): the whole PV phase.
+327. Stage 327: the whole PV phase.
+328. Stage 328 (this PR): the PV phase under the V load.
