@@ -230,6 +230,10 @@ Stage 414 adds finite-normal FP32 addition: exact alignment at `2^-300`,
 `Nat.log2` binade selection, one `roundEvenNat`, and the signed half-ulp
 bound `f32AddNormal_halfUlp`.
 
+Stage 415 adds finite-normal FP32 FMA (`fmaResultWord`, `fmaResult_halfUlp`)
+and instantiates the concrete `fp32AluModel` with `fp32Mul`, `f32AddNormal`
+and `fmaResultWord`. PC 1777 and PC 1975 now have concrete half-ulp budgets.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
