@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 384: the normalized O value
+
+The first O store's dataflow is closed:
+
+* `fmhaNormMulAt dst src rec` proves `r(dst).k = r(src).k * r(rec).0`;
+* the eight epilogue muls write `r218+k = r74+k * r4+k`;
+* `store1787_norm_value` shows the stored lane is exactly
+  `r74+k * r4+k` (the normalized accumulator element).
+
+`FmhaOStoreValueSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3196 theorems, 1364 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 383: the epilogue O stores
 
 The normalized output leaves through 16 plain block stores:
@@ -5645,4 +5659,5 @@ lake build Intel
 380. Stage 380: the row max and running max.
 381. Stage 381: the final sum and reciprocal.
 382. Stage 382: the epilogue normalization.
-383. Stage 383 (this PR): the epilogue O stores.
+383. Stage 383: the epilogue O stores.
+384. Stage 384 (this PR): the normalized O value.

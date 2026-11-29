@@ -769,6 +769,10 @@ KNOWN = {
     "IntelGpu.fmhaOStore_count": {"Classical.choice"},
     "IntelGpu.fmhaOStore_regs": {"Classical.choice"},
     "IntelGpu.fmha_o_store_summary": {"Classical.choice"},
+    # Stage 384: the normalized value written by the first O store.
+    "IntelGpu.fmhaNormMulAt_value": {"Classical.choice"},
+    "IntelGpu.store1787_norm_value": {"Classical.choice"},
+    "IntelGpu.fmha_o_store_value_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
     "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
     "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
@@ -3893,6 +3897,9 @@ THEOREMS = [
     ("Intel.FmhaOStore", "IntelGpu.fmhaOStore_count"),
     ("Intel.FmhaOStore", "IntelGpu.fmhaOStore_regs"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_o_store_summary"),
+    ("Intel.FmhaOStoreValue", "IntelGpu.fmhaNormMulAt_value"),
+    ("Intel.FmhaOStoreValue", "IntelGpu.store1787_norm_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_o_store_value_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_predicated"),

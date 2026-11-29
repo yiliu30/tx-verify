@@ -277,7 +277,8 @@
     <tr><td>Final sum and reciprocal: PC 1773 <code>r4 = r7 + r4</code>; PC 1774 <code>math.inv</code></td><td><code>fmhaSumFinal_value</code>, <code>fmhaSumInv_step</code></td></tr>
     <tr><td>Epilogue normalization: 76 <code>mul</code> statements scale <code>r7</code>-<code>r58</code> and <code>r202</code>-<code>r225</code> by the reciprocal</td><td><code>fmhaNormMul_value</code>, <code>fmhaNorm_count</code></td></tr>
     <tr><td>Epilogue O stores: 16 window stores from <code>r218:8</code> to <code>r103:8</code>; lane value law proved</td><td><code>store218_readTileC</code>, <code>fmhaOStore_regs</code></td></tr>
-    <tr><td>Audit reads every report: 3193 theorems, 1362 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Normalized O value: the first store lane equals <code>r74+k * r4+k</code></td><td><code>fmhaNormMulAt_value</code>, <code>store1787_norm_value</code></td></tr>
+    <tr><td>Audit reads every report: 3196 theorems, 1364 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
