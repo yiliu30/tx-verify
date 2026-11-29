@@ -3,6 +3,7 @@ module
 
 public import Intel.TlaPRepackExec
 public import Intel.TlaFmhaPhys
+public import Intel.TlaWordBits
 
 @[expose] public section
 
@@ -29,17 +30,28 @@ def packBf16Words (lo hi : Word) : Word :=
 theorem packBf16Words_lo (lo hi : Word) :
     packBf16Words lo hi &&& 0xFFFF = lo &&& 0xFFFF := by
   unfold packBf16Words
-  bv_decide
+  exact and_or_shift_land16 lo hi
 
 theorem packBf16Words_hi (lo hi : Word) :
     packBf16Words lo hi >>> 16 = hi &&& 0xFFFF := by
   unfold packBf16Words
-  bv_decide
+  exact or_shift_ushr16 lo hi
 
 /-- A dword is determined by its two 16-bit halves. -/
 theorem dword_ext (x y : Word) (h0 : x &&& 0xFFFF = y &&& 0xFFFF)
     (h1 : x >>> 16 = y >>> 16) : x = y := by
-  bv_decide
+  apply BitVec.eq_of_getElem_eq
+  intro i hi
+  rw [← BitVec.getLsbD_eq_getElem hi, ← BitVec.getLsbD_eq_getElem hi]
+  by_cases h : i < 16
+  · have hx := congrArg (fun w => w.getLsbD i) h0
+    rw [BitVec.getLsbD_and, BitVec.getLsbD_and, mask16_getLsbD i,
+        show decide (i < 16) = true by simp [h]] at hx
+    simpa using hx
+  · have hx := congrArg (fun w => w.getLsbD (i - 16)) h1
+    rw [BitVec.getLsbD_ushiftRight, BitVec.getLsbD_ushiftRight,
+        show 16 + (i - 16) = i by omega] at hx
+    exact hx
 
 theorem wordAt_even (rf : RegFile) (r e : Nat) :
     wordAt rf r (2 * e) = rf r e &&& 0xFFFF := by
