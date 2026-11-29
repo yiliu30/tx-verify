@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 363: closed value coverage of the A window
+
+`Intel/TlaPAWindowClosed.lean` consolidates the exp-residual stages:
+
+* `residualValueWords` is the explicit eighteen-word residual set;
+* `residualValueWords_eq` identifies it with the census residual;
+* `valueCoveredClosed_count`: 264 of the 272 A-window words have a value
+  theorem;
+* `awindow_value_or_load_closed`: every remaining word is one of the eight
+  PC 1367 load words.
+
+`fmha_awindowclosed_summary` wires the closure into `fmha_prefill_summary`.
+
+Gates: `lake build Intel` 292 jobs; audit **3023 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 362: the scheduler KV-tile count and loop bound
 
 `Intel/FmhaSchedulerLoop.lean` connects the scheduler's KV-tile count to the
@@ -5258,4 +5274,5 @@ lake build Intel
 359. Stage 359: native-certificate-free audit enforcement.
 360. Stage 360: the FMHA scheduler enumeration contract.
 361. Stage 361: the Individual scheduler coordinate map.
-362. Stage 362 (this PR): the scheduler KV-tile count and loop bound.
+362. Stage 362: the scheduler KV-tile count and loop bound.
+363. Stage 363 (this PR): closed value coverage of the A window.

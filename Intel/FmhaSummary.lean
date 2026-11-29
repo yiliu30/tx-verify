@@ -68,6 +68,7 @@ public import Intel.TlaPExpFrags
 public import Intel.TlaPExp1332
 public import Intel.TlaPExp1308
 public import Intel.TlaPLoadWords
+public import Intel.TlaPAWindowClosed
 public import Intel.TlaPTileAcc
 public import Intel.TlaPRescale
 public import Intel.TlaPIterStep
@@ -375,6 +376,16 @@ def FmhaKvLoopSummary : Prop :=
 theorem fmha_kvloop_summary : FmhaKvLoopSummary :=
   ⟨fmhaKvTileCount_eq_div, fmhaKvTileCount_word, fmhaLoopBound_kvTileCount,
     fmhaKvTileCount_samples⟩
+
+/-- Closed value coverage of the 272-word A window. -/
+def FmhaAWindowClosedSummary : Prop :=
+  residualValueWords = awindowResidual ∧
+  ((List.range 272).filter valueCoveredClosed).length = 264 ∧
+  (List.range 272).all (fun i =>
+    valueCoveredClosed i || decide (addDepth i == 0)) = true
+
+theorem fmha_awindowclosed_summary : FmhaAWindowClosedSummary :=
+  ⟨residualValueWords_eq, valueCoveredClosed_count, awindow_value_or_load_closed⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1332,7 +1343,8 @@ theorem fmha_prefill_summary :
     FmhaWindowSummary ∧ FmhaVDataflowSummary ∧ FmhaALoadSummary ∧
     FmhaQkBSummary ∧ FmhaQkAHighSummary ∧ FmhaPConvertSummary ∧
     FmhaPMovSummary ∧ FmhaWordViewSummary ∧ FmhaWordPackSummary ∧
-    FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaCfgSummary ∧
+    FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
+    FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1359,7 +1371,8 @@ theorem fmha_prefill_summary :
    fmha_aload_summary, fmha_qkb_summary, fmha_qkah_summary,
    fmha_pconvert_summary, fmha_pmov_summary, fmha_wordview_summary,
    fmha_wordpack_summary, fmha_scheduler_summary, fmha_kvloop_summary,
-   fmha_cfg_summary, fmha_loop_summary, fmha_looptail_summary,
+   fmha_awindowclosed_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
    fmha_wordaread_summary, fmha_wordpv_summary, fmha_wordpvall_summary,
