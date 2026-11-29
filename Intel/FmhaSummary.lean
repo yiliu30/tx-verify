@@ -1771,6 +1771,25 @@ theorem fmha_pvmixed_summary : FmhaPvMixedSummary :=
    pv74_mixed_sum, pv82_mixed_sum, pv106_mixed_sum, pv114_mixed_sum,
    pv138_mixed_sum, pv146_mixed_sum, pv170_mixed_sum, pv178_mixed_sum⟩
 
+/-- The stage 371-389 coverage as one audited conjunction. -/
+def FmhaStage371to389Summary : Prop :=
+  FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧
+  FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧
+  FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧
+  FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧
+  FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧
+  FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧
+  FmhaLseMadSummary
+
+theorem fmha_stage371_389_summary : FmhaStage371to389Summary :=
+  ⟨fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary,
+    fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary,
+    fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary,
+    fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary,
+    fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary,
+    fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary,
+    fmha_lse_mad_summary⟩
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧

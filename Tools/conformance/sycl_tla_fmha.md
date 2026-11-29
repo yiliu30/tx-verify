@@ -150,6 +150,9 @@ The LSE log subroutine starts at PC 1940 with `math.inv r2.2 = inv(r4.0)`;
 The log result is combined at PC 1975 (`r7.0 * r2.4 + r1.2`), moved to
 `r5`, and stored at PC 1979; `Intel/FmhaLseMad` proves the three steps.
 
+`Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
+summaries as one audited entry point.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
