@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (286 jobs) and `Tools/check_axioms.py --all`
-  (2965 theorems, 1246 documented exceptions and 69 native-certificate
-  theorems at stage 351).
+  (2966 theorems, 1235 documented exceptions and 53 native-certificate
+  theorems at stage 352).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -375,6 +375,7 @@ from `Classical.choose` in the racing-store model.
 | 349 | #355 | KV loop counter sequence |
 | 350 | #356 | kernel-checked rounded-significand bound |
 | 351 | #357 | kernel-checked exponent-carry case split |
+| 352 | #358 | kernel-checked half-ulp rounding core |
 
-The stack is intentionally one PR per stage (#64-#357), as requested. The
+The stack is intentionally one PR per stage (#64-#358), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
