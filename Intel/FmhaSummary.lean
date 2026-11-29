@@ -1992,11 +1992,16 @@ def Fp32ValueSummary : Prop :=
     (p : Int) - (fpMulRoundNat p : Int) ≤ (2 ^ (fpMulShift p - 1) : Nat)) ∧
   f32Exp (fp32Mul f32One f32Two) = 128 ∧
   f32Frac (fp32Mul f32One f32Two) = 0 ∧
-  f32Sign (fp32Mul f32One f32Two) = false
+  f32Sign (fp32Mul f32One f32Two) = false ∧
+  f32Frac (fp32Mul f32OneHalf f32Two) = 2 ^ 22 ∧
+  f32Exp (fp32Mul f32OneHalf f32Two) = 128 ∧
+  f32Sig (fp32Mul f32OneHalf f32Two) = 2 ^ 23 + 2 ^ 22
 
 theorem fp32_value_summary : Fp32ValueSummary :=
   ⟨f32Value_encodeF32Normal, f32Value_fp32Mul, fpMulRoundNat_error,
-    f32Exp_mul_one_two, f32Frac_mul_one_two, f32Sign_mul_one_two⟩
+    f32Exp_mul_one_two, f32Frac_mul_one_two, f32Sign_mul_one_two,
+    f32Frac_mul_onehalf_two, f32Exp_mul_onehalf_two,
+    f32Sig_mul_onehalf_two⟩
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where

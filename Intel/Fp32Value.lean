@@ -83,5 +83,26 @@ set_option maxRecDepth 1000000 in
 theorem f32Sign_mul_one_two : f32Sign (fp32Mul f32One f32Two) = false := by
   decide
 
+/-- The FP32 value 1.5. -/
+def f32OneHalf : Word := encodeF32Normal false 127 (2 ^ 22)
+
+set_option maxRecDepth 1000000 in
+/-- 1.5 x 2.0 keeps the fraction and exponent. -/
+theorem f32Frac_mul_onehalf_two : f32Frac (fp32Mul f32OneHalf f32Two) = 2 ^ 22 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- 1.5 x 2.0 has biased exponent 128. -/
+theorem f32Exp_mul_onehalf_two : f32Exp (fp32Mul f32OneHalf f32Two) = 128 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- 1.5 x 2.0 has significand `2^23 + 2^22`. -/
+theorem f32Sig_mul_onehalf_two :
+    f32Sig (fp32Mul f32OneHalf f32Two) = 2 ^ 23 + 2 ^ 22 := by
+  unfold f32Sig
+  rw [show f32Frac (fp32Mul f32OneHalf f32Two) = 2 ^ 22 by decide]
+
 end IntelGpu
+
 

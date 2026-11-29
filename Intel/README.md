@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 407: the 1.5 x 2.0 rounding check
+
+`f32OneHalf` adds a non-trivial fraction case:
+
+* `f32Frac_mul_onehalf_two`: the product keeps fraction `2^22`;
+* `f32Exp_mul_onehalf_two`: biased exponent 128;
+* `f32Sig_mul_onehalf_two`: significand `2^23 + 2^22`.
+
+`Fp32ValueSummary` now carries the checks. Gates: `lake build Intel`;
+audit **3287 theorems, 1408 documented exceptions, 0 native-certificate
+theorems**.
+
 ## Stage 406: the FP32 half-ulp bound and concrete tests
 
 * `fpMulRoundNat_error`: the rounded product is within `2^(shift-1)` of the
@@ -5979,4 +5991,5 @@ lake build Intel
 403. Stage 403: the FP32 product decode.
 404. Stage 404: consolidated FP32 multiply phase.
 405. Stage 405: the FP32 value domain.
-406. Stage 406 (this PR): the FP32 half-ulp bound and concrete tests.
+406. Stage 406: the FP32 half-ulp bound and concrete tests.
+407. Stage 407 (this PR): the 1.5 x 2.0 rounding check.

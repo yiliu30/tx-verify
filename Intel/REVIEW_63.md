@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (318 jobs) and `Tools/check_axioms.py --all`
-  (3284 theorems, 1408 documented exceptions and **0 native-certificate**
-  theorems at stage 406; the audit fails on any new native certificate).
+  (3287 theorems, 1408 documented exceptions and **0 native-certificate**
+  theorems at stage 407; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -430,6 +430,7 @@ from `Classical.choose` in the racing-store model.
 | 404 | #410 | consolidated FP32 multiply phase |
 | 405 | #411 | the FP32 value domain |
 | 406 | #412 | the FP32 half-ulp bound and concrete tests |
+| 407 | #413 | the 1.5 x 2.0 rounding check |
 
-The stack is intentionally one PR per stage (#64-#412), as requested. The
+The stack is intentionally one PR per stage (#64-#413), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
