@@ -62,6 +62,7 @@ public import Intel.TlaPRows2530
 public import Intel.TlaPFrags
 public import Intel.TlaPAWindowCensus
 public import Intel.TlaPExpFrags
+public import Intel.TlaPExp1332
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -958,6 +959,23 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The five exp-1332 residual words. -/
+def FmhaPExp1332Summary : Prop :=
+  (∀ (model : MufuModel) (rf : RegFile),
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 27 15) 10 27) ⟨16, 10⟩) ⟨21, 14⟩) ⟨29, 22⟩)
+        (29 * 16 + 0) = (model.expFun (rf 15 3) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 27 15) 10 27) ⟨16, 10⟩) ⟨21, 14⟩) ⟨29, 22⟩)
+        (29 * 16 + 1) = (model.expFun (rf 15 7) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 27 15) 8 26) ⟨17, 7⟩) ⟨25, 18⟩) ⟨29, 22⟩) ⟨14, 30⟩)
+        (14 * 16 + 4) = (model.expFun (rf 15 7) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 27 15) 8 26) ⟨17, 7⟩) ⟨25, 18⟩) ⟨29, 22⟩)
+        (30 * 16 + 8) = (model.expFun (rf 15 3) + 0x8000) >>> 16 ∧
+    gWordAt (pMoveReg (pMoveReg (pMoveReg (pAddStep (pExpStep model rf 27 15) 8 26) ⟨17, 7⟩) ⟨25, 18⟩) ⟨29, 22⟩)
+        (30 * 16 + 9) = (model.expFun (rf 15 7) + 0x8000) >>> 16)
+
+theorem fmha_pexp1332_summary : FmhaPExp1332Summary :=
+  fun model rf => row1332_value model rf
 
 /-- The four exp-1375 residual words. -/
 def FmhaPExpFragsSummary : Prop :=
