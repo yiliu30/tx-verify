@@ -296,7 +296,8 @@
     <tr><td>FP32 normal encoder: packed value <code>sign*2^31 + e*2^23 + f</code>, fraction roundtrip</td><td><code>encodeF32Normal_toNat</code>, <code>f32Frac_encodeF32Normal</code></td></tr>
     <tr><td>FP32 encoder roundtrip: sign, exponent and fraction all match</td><td><code>f32Sign_encodeF32Normal</code>, <code>f32Exp_encodeF32Normal</code></td></tr>
     <tr><td>FP32 multiply result: xor sign, binade carry, renormalized significand in range</td><td><code>fpMulSign</code>, <code>fpMulCarry</code>, <code>fpMulSigFinal</code></td></tr>
-    <tr><td>Audit reads every report: 3273 theorems, 1402 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>FP32 product decode: <code>fp32Mul</code> decodes to sign/exponent/final fraction</td><td><code>decodeF32_fp32Mul</code></td></tr>
+    <tr><td>Audit reads every report: 3275 theorems, 1404 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
