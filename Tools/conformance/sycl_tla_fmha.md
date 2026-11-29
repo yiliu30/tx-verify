@@ -157,6 +157,10 @@ final polynomial `mad` (PC 1972). `Intel/FmhaLseLogPoly` anchors all three.
 The coefficient steps at PCs 1962-1968 fold to a Horner polynomial with the
 coefficients in `r1.12`-`r1.5`; `Intel/FmhaLseHorner` proves the fold.
 
+The polynomial's numerical accuracy is an explicit `LseLog2Model` contract
+(mirroring `MufuModel`) on the bit-level result over `[1, 2)`; the measured
+LSE budget is the current evidence for the instantiated error.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
