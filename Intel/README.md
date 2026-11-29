@@ -2846,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 370: the final loop-entry writes
+
+The last pre-loop writes to the launch registers are now formalized:
+
+* PC 100: `r1.10 = r3.0 << 1` (`fmhaCounterFinal`);
+* PC 156: `r1.14 = r2.6 + r2.7` (`fmhaBoundFinal`);
+* their `TlaState` value theorems;
+* `FmhaIndividualEntryPre` records the two remaining source conditions—
+  `r3.0 = 0` and `r2.6 + r2.7 = local_k_blocks`;
+* `fmhaIndividualEntryPre_bridge` executes PC 100 then PC 156 and derives the
+  Individual zero-start launch bridge.
+
+`fmha_individual_entry_summary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel` 294 jobs; audit **3059 theorems, 1254 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 369: the first prologue launch-register writes
 
 The first two writes that seed the launch counter and bound are now
@@ -5389,4 +5406,5 @@ lake build Intel
 366. Stage 366: the persistent launch-start remainder.
 367. Stage 367: the explicit launch bridge.
 368. Stage 368: B70 dump identity and the Individual zero-start bridge.
-369. Stage 369 (this PR): the first prologue launch-register writes.
+369. Stage 369: the first prologue launch-register writes.
+370. Stage 370 (this PR): the final loop-entry writes.
