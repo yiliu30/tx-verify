@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 404: consolidated FP32 multiply phase
+
+`Fp32ModelSummary` conjoins the completed FP32 multiply model — decode,
+significand, shift, rounded multiply, encoder, result composition and the
+product decode — as one audited structure. `Intel/FP32_ALU_PLAN.md` records
+the status and what remains (FMA, value-level error translation, model
+contract and `TlaAlu` integration).
+
+Gates: `lake build Intel`; audit **3276 theorems, 1404 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 403: the FP32 product decode
 
 The rounded multiply is now an encoded word:
@@ -5942,4 +5953,5 @@ lake build Intel
 400. Stage 400: the FP32 normal encoder.
 401. Stage 401: the FP32 encoder roundtrip.
 402. Stage 402: the FP32 multiply result composition.
-403. Stage 403 (this PR): the FP32 product decode.
+403. Stage 403: the FP32 product decode.
+404. Stage 404 (this PR): consolidated FP32 multiply phase.

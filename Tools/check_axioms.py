@@ -864,6 +864,8 @@ KNOWN = {
     # Stage 403: the FP32 product decode.
     "IntelGpu.decodeF32_fp32Mul": {"Classical.choice"},
     "IntelGpu.fp32_mul_summary": {"Classical.choice"},
+    # Stage 404: the consolidated FP32 multiply phase.
+    "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -4058,6 +4060,7 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fp32_mul_result_summary"),
     ("Intel.Fp32MulResult", "IntelGpu.decodeF32_fp32Mul"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_mul_summary"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),

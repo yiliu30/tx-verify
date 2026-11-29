@@ -1977,6 +1977,23 @@ theorem fmha_stage371_389_summary : FmhaStage371to389Summary :=
     fp32Mul := fp32_mul_summary }
 
 set_option maxRecDepth 10000000 in
+/-- The completed FP32 multiply phase. -/
+structure Fp32ModelSummary where
+  decode : Fp32DecodeSummary
+  mulBase : Fp32MulBaseSummary
+  mulRound : Fp32MulRoundSummary
+  encode : Fp32EncodeSummary
+  mulResult : Fp32MulResultSummary
+  mul : Fp32MulSummary
+
+theorem fp32_model_summary : Fp32ModelSummary :=
+  { decode := fp32_decode_summary
+    mulBase := fp32_mul_base_summary
+    mulRound := fp32_mul_round_summary
+    encode := fp32_encode_summary
+    mulResult := fp32_mul_result_summary
+    mul := fp32_mul_summary }
+
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
     FmhaDecodeSummary ∧ FmhaScalarSummary ∧ FmhaPhaseSummary ∧ FmhaQkSummary ∧
