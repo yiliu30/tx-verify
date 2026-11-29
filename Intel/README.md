@@ -2846,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 335: the row-29 packed-dword words
+
+`Intel/TlaPRow29.lean` resolves the last two depth-2 A-window words (`r29`
+words 2 and 3), completing the depth-2 set. The chain is add 1338
+(`r24 <- r47`), move 1361 (`r28 <- r24`), add 1363 (`r10 <- r27`), move
+1366 (`r16 <- r10`), move 1389 (`r21 <- r14`), move 1391 (`r29 <- r22`).
+
+Unlike every other row, the second add reads a **packed dword**: the pair
+written by move 1361, not a single 16-bit word. Adding `0x8000` to that
+pair can carry from the low half into the high half, so the value forms
+keep the pair explicit
+(`(((lo &&& M) ||| ((hi &&& M) <<< 16)) + 0x8000) >>> 16`, with
+`lo`/`hi` the high halves of `rf 47 6`/`rf 47 7` and, for word 3,
+`rf 48 6`/`rf 48 7`). This is the one place in the depth-2 set where a
+plain two-half-up form is not correct, and it is the reason the depth-3
+rows will need the same packed treatment.
+
 ## Stage 334: the row-16 chains
 
 `Intel/TlaPRow16.lean` resolves the last eight-word depth-2 block. The chain
@@ -4753,4 +4770,5 @@ lake build Intel
 331. Stage 331: the audit reads every report.
 332. Stage 332: kernel-checked word-bit algebra.
 333. Stage 333: the row-23, row-26 and row-28 chains.
-334. Stage 334 (this PR): the row-16 chains.
+334. Stage 334: the row-16 chains.
+335. Stage 335 (this PR): the row-29 packed-dword words.
