@@ -81,6 +81,12 @@ jumps to PC 577, skipping the payload-offset update block at `_0_031`
 (PC 504). `Intel/FmhaEntryBranch` proves the branch is taken under the
 `FmhaIndividualLoopBridge` zero-start invariant.
 
+The Q-tile guard at PC 42/43/44 is the standard scheduler bound: for a valid
+coordinate `qBlock < ceil(seq_len_qo / 256)`, so `qBlock * 256 < seq_len_qo`,
+the comparison sets `f1.1` and the `_0_025` jump is not taken. The body
+label `_0_026` is PC 45; the skip target `_0_025` is PC 1957.
+`Intel/FmhaQGuard` proves the comparison and the fall-through.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
