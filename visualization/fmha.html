@@ -304,7 +304,8 @@
     <tr><td>Binade/sign checks: 3.0x0.5 and -1.0x2.0 exponents, fractions and sign</td><td><code>f32Exp_mul_three_half</code>, <code>f32Sign_mul_negone_two</code></td></tr>
     <tr><td>3.0x3.0 regression caught a missing 24-bit-shift +1; exponent now 130, fraction 2^20</td><td><code>f32Exp_mul_three_three</code></td></tr>
     <tr><td>FP32 value-level checks: scaled bridge <code>f32Value = f32Scaled/2^150</code>; rational 1.0x2.0=2, 1.5x2.0=3, 3.0x3.0=9, |&minus;1.0x2.0|=2</td><td><code>f32Value_eq_scaled_div</code>, <code>f32Value_mul_three_three</code></td></tr>
-    <tr><td>Audit reads every report: 3294 theorems, 1408 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>FP32 value error: exponent factorization and two-sided half-ulp bound in <code>f32Value</code></td><td><code>f32Scaled300_fp32Mul_error</code>, <code>f32Value_fp32Mul_halfUlp</code></td></tr>
+    <tr><td>Audit reads every report: 3322 theorems, 1428 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
