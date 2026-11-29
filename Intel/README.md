@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 355: the packed-half roundtrips, kernel-checked
+
+`Intel/Bf16Decode.lean` and `Intel/Bf16Pack.lean` no longer use `bv_decide`
+for the packed-pair roundtrips:
+
+* `bf16Pair_low` / `bf16Pair_high`: the low and high halves of
+  `bf16Pair lo hi` are `lo.zeroExtend 32` and `hi.zeroExtend 32`;
+* `bf16Lo_pair` / `bf16Hi_pair`: unpacking a packed pair returns its halves;
+* `bf16Pair_lo_hi`: packing `bf16Lo w` with `bf16Hi w` returns `w`.
+
+The proofs use new kernel-checked bit algebra (`and_mask16_of_lt`,
+`zeroExtend_and_mask`, `truncate_zeroExtend`, `or_shift_*_zeroExtend`,
+`word_ext_halves`, `pair_pack_eq`) built on the stage-332 mask lemmas.
+Native-certificate theorems drop from 51 to **46**.
+
 ## Stage 354: the surviving-payload NaN case, kernel-checked
 
 `Intel/FmhaHalfUpSpecial.lean`'s `bf16RoundHalfUp_nan_high` (a NaN whose
@@ -5108,4 +5123,5 @@ lake build Intel
 351. Stage 351: a kernel-checked exponent-carry case split.
 352. Stage 352: the half-ulp rounding core, kernel-checked.
 353. Stage 353: FP32 field accessors at the Nat level.
-354. Stage 354 (this PR): the surviving-payload NaN case, kernel-checked.
+354. Stage 354: the surviving-payload NaN case, kernel-checked.
+355. Stage 355 (this PR): the packed-half roundtrips, kernel-checked.

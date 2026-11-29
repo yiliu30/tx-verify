@@ -3,6 +3,7 @@ module
 
 public import Intel.Fp16Shape
 public import Intel.Fp16Bits
+public import Intel.TlaWordBits
 public meta import Std.Tactic.BVDecide.Reflect
 
 @[expose] public section
@@ -76,15 +77,54 @@ theorem bf16ToWord_neg_one : bf16ToWord 0xBF80 = 0xBF800000 := by decide
 
 theorem bf16ToWord_two : bf16ToWord 0x4000 = 0x40000000 := by decide
 
+
+/-! ## Packed-half bit algebra (kernel-checked) -/
+
+theorem and_mask16_of_lt (x : Word) (h : x.toNat < 2 ^ 16) : x &&& 0xFFFF = x := by
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_and]
+  have h255 : BitVec.toNat (65535 : Word) = 65535 := by decide
+  rw [h255]
+  have h2 : (65535 : Nat) = 2 ^ 16 - 1 := by decide
+  rw [h2, Nat.and_two_pow_sub_one_eq_mod, Nat.mod_eq_of_lt h]
+
+theorem zeroExtend16_lt (lo : Bf16) : (lo.zeroExtend 32).toNat < 2 ^ 16 := by
+  rw [BitVec.toNat_setWidth]
+  have := lo.isLt
+  omega
+
+theorem zeroExtend_and_mask (lo : Bf16) : lo.zeroExtend 32 &&& 0xFFFF = lo.zeroExtend 32 :=
+  and_mask16_of_lt _ (zeroExtend16_lt lo)
+
+theorem truncate_zeroExtend (lo : Bf16) : (lo.zeroExtend 32).truncate 16 = lo := by
+  rw [BitVec.truncate_eq_setWidth]
+  show (lo.setWidth 32).setWidth 16 = lo
+  rw [BitVec.setWidth_setWidth_of_le (x := lo) (by decide : 16 ≤ 32)]
+  exact BitVec.setWidth_eq lo
+
+theorem or_shift_ushr16_zeroExtend (a b : Bf16) :
+    (a.zeroExtend 32 ||| b.zeroExtend 32 <<< 16) >>> 16 = b.zeroExtend 32 := by
+  have h1 : a.zeroExtend 32 &&& 0xFFFF = a.zeroExtend 32 := zeroExtend_and_mask a
+  have h2 : b.zeroExtend 32 &&& 0xFFFF = b.zeroExtend 32 := zeroExtend_and_mask b
+  rw [← h1, ← h2]
+  exact or_shift_ushr16 _ _
+
+theorem or_shift_land16_zeroExtend (a b : Bf16) :
+    (a.zeroExtend 32 ||| b.zeroExtend 32 <<< 16) &&& 0xFFFF = a.zeroExtend 32 := by
+  have h1 : a.zeroExtend 32 &&& 0xFFFF = a.zeroExtend 32 := zeroExtend_and_mask a
+  have h2 : b.zeroExtend 32 &&& 0xFFFF = b.zeroExtend 32 := zeroExtend_and_mask b
+  rw [← h1, ← h2]
+  exact and_or_shift_land16 _ _
+
 theorem bf16Pair_low (lo hi : Bf16) :
     bf16Pair lo hi &&& 0xFFFF = lo.zeroExtend 32 := by
   unfold bf16Pair
-  bv_decide
+  exact or_shift_land16_zeroExtend lo hi
 
 theorem bf16Pair_high (lo hi : Bf16) :
     (bf16Pair lo hi >>> 16) &&& 0xFFFF = hi.zeroExtend 32 := by
   unfold bf16Pair
-  bv_decide
+  rw [or_shift_ushr16_zeroExtend, zeroExtend_and_mask]
 
 theorem decodeBf16_one : decodeBf16 0x3F80 = some ⟨false, 128, 0⟩ := by decide
 
