@@ -9,7 +9,12 @@ roadmap at the end lists all 54 stages.
 
 `python3 Tools/check_axioms.py --md` regenerates this table. It is a curated
 subset — one headline per layer — not every stage, and the numbers are table
-entries, not stage numbers. The full sweep is `--all`.
+entries, not stage numbers. The full sweep is `--all`, which reports three
+categories: the allowed kernel axioms (`propext`, `Quot.sound`), documented
+extra dependencies (all `Classical.choice`, from string and `decide`
+evaluation), and degree-of-trust notes for theorems that still depend on
+`bv_decide` native certificates. The last group is printed as `NATIVE:` lines
+and is a trusted-base item, not a proved-by-the-kernel result.
 
 | # | Module | Headline theorem | Axioms |
 |---|---|---|---|
@@ -2841,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 331: the audit reads every report
+
+`Tools/check_axioms.py` no longer misses theorems with long axiom lists. The
+parser joins multi-line `#print axioms` reports, `discover` builds names from
+the enclosing `namespace` declarations (so nested namespaces such as
+`IntelGpu.Flags` and `IntelGpu.Exec` resolve), and native `bv_decide`
+certificates are reported in their own `NATIVE:` category instead of being
+skipped or lumped with `Classical.choice`.
+
+The corrected sweep is 2844 theorems, 1156 documented `Classical.choice`
+exceptions, and 106 theorems that still depend on `bv_decide` native
+certificates. That last number was invisible before this stage: any report
+with four or more axioms was silently dropped, which hid the word-move,
+bf16, loop and P-chain dependencies. Reducing it is now an explicit
+trusted-base task, starting with `gWordAt_land`/`gWordAt_pMoveReg_dst`,
+which the whole P-repack and P-chain stack inherits.
+
 ## Stage 330: the row-19 double-add chains
 
 `Intel/TlaPRow19.lean` resolves the sixteen depth-2 A-window words in `r19`.
@@ -4677,4 +4699,5 @@ lake build Intel
 327. Stage 327: the whole PV phase.
 328. Stage 328: the PV phase under the V load.
 329. Stage 329: the PV phase at the word level.
-330. Stage 330 (this PR): the row-19 double-add chains.
+330. Stage 330: the row-19 double-add chains.
+331. Stage 331 (this PR): the audit reads every report.

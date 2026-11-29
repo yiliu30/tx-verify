@@ -967,6 +967,38 @@ KNOWN = {
     "IntelGpu.pv194_phaseV_repacked": {"Classical.choice"},
     "IntelGpu.pvPhaseWord_all": {"Classical.choice"},
     "IntelGpu.fmha_pvword_summary": {"Classical.choice"},
+    # Stage 331: surfaced by the multi-line audit parser.
+    "IntelGpu.bf16Pair_low": {"Classical.choice"},
+    "IntelGpu.bf16Pair_high": {"Classical.choice"},
+    "IntelGpu.bf16Lo_pair": {"Classical.choice"},
+    "IntelGpu.bf16Hi_pair": {"Classical.choice"},
+    "IntelGpu.bf16Pair_lo_hi": {"Classical.choice"},
+    "IntelGpu.qwordOf_setQword": {"Classical.choice"},
+    "IntelGpu.halfUpRoundBits_scaled_upper_nat": {"Classical.choice"},
+    "IntelGpu.halfUpRoundBits_scaled_lower_nat": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_false": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_false_of_range": {"Classical.choice"},
+    "IntelGpu.vaLoop_lane_body_exit_with_guard": {"Classical.choice"},
+    "IntelGpu.vaGuard32_eq": {"Classical.choice"},
+    "IntelGpu.vaLoopP3_guard": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_guard": {"Classical.choice"},
+    "IntelGpu.vaLoopSize_id": {"Classical.choice"},
+    "IntelGpu.vaLoopP3_packed": {"Classical.choice"},
+    "IntelGpu.vaLoopP3_packed_full": {"Classical.choice"},
+    "IntelGpu.vaLoopP3_exec": {"Classical.choice"},
+    "IntelGpu.vaLoopProgram_prefix_exec": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_packed": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_packed_full": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_exec": {"Classical.choice"},
+    "IntelGpu.vaLoopP6_program_exec": {"Classical.choice"},
+    "IntelGpu.writeId24_selected_qword": {"Classical.choice"},
+    "IntelGpu.runFmha_prefillPvA": {"Classical.choice"},
+    "IntelGpu.row19_lo": {"Classical.choice"},
+    "IntelGpu.row19_hi": {"Classical.choice"},
+    "IntelGpu.row19_value": {"Classical.choice"},
+    "IntelGpu.gWordAt_pMoveReg_dst": {"Classical.choice"},
+    "IntelGpu.gWordAt_pMoveReg": {"Classical.choice"},
+    "IntelGpu.gWordAt_pRunReg": {"Classical.choice"},
     # Stage 269: FMHA load -> BF16 operand bridge.
     "IntelGpu.loadWindow_feeds_bf16ReadB": {"Classical.choice"},
     "IntelGpu.loadWindow_feeds_bf16ReadA": {"Classical.choice"},
@@ -3957,19 +3989,68 @@ THEOREMS = [
     ("Intel.VectorAdd", "IntelGpu.va_scale_load_bearing"),
 ]
 
-LINE = re.compile(r"^'(?P<name>[^']+)' depends on axioms: \[(?P<axioms>[^\]]*)\]")
+LINE = re.compile(r"^'(?P<name>[^']+)' depends on axioms: \[(?P<axioms>.*)$")
+NONE_LINE = re.compile(r"^'(?P<name>[^']+)' does not depend on any axioms")
+NATIVE_MARK = "._native."
+
+
+def parse_reports(text: str) -> dict[str, set[str]]:
+    """Parse `#print axioms` reports, joining multi-line axiom lists."""
+    out: dict[str, set[str]] = {}
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        m = LINE.match(line)
+        if m:
+            buf = m.group("axioms")
+            while "]" not in buf and i + 1 < len(lines):
+                i += 1
+                buf += " " + lines[i].strip()
+            buf = buf.split("]")[0]
+            out[m.group("name")] = {
+                a.strip() for a in buf.split(",") if a.strip()}
+        else:
+            m2 = NONE_LINE.match(line)
+            if m2:
+                out[m2.group("name")] = set()
+        i += 1
+    return out
 
 
 def discover() -> dict[str, list[str]]:
-    """Every theorem in every Intel module, by module."""
+    """Every theorem in every Intel module, by module.
+
+    The name is built from the enclosing `namespace` declarations, so nested
+    namespaces such as `IntelGpu.Flags` and `IntelGpu.Exec` resolve.
+    """
     found: dict[str, list[str]] = {}
     for path in sorted(pathlib.Path("Intel").rglob("*.lean")):
         rel = path.relative_to("Intel").with_suffix("")
         module = "Intel." + ".".join(rel.parts)
-        names = []
+        names: list[str] = []
+        stack: list[tuple[str, str | None]] = []
         for line in path.read_text().splitlines():
-            if line.startswith("theorem "):
-                names.append("IntelGpu." + line.split()[1])
+            text = line.strip()
+            if text.startswith("namespace "):
+                stack.append(("ns", text.split()[1]))
+            elif text == "section" or text.startswith("section "):
+                stack.append(("sec", None))
+            elif text == "end" or text.startswith("end "):
+                label = text[3:].strip()
+                if not stack:
+                    continue
+                if label:
+                    while stack:
+                        kind, value = stack.pop()
+                        if kind == "ns" and value == label:
+                            break
+                else:
+                    stack.pop()
+            elif text.startswith("theorem "):
+                prefix = ".".join(v for k, v in stack if k == "ns" and v)
+                name = text.split()[1]
+                names.append(f"{prefix}.{name}" if prefix else name)
         found[module] = names
     return found
 
@@ -3982,13 +4063,7 @@ def axioms_of_many(module: str, theorems: list[str]) -> dict[str, set[str]]:
         path.write_text(source)
         proc = subprocess.run(["lake", "env", "lean", str(path)],
                               capture_output=True, text=True)
-    out: dict[str, set[str]] = {}
-    for line in (proc.stdout + proc.stderr).splitlines():
-        match = LINE.match(line.strip())
-        if match:
-            out[match.group("name")] = {
-                a.strip() for a in match.group("axioms").split(",") if a.strip()}
-    return out
+    return parse_reports(proc.stdout + proc.stderr)
 
 
 def axioms_of(module: str, theorem: str) -> set[str] | None:
@@ -3999,11 +4074,7 @@ def axioms_of(module: str, theorem: str) -> set[str] | None:
         path.write_text(source)
         proc = subprocess.run(["lake", "env", "lean", str(path)],
                               capture_output=True, text=True)
-    for line in (proc.stdout + proc.stderr).splitlines():
-        match = LINE.match(line.strip())
-        if match and match.group("name") == theorem:
-            return {a.strip() for a in match.group("axioms").split(",") if a.strip()}
-    return None
+    return parse_reports(proc.stdout + proc.stderr).get(theorem)
 
 
 def main() -> int:
@@ -4020,6 +4091,7 @@ def main() -> int:
         modules = discover()
         bad: list[tuple[str, list[str]]] = []
         known: list[tuple[str, list[str]]] = []
+        native_hits: list[tuple[str, int]] = []
         count = 0
         for module, theorems in modules.items():
             if not theorems:
@@ -4029,18 +4101,27 @@ def main() -> int:
                 extra = axioms - ALLOWED
                 if not extra:
                     continue
-                if extra <= KNOWN.get(theorem, set()):
-                    known.append((theorem, sorted(extra)))
+                native = {a for a in extra if NATIVE_MARK in a}
+                other = extra - native
+                if native:
+                    native_hits.append((theorem, len(native)))
+                if not other:
+                    continue
+                if other <= KNOWN.get(theorem, set()):
+                    known.append((theorem, sorted(other)))
                 else:
-                    bad.append((theorem, sorted(extra)))
+                    bad.append((theorem, sorted(other)))
         for theorem, extra in known:
             print(f"KNOWN: {theorem} also depends on {', '.join(extra)} (documented)")
+        for theorem, k in native_hits:
+            print(f"NATIVE: {theorem} depends on {k} bv_decide native certificate(s)")
         for theorem, extra in bad:
             print(f"DIRTY: {theorem} depends on {', '.join(extra)}")
         if bad:
             print(f"{len(bad)} dirty of {count} theorems")
             return 1
-        print(f"OK: all {count} theorems, {len(known)} documented exception(s)")
+        print(f"OK: all {count} theorems, {len(known)} documented exception(s), "
+              f"{len(native_hits)} native-certificate theorem(s)")
         return 0
 
     if args.md:
@@ -4068,6 +4149,7 @@ def main() -> int:
     missing: list[str] = []
     failures: list[tuple[str, list[str]]] = []
     known: list[tuple[str, list[str]]] = []
+    native_hits: list[tuple[str, int]] = []
     for module, theorem in entries:
         result = axioms_of(module, theorem)
         if result is None:
@@ -4076,11 +4158,17 @@ def main() -> int:
         extra = result - ALLOWED
         if not extra:
             continue
+        native = {a for a in extra if NATIVE_MARK in a}
+        other = extra - native
+        if native:
+            native_hits.append((theorem, len(native)))
+        if not other:
+            continue
         expected = KNOWN.get(theorem, set())
-        if extra <= expected:
-            known.append((theorem, sorted(extra)))
+        if other <= expected:
+            known.append((theorem, sorted(other)))
         else:
-            failures.append((theorem, sorted(extra - expected)))
+            failures.append((theorem, sorted(other - expected)))
 
     for theorem in missing:
         print(f"MISSING: {theorem} produced no axiom report")
