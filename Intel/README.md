@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 338: the rows-18/20/22/24 clusters
+
+`Intel/TlaPRows1824.lean` adds four full rows (64 words), each a half-up of
+a pre-block window:
+
+* `r18` lanes 0-7: move 1395 (`r18 <- r34`), add 1353 (`r33 <- r17`) ->
+  `rf 18 l`; lanes 8-15: add 1382 (`r35 <- r30`) -> `rf 30 (l-8)`.
+* `r20` lanes 0-7: move 1396 (`r19 <- r32`), add 1353 -> `rf 18 l`;
+  lanes 8-15: add 1382 -> `rf 30 (l-8)`.
+* `r22` lanes 0-7: move 1397 (`r22 <- r38`), add 1345 (`r37 <- r21`) ->
+  `rf 22 l`; lanes 8-15: add 1344 (`r39 <- r34`) -> `rf 34 (l-8)`.
+* `r24` lanes 0-7: move 1398 (`r23 <- r36`), add 1345 -> `rf 22 l`;
+  lanes 8-15: add 1344 -> `rf 34 (l-8)`.
+
+The relative lane index is `l` when the move writes the row itself and
+`16 + l` when it writes the row below, which is why the generic lemma was
+relaxed to `l < 32`. A census check shows the 64 words are disjoint from
+the simple-chain set. A-window value coverage: 234 of 272 words.
+
 ## Stage 337: the first depth-1 move-plus-add clusters
 
 Most of the remaining depth-1 A-window words are one half-up applied to the
@@ -2867,8 +2886,10 @@ Five clusters follow directly, covering 56 words:
 * `r15` lanes 8-15: move 1399, add 1360 (`r13 <- r10`) -> `rf 10 (l-8)`
   (`row15high`).
 
-`moveAdd_depth` pins the 56 words to the depth-1 census. A-window value
-coverage is now 202 of 272 words.
+`moveAdd_depth` pins the 56 words to the depth-1 census. Correction to the
+first count: 32 of these 56 words are already simple exp chains, so the
+stage adds 24 new words, taking A-window value coverage from 146 to 170 of
+272.
 
 ## Stage 336: the depth-3 chains
 
@@ -4822,4 +4843,5 @@ lake build Intel
 334. Stage 334: the row-16 chains.
 335. Stage 335: the row-29 packed-dword words.
 336. Stage 336: the depth-3 chains.
-337. Stage 337 (this PR): the first depth-1 move-plus-add clusters.
+337. Stage 337: the first depth-1 move-plus-add clusters.
+338. Stage 338 (this PR): the rows-18/20/22/24 clusters.
