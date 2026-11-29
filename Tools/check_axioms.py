@@ -912,6 +912,11 @@ KNOWN = {
     "IntelGpu.row16_hi15": {"Classical.choice"},
     "IntelGpu.row16_value": {"Classical.choice"},
     "IntelGpu.fmha_prow16_summary": {"Classical.choice"},
+    # Stage 335: the row-29 packed-dword words.
+    "IntelGpu.row29_w2": {"Classical.choice"},
+    "IntelGpu.row29_w3": {"Classical.choice"},
+    "IntelGpu.row29_value": {"Classical.choice"},
+    "IntelGpu.fmha_prow29_summary": {"Classical.choice"},
     # Stage 327: the whole PV phase.
     "IntelGpu.pvDpas_src_lt74": {"Classical.choice"},
     "IntelGpu.pvDpas_acc_ge74": {"Classical.choice"},
@@ -3873,6 +3878,11 @@ THEOREMS = [
     ("Intel.TlaPRow16", "IntelGpu.row16_value"),
     ("Intel.TlaPRow16", "IntelGpu.row16_depth"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prow16_summary"),
+    ("Intel.TlaPRow29", "IntelGpu.row29_w2"),
+    ("Intel.TlaPRow29", "IntelGpu.row29_w3"),
+    ("Intel.TlaPRow29", "IntelGpu.row29_value"),
+    ("Intel.TlaPRow29", "IntelGpu.row29_depth"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_prow29_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prows2328_summary"),
     ("Intel.TlaWordBits", "IntelGpu.ushr16_land"),
     ("Intel.TlaWordBits", "IntelGpu.or_shift_ushr16"),
