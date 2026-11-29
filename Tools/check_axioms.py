@@ -927,6 +927,13 @@ KNOWN = {
     "IntelGpu.f32SignedValue_negone": {"Classical.choice"},
     "IntelGpu.f32SignedValue_mul_negone_two": {"Classical.choice"},
     "IntelGpu.fp32_signed_value_summary": {"Classical.choice"},
+    # Stage 413: the FP32 scalar ALU model.
+    "IntelGpu.tlaAluFloatStateStep?_mul": {"Classical.choice"},
+    "IntelGpu.tlaAluFloatStateStep?_add": {"Classical.choice"},
+    "IntelGpu.tlaAluFloatStateStep?_mad": {"Classical.choice"},
+    "IntelGpu.fmhaNormMul_float_value": {"Classical.choice"},
+    "IntelGpu.lseMad_float_value": {"Classical.choice"},
+    "IntelGpu.fp32_alu_model_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
@@ -4182,6 +4189,12 @@ THEOREMS = [
     ("Intel.Fp32SignedValue", "IntelGpu.f32SignedValue_negone"),
     ("Intel.Fp32SignedValue", "IntelGpu.f32SignedValue_mul_negone_two"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_signed_value_summary"),
+    ("Intel.Fp32AluModel", "IntelGpu.tlaAluFloatStateStep?_mul"),
+    ("Intel.Fp32AluModel", "IntelGpu.tlaAluFloatStateStep?_add"),
+    ("Intel.Fp32AluModel", "IntelGpu.tlaAluFloatStateStep?_mad"),
+    ("Intel.FmhaEpilogueFloat", "IntelGpu.fmhaNormMul_float_value"),
+    ("Intel.FmhaLseFloat", "IntelGpu.lseMad_float_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_alu_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),

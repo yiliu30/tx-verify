@@ -2846,6 +2846,25 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 413: the FP32 scalar ALU model
+
+`Intel/Fp32AluModel.lean` separates the word-level `TlaAlu` from the FP32
+reading. `Fp32MulModel` carries a modeled multiply, an error budget and its
+applicability condition; `fp32MulModel` instantiates it with `fp32Mul` and
+the stage-412 signed half-ulp bound. `Fp32AluModel` extends the contract with
+`add` and `mad` error budgets. `tlaAluFloatStateStep?` executes float `mul`,
+`add` and `mad` through the model and keeps integer semantics for the other
+operations.
+
+`Intel/FmhaEpilogueFloat.lean` and `Intel/FmhaLseFloat.lean` apply the model
+to PC 1777 (normalization `mul`) and PC 1975 (LSE `mad`), carrying
+`M.mulErr`/`M.madErr` in the statements. The concrete FP32 add and FMA
+models still need to discharge the `add`/`mad` contracts.
+
+`Fp32AluModelSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3341 theorems, 1445 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 412: the signed FP32 value
 
 `Intel/Fp32SignedValue.lean` adds the signed rational reading of a normal
@@ -6070,4 +6089,5 @@ lake build Intel
 409. Stage 409: the 24-bit shift exponent fix.
 410. Stage 410: the FP32 value-level checks.
 411. Stage 411: the FP32 value error.
-412. Stage 412 (this PR): the signed FP32 value.
+412. Stage 412: the signed FP32 value.
+413. Stage 413 (this PR): the FP32 scalar ALU model.

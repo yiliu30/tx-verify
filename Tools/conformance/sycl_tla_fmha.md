@@ -222,6 +222,10 @@ half an ulp in `f32Value`.
 Stage 412 adds the signed reading `f32SignedValue`; the signed product is
 within the same half-ulp bound, and `-1.0 x 2.0` reads `-2`.
 
+Stage 413 adds the `Fp32AluModel` contract and a float ALU step. PC 1777
+(normalization `mul`) and PC 1975 (LSE `mad`) now have value laws carrying
+the model's `mulErr`/`madErr`; the concrete add/FMA models are still open.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
