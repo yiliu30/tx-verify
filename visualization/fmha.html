@@ -227,6 +227,7 @@
     <tr><td>Phase slabs at the word level: A elements are <code>pRepackDword</code> halves</td><td><code>dpasSlab_readA16_pRepack</code>, <code>pvPhaseWord_all</code></td></tr>
     <tr><td>Row-19 depth-2 words: two half-ups from the pre-block window (16 words)</td><td><code>row19_lo</code>, <code>row19_hi</code>, <code>row19_depth</code></td></tr>
     <tr><td>Rows 23/26/28 depth-2 words: 24 more two-half-up chains</td><td><code>row23_hi</code>, <code>row26_lo</code>, <code>row28_lo</code>, <code>rows2328_depth</code></td></tr>
+    <tr><td>Row-16 depth-2 words: two-move chain, second source word selects the value</td><td><code>row16_lo11</code>, <code>row16_hi15</code>, <code>row16_depth</code></td></tr>
     <tr><td>Audit reads every report: 2855 theorems, 1164 documented exceptions, 74 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>

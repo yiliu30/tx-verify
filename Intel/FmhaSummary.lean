@@ -53,6 +53,7 @@ public import Intel.TlaFmhaPvPhase
 public import Intel.TlaFmhaPvVState
 public import Intel.TlaFmhaPvWord
 public import Intel.TlaPRows2328
+public import Intel.TlaPRow16
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -950,6 +951,18 @@ def FmhaPvPhaseSummary : Prop :=
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
 
+/-- The row-16 double-add chains. -/
+def FmhaPRow16Summary : Prop :=
+  (∀ (rf : RegFile) (w : Nat), 8 ≤ w → w < 12 →
+    gWordAt (row16Final rf) (16 * 16 + w) =
+      ((rf 13 (2 * w - 15) + 0x8000) + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (w : Nat), 12 ≤ w → w < 16 →
+    gWordAt (row16Final rf) (16 * 16 + w) =
+      ((rf 17 (2 * w - 23) + 0x8000) + 0x8000) >>> 16)
+
+theorem fmha_prow16_summary : FmhaPRow16Summary :=
+  ⟨fun rf => row16_lo11 rf, fun rf => row16_hi15 rf⟩
+
 /-- The row-23, row-26 and row-28 double-add chains. -/
 def FmhaPRows2328Summary : Prop :=
   (∀ (rf : RegFile) (l : Nat), 8 ≤ l → l < 16 →
@@ -1007,7 +1020,7 @@ theorem fmha_prefill_summary :
     FmhaGlobalViewDivergeSummary ∧ FmhaLoopCountSummary ∧ FmhaPv98Summary ∧
     FmhaPvGroupSummary ∧ FmhaPvGroupsSummary ∧ FmhaPvB30Summary ∧
     FmhaPvMixedSummary ∧ FmhaPvPhaseSummary ∧ FmhaPvVStateSummary ∧
-    FmhaPvWordSummary ∧ FmhaPRows2328Summary :=
+    FmhaPvWordSummary ∧ FmhaPRows2328Summary ∧ FmhaPRow16Summary :=
   ⟨fmha_decode_summary, fmha_scalar_summary, fmha_phase_summary, fmha_qk_summary,
    fmha_convert_summary, fmha_exec_summary, fmha_pv_census_summary,
    fmha_schedule_summary, fmha_lse_summary, fmha_bf16_summary,
@@ -1030,7 +1043,7 @@ theorem fmha_prefill_summary :
    fmha_loopcount_summary, fmha_pv98_summary, fmha_pvgroup_summary,
    fmha_pvgroups_summary, fmha_pvb30_summary, fmha_pvmixed_summary,
    fmha_pvphase_summary, fmha_pvvstate_summary, fmha_pvword_summary,
-   fmha_prows2328_summary⟩
+   fmha_prows2328_summary, fmha_prow16_summary⟩
 
 
 end IntelGpu
