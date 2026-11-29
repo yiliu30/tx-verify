@@ -206,6 +206,9 @@ significand through the rounded product.
 The 3.0 x 0.5 binade-crossing and -1.0 x 2.0 sign cases pin the exponent
 and xor-sign paths.
 
+The 3.0 x 3.0 regression exposed and fixed the missing 24-bit-shift
+renormalization +1 in `fp32MulExp` (9.0 = exponent 130, fraction 2^20).
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

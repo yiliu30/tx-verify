@@ -880,6 +880,8 @@ KNOWN = {
     "IntelGpu.f32Sign_mul_negone_two": {"Classical.choice"},
     "IntelGpu.f32Exp_mul_negone_two": {"Classical.choice"},
     "IntelGpu.f32Frac_mul_negone_two": {"Classical.choice"},
+    "IntelGpu.f32Exp_mul_three_three": {"Classical.choice"},
+    "IntelGpu.f32Frac_mul_three_three": {"Classical.choice"},
     "IntelGpu.fp32_value_summary": {"Classical.choice"},
     # Stage 404: the consolidated FP32 multiply phase.
     "IntelGpu.fp32_model_summary": {"Classical.choice"},
@@ -4093,6 +4095,8 @@ THEOREMS = [
     ("Intel.Fp32Value", "IntelGpu.f32Sign_mul_negone_two"),
     ("Intel.Fp32Value", "IntelGpu.f32Exp_mul_negone_two"),
     ("Intel.Fp32Value", "IntelGpu.f32Frac_mul_negone_two"),
+    ("Intel.Fp32Value", "IntelGpu.f32Exp_mul_three_three"),
+    ("Intel.Fp32Value", "IntelGpu.f32Frac_mul_three_three"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_model_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
