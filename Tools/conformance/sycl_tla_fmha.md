@@ -133,6 +133,10 @@ The first eight muls write `r218+k = r74+k * r4+k`; composing them with the
 `r218:8` store shows the stored lane is the normalized accumulator element
 (`Intel/FmhaOStoreValue`).
 
+The same window law is generic over the base register:
+`Intel/FmhaOStoreAll` proves `storeWindow_readTileC` and
+`storeWindow_norm_value` for every `rBASE:8` store.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

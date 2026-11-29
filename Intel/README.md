@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 385: the generic output store window
+
+All 16 epilogue stores share one window law:
+
+* `laneReg_window`: the lane at `(row, col)` is `base + row`;
+* `laneElem_window`: the element is `col`;
+* `storeWindow_readTileC` and `storeWindow_norm_value` cover every
+  `rBASE:8` store, including the normalized value form.
+
+`FmhaOStoreAllSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3201 theorems, 1367 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 384: the normalized O value
 
 The first O store's dataflow is closed:
@@ -5660,4 +5674,5 @@ lake build Intel
 381. Stage 381: the final sum and reciprocal.
 382. Stage 382: the epilogue normalization.
 383. Stage 383: the epilogue O stores.
-384. Stage 384 (this PR): the normalized O value.
+384. Stage 384: the normalized O value.
+385. Stage 385 (this PR): the generic output store window.
