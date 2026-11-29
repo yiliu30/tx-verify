@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 377: running the zero-fill
+
+The straight-line prologue is now executed, not just censused:
+
+* `fmhaPrologueSlice` is PC 773-959 (187 statements, no jumps);
+* `runFmha?` fails if any dispatcher step is unclassified;
+* `fmhaPrologueAfter_some` shows every prologue instruction executes;
+* `fmhaZeroFill_run` checks all 128 accumulator registers `r74`-`r201`
+  in all 16 lanes are zero after the run.
+
+`FmhaZeroFillRunSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3141 theorems, 1316 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 376: the accumulator zero-fill census
 
 The mainloop prologue clears the accumulators with 16-lane zero moves:
@@ -5536,4 +5551,5 @@ lake build Intel
 373. Stage 373: the Q-tile early guard.
 374. Stage 374: the one-head launch path to the Q guard.
 375. Stage 375: the pre-loop guard.
-376. Stage 376 (this PR): the accumulator zero-fill census.
+376. Stage 376: the accumulator zero-fill census.
+377. Stage 377 (this PR): running the zero-fill.

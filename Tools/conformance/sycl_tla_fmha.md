@@ -100,7 +100,8 @@ non-empty. `Intel/FmhaPreLoop` proves the comparison and the taken jump.
 The loop prologue also clears the accumulator: 144 `mov (16|M0) rX.0 = 0`
 statements in PC 773-959 target `r4` and the full `r74`-`r201` fragment.
 `Intel/FmhaZeroFill` records the census and proves the 16-lane zero-move
-value law.
+value law. `Intel/FmhaZeroFillRun` runs the 187-statement straight-line
+prologue and checks all 128 accumulator registers are zero in every lane.
 
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
