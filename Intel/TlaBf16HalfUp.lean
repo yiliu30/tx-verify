@@ -27,6 +27,13 @@ def bf16RoundHalfUp (w : Word) : Bf16 := ((w + 0x8000) >>> 16).truncate 16
 def bf16RoundHalfUpWord (w : Word) : Word :=
   (bf16RoundHalfUp w).zeroExtend 32 <<< 16
 
+/-- Adding `0x8000` in 32 bits is addition followed by a 32-bit wrap. -/
+theorem add8000_toNat (x : Word) :
+    (x + 0x8000).toNat = (x.toNat + 32768) % 2 ^ 32 := by
+  rw [BitVec.toNat_add]
+  have h8000 : BitVec.toNat (0x8000 : Word) = 32768 := by decide
+  rw [h8000]
+
 /-- A tie rounds up, unlike RNE. -/
 theorem bf16RoundHalfUp_tie_up : bf16RoundHalfUp 0x3F808000 = 0x3F81 := by decide
 
@@ -48,8 +55,35 @@ theorem bf16RoundHalfUp_below_half : bf16RoundHalfUp 0x3F807FFF = 0x3F80 := by d
 theorem bf16RoundHalfUpWord_trunc_or_succ (w : Word) :
     bf16RoundHalfUpWord w = (w &&& 0xFFFF0000) ∨
       bf16RoundHalfUpWord w = (w &&& 0xFFFF0000) + 0x10000 := by
-  unfold bf16RoundHalfUpWord bf16RoundHalfUp
-  bv_decide
+  let h : Bf16 := (w >>> 16).truncate 16
+  have hw : bf16RoundHalfUpWord w = bf16ToWord (bf16RoundHalfUp w) := rfl
+  have hmask : (w &&& 0xFFFF0000) = bf16ToWord h := (bf16ToWord_high w).symm
+  have hsucc : (w &&& 0xFFFF0000) + 0x10000 = bf16ToWord (h + 1) := by
+    rw [hmask, bf16ToWord_succ]
+  rw [hw, hsucc, hmask]
+  apply Or.imp (fun h1 => congrArg bf16ToWord h1) (fun h1 => congrArg bf16ToWord h1)
+  have hX : (bf16RoundHalfUp w).toNat =
+      ((w.toNat + 32768) % 2 ^ 32 / 65536) % 65536 := by
+    unfold bf16RoundHalfUp
+    rw [BitVec.toNat_setWidth, BitVec.toNat_ushiftRight, add8000_toNat,
+      Nat.shiftRight_eq_div_pow]
+  have hh : h.toNat = w.toNat / 65536 % 65536 := by
+    show (((w >>> 16).truncate 16)).toNat = w.toNat / 65536 % 65536
+    rw [BitVec.toNat_setWidth, BitVec.toNat_ushiftRight, Nat.shiftRight_eq_div_pow]
+  have hh1 : (h + 1).toNat = (w.toNat / 65536 % 65536 + 1) % 65536 := by
+    rw [BitVec.toNat_add, hh]
+    have hone : BitVec.toNat (1 : Bf16) = 1 := by decide
+    rw [hone, Nat.mod_add_mod]
+  by_cases hc : ((w.toNat + 32768) % 2 ^ 32 / 65536) % 65536 =
+      w.toNat / 65536 % 65536
+  · left
+    apply BitVec.eq_of_toNat_eq
+    rw [hX, hh]
+    exact hc
+  · right
+    apply BitVec.eq_of_toNat_eq
+    rw [hX, hh1]
+    omega
 
 /-- The PC-1341 `add r38, r37, 0x8000:uw`. -/
 def add8000 : TlaAlu :=

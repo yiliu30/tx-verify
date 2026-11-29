@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 358: the FP32 half-ulp chain, kernel-checked
+
+The last native-certificate cluster is now kernel-checked:
+
+* `halfUpRoundBits_bits_bv` is proved from the `Nat` value lemmas
+  `fpSigBV_toNat`, `fpRSigBV_toNat`, `fpExp_toNat` and `fpRExp_toNat`;
+* `fp32Scaled_roundBits_eq`, `bf16RoundHalfUp_word_halfUlp` and
+  `add8000_high_bound` inherit the clean proof;
+* `bf16RoundHalfUpWord_trunc_or_succ` is proved through `bf16ToWord_high`,
+  `bf16ToWord_succ` and the 32-bit wrap of the `add 0x8000` step
+  (`add8000_toNat`).
+
+The audit now reports **0 native-certificate theorems** across all **3003**
+theorems. Documented `Classical.choice` exceptions rise from 1245 to **1249**
+because the new value lemmas use the core `Nat` `&&&`-to-`%` bridge.
+
 ## Stage 357: the RNE BF16 conversion, kernel-checked
 
 `Intel/TlaBf16Rne.lean` no longer uses `bv_decide` for the packed RNE
@@ -5176,4 +5192,5 @@ lake build Intel
 354. Stage 354: the surviving-payload NaN case, kernel-checked.
 355. Stage 355: the packed-half roundtrips, kernel-checked.
 356. Stage 356: the loop guard, packing and word views, kernel-checked.
-357. Stage 357 (this PR): the RNE BF16 conversion, kernel-checked.
+357. Stage 357: the RNE BF16 conversion, kernel-checked.
+358. Stage 358 (this PR): the FP32 half-ulp chain, kernel-checked.
