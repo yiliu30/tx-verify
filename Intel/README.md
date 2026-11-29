@@ -2846,6 +2846,24 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 366: the persistent launch-start remainder
+
+The persistent prefill K-loop start is now expressed as the remainder left
+after assigning whole local-K spans to earlier batch heads:
+
+* `fmhaNumComputedBlocks_eq_sub`: it equals
+  `wg * blocksPerWg - startBatchHead * localK`;
+* `fmhaNumComputedBlocks_lt`: it is inside the local K range;
+* `fmhaNumComputedBlocks_slice_bounds`: the first `fmhaKvSlice` from that
+  start is ordered, bounded and either finishes the batch head or exhausts
+  the budget.
+
+This is the source-level remainder shape of the dumped launch-id arithmetic.
+`fmha_persistent_scheduler_summary` includes it.
+
+Gates: `lake build Intel` 293 jobs; audit **3036 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 365: the persistent prefill scheduler path
 
 The upstream persistent prefill scheduler is now formalized:
@@ -5310,4 +5328,5 @@ lake build Intel
 362. Stage 362: the scheduler KV-tile count and loop bound.
 363. Stage 363: closed value coverage of the A window.
 364. Stage 364: the 256x256 scheduler instance.
-365. Stage 365 (this PR): the persistent prefill scheduler path.
+365. Stage 365: the persistent prefill scheduler path.
+366. Stage 366 (this PR): the persistent launch-start remainder.
