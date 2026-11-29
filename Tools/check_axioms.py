@@ -783,6 +783,12 @@ KNOWN = {
     "IntelGpu.parseLseLog": {"Classical.choice"},
     "IntelGpu.lseLog_value": {"Classical.choice"},
     "IntelGpu.fmha_lse_log_summary": {"Classical.choice"},
+    # Stage 387: the final LSE store.
+    "IntelGpu.parseLseStore": {"Classical.choice"},
+    "IntelGpu.laneReg_3": {"Classical.choice"},
+    "IntelGpu.laneElem_3": {"Classical.choice"},
+    "IntelGpu.store3_readTileC": {"Classical.choice"},
+    "IntelGpu.fmha_lse_store_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
     "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
     "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
@@ -3918,6 +3924,9 @@ THEOREMS = [
     ("Intel.FmhaLseLog", "IntelGpu.parseLseLog"),
     ("Intel.FmhaLseLog", "IntelGpu.lseLog_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_lse_log_summary"),
+    ("Intel.FmhaLseStore", "IntelGpu.parseLseStore"),
+    ("Intel.FmhaLseStore", "IntelGpu.store3_readTileC"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_lse_store_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_predicated"),

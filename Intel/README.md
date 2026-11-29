@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 387: the final LSE store
+
+The LSE output path ends at PC 2683:
+
+* `store.ugm.d32.a64 [r4:2], r3:1` is the final LSE store;
+* `store3_readTileC` shows the eight stored lanes are `r3` elements;
+* `lseStore` and `parseLseStore` pin the decoded form.
+
+`FmhaLseStoreSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3209 theorems, 1372 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 386: the LSE log value
 
 The LSE kernel's 16 `math.log` instructions are now anchored:
@@ -5689,4 +5702,5 @@ lake build Intel
 383. Stage 383: the epilogue O stores.
 384. Stage 384: the normalized O value.
 385. Stage 385: the generic output store window.
-386. Stage 386 (this PR): the LSE log value.
+386. Stage 386: the LSE log value.
+387. Stage 387 (this PR): the final LSE store.

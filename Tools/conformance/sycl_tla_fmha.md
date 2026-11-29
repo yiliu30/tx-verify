@@ -141,6 +141,9 @@ The LSE kernel's 16 `math.log` instructions start at PC 1946; PC 1946 is
 `math.log r2.4 = log(r2.2)`. `Intel/FmhaLseLog` proves the `MufuModel.logFun`
 value law and records the lookup.
 
+The final LSE store is PC 2683, `store.ugm.d32.a64 [r4:2], r3:1`.
+`Intel/FmhaLseStore` proves the eight-lane `r3` window value law.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
