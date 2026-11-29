@@ -93,6 +93,10 @@ PCs 24/26 write `r1.14 = ~blockY + gridY`, PCs 27/28 and the PC 31 `mov`
 preserve it, and PC 32 reaches `_0_024` (PC 41). `Intel/FmhaQBlock` proves
 this path and composes it with the Q guard.
 
+The pre-loop guard at PC 580/583/588 recomputes `seq_kv >> 5`, compares the
+zero-start counter with it, and jumps to `_0_032` (PC 773) when the loop is
+non-empty. `Intel/FmhaPreLoop` proves the comparison and the taken jump.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows
