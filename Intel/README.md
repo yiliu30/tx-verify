@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 392: the LSE log2 Horner chain
+
+The seven coefficient steps at PCs 1962-1968 are a Horner evaluation:
+
+* `fmhaHornerStep c` is `mad r2.1 = r1.c * r2.2 + r2.1`;
+* the chain parses with coefficients `r1.12`, `r1.13`, `r1.11`, `r1.10`,
+  `r1.7`, `r1.6` and `r1.5`;
+* `runHornerSteps_value` proves the fold and `lseHornerChain_value` applies
+  it to the actual coefficient list.
+
+Only the coefficients' numerical approximation remains outside the model.
+`FmhaLseHornerSummary` is wired into the consolidated summary and headline.
+
+Gates: `lake build Intel`; audit **3243 theorems, 1392 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 391: the LSE software log2 anchors
 
 Positive finite inputs take the software log2 path (PCs 1948-1972):
@@ -5764,4 +5780,5 @@ lake build Intel
 388. Stage 388: the LSE input reciprocal.
 389. Stage 389: the LSE combination and first store.
 390. Stage 390: consolidated stage 371-389 coverage.
-391. Stage 391 (this PR): the LSE software log2 anchors.
+391. Stage 391: the LSE software log2 anchors.
+392. Stage 392 (this PR): the LSE log2 Horner chain.
