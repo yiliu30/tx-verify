@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 416: the softmax denominator add
+
+`Intel/FmhaSumFloat.lean` executes PC 1773 (`add r4 = r7 + r4`) through
+`tlaAluFloatStateStep? fp32AluModel`. `fmhaSumFinal_float_value` gives the
+per-lane destination value within the concrete `f32AddNormal` half-ulp
+budget under `f32AddOk`. `FmhaSumFloatSummary` is wired into
+`Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3422 theorems, 1488 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 415: finite-normal FP32 FMA and the concrete ALU model
 
 `Intel/Fp32Fma.lean` models `a * b + c` at the common scale `2^300`:
@@ -6135,4 +6146,5 @@ lake build Intel
 412. Stage 412: the signed FP32 value.
 413. Stage 413: the FP32 scalar ALU model.
 414. Stage 414: finite-normal FP32 addition.
-415. Stage 415 (this PR): finite-normal FP32 FMA and the concrete ALU model.
+415. Stage 415: finite-normal FP32 FMA and the concrete ALU model.
+416. Stage 416 (this PR): the softmax denominator add.

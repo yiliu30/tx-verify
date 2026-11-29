@@ -234,6 +234,9 @@ Stage 415 adds finite-normal FP32 FMA (`fmaResultWord`, `fmaResult_halfUlp`)
 and instantiates the concrete `fp32AluModel` with `fp32Mul`, `f32AddNormal`
 and `fmaResultWord`. PC 1777 and PC 1975 now have concrete half-ulp budgets.
 
+Stage 416 puts the PC 1773 softmax denominator add under the same concrete
+model with the `f32AddNormal` half-ulp budget.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

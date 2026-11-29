@@ -310,7 +310,8 @@
     <tr><td>Finite-normal FP32 add: exact <code>2^-300</code> alignment, <code>Nat.log2</code> binade, one <code>roundEvenNat</code>, signed half-ulp bound</td><td><code>f32AddNormal_scaled300</code>, <code>f32AddNormal_halfUlp</code></td></tr>
     <tr><td>Finite-normal FP32 FMA: exact product+addend at <code>2^300</code>, one <code>roundEvenNat</code>, encoded normal result, half-ulp bound</td><td><code>fmaScaledInt_value</code>, <code>fmaResult_halfUlp</code></td></tr>
     <tr><td>Concrete FP32 scalar ALU model: mul/add/FMA with proved budgets; PC 1777 and PC 1975 concrete value laws</td><td><code>fp32AluModel</code>, <code>fmhaNormMul_value_concrete</code>, <code>lseMad_value_concrete</code></td></tr>
-    <tr><td>Audit reads every report: 3420 theorems, 1486 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Softmax denominator add (PC 1773) under the concrete FP32 model with <code>f32AddNormal</code> half-ulp budget</td><td><code>fmhaSumFinal_float_value</code>, <code>fmha_sum_float_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3422 theorems, 1488 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
