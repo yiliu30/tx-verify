@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 402: the FP32 multiply result composition
+
+The product's sign, carry and final significand are composed:
+
+* `fpMulSign` is the xor of the operand signs;
+* `fpMulCarry` is one when the rounded significand reaches `2^24`;
+* `fpMulSigFinal` renormalizes on a carry, and its range and fraction fit
+  the encoder (`[2^23, 2^24)` and `frac < 2^23`).
+
+`Fp32MulResultSummary` is wired into the consolidated summary and headline.
+Gates: `lake build Intel`; audit **3273 theorems, 1402 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 401: the FP32 encoder roundtrip
 
 The normal encoder is complete:
@@ -5914,4 +5927,5 @@ lake build Intel
 398. Stage 398: the FP32 rounded multiply core.
 399. Stage 399: the FP32 significand range.
 400. Stage 400: the FP32 normal encoder.
-401. Stage 401 (this PR): the FP32 encoder roundtrip.
+401. Stage 401: the FP32 encoder roundtrip.
+402. Stage 402 (this PR): the FP32 multiply result composition.

@@ -183,6 +183,9 @@ fraction fields and proves the `toNat` formula and fraction roundtrip.
 The encoder roundtrip is complete: sign (`f32Sign_encodeF32Normal`),
 exponent (`f32Exp_encodeF32Normal`) and fraction all match.
 
+`Intel/Fp32MulResult` composes the product sign (xor), the binade carry and
+the renormalized final significand for the encoder.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
