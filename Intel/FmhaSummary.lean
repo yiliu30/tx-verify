@@ -19,6 +19,7 @@ public import Intel.FmhaCfg
 public import Intel.FmhaScheduler
 public import Intel.FmhaSchedulerLoop
 public import Intel.FmhaLaunchEntry
+public import Intel.FmhaEntryBranch
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -498,6 +499,21 @@ theorem fmha_launch_entry_summary : FmhaLaunchEntrySummary :=
     fmhaCacheTileCount_samples.2.2.1, fmhaCacheTileCount_samples.2.2.2,
     fmhaIndividualInputs_entry, fmhaIndividualLoopBridge_zeroCache,
     parseFmhaCacheRound, parseFmhaCacheShift, parseFmhaEntrySel, parseFmhaEntryDelta⟩
+
+/-- The zero cache-relative start takes the `_0_030` branch. -/
+def FmhaStartBranchSummary : Prop :=
+  (fmhaParsedAt 496).bind parseTlaCmpInstr = some fmhaStartCmp ∧
+  (fmhaParsedAt 503).bind parseTlaJmpInstr = some fmhaStartJmp ∧
+  fmhaLabelPc "_0_030" = some 577 ∧
+  fmhaLabelPc "_0_031" = some 504 ∧
+  (∀ (st st' : TlaState) (seqKv seqKvCache : Nat),
+    FmhaIndividualLoopBridge st seqKv seqKvCache →
+    TlaCmp.step st fmhaStartCmp = st' →
+      (parseTlaCond fmhaStartJmp.predicate).taken st' = true)
+
+theorem fmha_start_branch_summary : FmhaStartBranchSummary :=
+  ⟨parseFmhaStartCmp, parseFmhaStartJmp, fmhaStartJmp_target, fmhaSkippedBlock,
+    fmhaStartBranch⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1458,7 +1474,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1488,7 +1504,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
