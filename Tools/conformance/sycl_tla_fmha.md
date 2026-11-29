@@ -200,6 +200,9 @@ and rounded product monomials, the base for the value-level error bound.
 `fpMulRoundNat_error` gives the integer half-ulp bound, and the concrete
 1.0 x 2.0 checks pin the encoded exponent, fraction and sign.
 
+The 1.5 x 2.0 case (`f32OneHalf`) pins the fraction, exponent and
+significand through the rounded product.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
