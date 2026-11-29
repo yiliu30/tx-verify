@@ -154,6 +154,9 @@ Positive finite inputs take the software log2 path (PC 1948-1972):
 mantissa `and 0x7FFFFF` (PC 1955), exponent `asr 23` (PC 1957), and the
 final polynomial `mad` (PC 1972). `Intel/FmhaLseLogPoly` anchors all three.
 
+The coefficient steps at PCs 1962-1968 fold to a Horner polynomial with the
+coefficients in `r1.12`-`r1.5`; `Intel/FmhaLseHorner` proves the fold.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
