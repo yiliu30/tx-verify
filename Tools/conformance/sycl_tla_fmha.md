@@ -26,6 +26,26 @@ runner is the pinned harness until that is fixed upstream.
 
 ## Relation to the Lean model
 
+### B70 dump identity
+
+The imported assembly hash was reproduced on the B70 host:
+
+- sha256: `f8e2995a0b7379c3d283dae912beeee5344ec783e7462e7b7dbd69f5fae686db`;
+- `instCount 1946`, platform `XE2`, `numGRF=256`, `numAcc=8`, `numSWSB=32`;
+- kernel metadata: `FMHAProblemShape<false>` (non-varlen),
+  `XeFHMAIndividualTileScheduler<false,false>` (Individual scheduler);
+- compiler git hash `fc5261be1d4354bbea1715cef13e301bd9cb7d76`;
+- options include `-emitCrossThreadOffR0Reloc`, `-TotalGRFNum 256`,
+  `-GRFBumpUpNumber 2`, `-enableHalfLSC`, `-partialInt64`.
+
+The dump declares `%group_id_x` at `r0.1`, `%group_id_y` at `r0.6` and
+`%group_id_z` at `r0.7`; the `(16|M0) mov r6.0 r0.0` copy exposes those
+values through `r6.*`. This identifies the dumped scheduler as the
+Individual path, not the persistent path.
+
+`Intel/FmhaIndividualLaunchBridge` records the matching zero-start launch
+contract (`blk_k0 = 0`) and its loop consequences.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

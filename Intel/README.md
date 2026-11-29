@@ -2846,6 +2846,26 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 368: B70 dump identity and the Individual zero-start bridge
+
+The imported dump hash was reproduced on the B70 host:
+
+* sha256 `f8e2995a...ae686db`, `instCount 1946`, platform XE2;
+* `numGRF=256`, `numAcc=8`, `numSWSB=32`, compiler git hash
+  `fc5261be...7d76`;
+* the kernel name carries `FMHAProblemShape<false>` and
+  `XeFHMAIndividualTileScheduler<false,false>`.
+
+The dump's declared `%group_id_x/y/z` at `r0.1/r0.6/r0.7` are copied into
+`r6.*`, identifying the Individual scheduler path. `FmhaIndividualLaunchBridge`
+now records the matching zero-start contract (`blk_k0 = 0`) and proves the
+counter zero, local-K bound, KV-tile count and first-slice bounds.
+
+`fmha_individual_launchbridge_summary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel` 294 jobs; audit **3047 theorems, 1249 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 367: the explicit launch bridge
 
 `Intel/FmhaLaunchBridge.lean` isolates the remaining assembly-to-scheduler
@@ -5349,4 +5369,5 @@ lake build Intel
 364. Stage 364: the 256x256 scheduler instance.
 365. Stage 365: the persistent prefill scheduler path.
 366. Stage 366: the persistent launch-start remainder.
-367. Stage 367 (this PR): the explicit launch bridge.
+367. Stage 367: the explicit launch bridge.
+368. Stage 368 (this PR): B70 dump identity and the Individual zero-start bridge.
