@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 409: the 24-bit shift exponent fix
+
+The 3.0 x 3.0 check exposed a model bug: `fp32MulExp` added only the
+rounding carry, but a 48-bit product (shift 24) also needs the
+renormalization +1. Without it 3.0 x 3.0 decoded as 4.5 (exponent 129).
+The exponent is now
+`ea + eb - 127 + (shift = 24) + carry`; the 3.0 x 3.0 regression yields
+exponent 130 and fraction `2^20` (9.0 = 1.125 * 2^3).
+
+`Fp32ValueSummary` carries the regression. Gates: `lake build Intel`;
+audit **3294 theorems, 1408 documented exceptions, 0 native-certificate
+theorems**.
+
 ## Stage 408: binade and sign checks
 
 Two more concrete products validate the exponent and sign paths:
@@ -6004,4 +6017,5 @@ lake build Intel
 405. Stage 405: the FP32 value domain.
 406. Stage 406: the FP32 half-ulp bound and concrete tests.
 407. Stage 407: the 1.5 x 2.0 rounding check.
-408. Stage 408 (this PR): binade and sign checks.
+408. Stage 408: binade and sign checks.
+409. Stage 409 (this PR): the 24-bit shift exponent fix.

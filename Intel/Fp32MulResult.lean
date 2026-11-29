@@ -50,9 +50,13 @@ theorem fpMulSigFinal_frac_lt (p : Nat) (h1 : 2 ^ 46 ≤ p) (h2 : p < 2 ^ 48) :
   have h := fpMulSigFinal_range p h1 h2
   omega
 
-/-- The product's biased exponent with the binade carry. -/
+/-- The product's biased exponent: the operand exponents minus the bias,
+plus one when the 24-bit shift renormalizes and one more on the rounding
+carry. -/
 def fp32MulExp (a b : Word) : Nat :=
-  f32Exp a + f32Exp b - 127 + fpMulCarry (fpMulSig a b)
+  f32Exp a + f32Exp b - 127 +
+    (if fpMulShift (fpMulSig a b) = 24 then 1 else 0) +
+    fpMulCarry (fpMulSig a b)
 
 /-- The FP32 product of two normal values, rounded to nearest-even. -/
 def fp32Mul (a b : Word) : Word :=

@@ -132,7 +132,18 @@ set_option maxRecDepth 1000000 in
 theorem f32Frac_mul_negone_two : f32Frac (fp32Mul f32NegOne f32Two) = 0 := by
   decide
 
+set_option maxRecDepth 1000000 in
+/-- 3.0 x 3.0 exercises the 24-bit shift: biased exponent 130. -/
+theorem f32Exp_mul_three_three : f32Exp (fp32Mul f32Three f32Three) = 130 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- 3.0 x 3.0 has fraction `2^20` (9.0 = 1.125 * 2^3). -/
+theorem f32Frac_mul_three_three : f32Frac (fp32Mul f32Three f32Three) = 2 ^ 20 := by
+  decide
+
 end IntelGpu
+
 
 
 
