@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 394: scalar float ALU scope correction
+
+The recent epilogue and LSE stages use `TlaAlu` `.mul`/`.mad` value laws.
+`TlaAlu` is the word-level algebraic model: it multiplies the 32-bit words
+as integers, so those laws verify register/dataflow structure, not the
+hardware `:f` FP32 rounding. The limitation is now stated in the module
+docs of `FmhaEpilogueNorm`, `FmhaLseMad`, `FmhaLseHorner` and
+`FmhaLseLog2Model`; `LseLog2Model.Spec` is likewise word-level, with the
+measured LSE budget as end-to-end evidence.
+
+An FP32 mul/add/mad rounding model is the prerequisite for upgrading those
+value laws to float semantics. No Lean declarations change in this stage.
+
 ## Stage 393: the software log2 contract boundary
 
 The software log2 polynomial's numerical accuracy is now an explicit
@@ -5801,4 +5814,5 @@ lake build Intel
 390. Stage 390: consolidated stage 371-389 coverage.
 391. Stage 391: the LSE software log2 anchors.
 392. Stage 392: the LSE log2 Horner chain.
-393. Stage 393 (this PR): the software log2 contract boundary.
+393. Stage 393: the software log2 contract boundary.
+394. Stage 394 (this PR): scalar float ALU scope correction.

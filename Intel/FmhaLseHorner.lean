@@ -12,6 +12,8 @@ PCs 1962-1968 evaluate a Horner polynomial in `r2.2` with the coefficient
 registers `r1.12`, `r1.13`, `r1.11`, `r1.10`, `r1.7`, `r1.6` and `r1.5`.
 This module proves the fold: the running accumulator is the Horner value of
 the coefficient list.
+The Horner fold is the word-level algebraic model of the `:f` mads; FP32
+rounding is not modeled here.
 -/
 
 namespace IntelGpu

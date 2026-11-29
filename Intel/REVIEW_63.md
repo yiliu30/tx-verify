@@ -417,6 +417,7 @@ from `Classical.choose` in the racing-store model.
 | 391 | #397 | the LSE software log2 anchors |
 | 392 | #398 | the LSE log2 Horner chain |
 | 393 | #399 | the software log2 contract boundary |
+| 394 | #400 | scalar float ALU scope correction |
 
-The stack is intentionally one PR per stage (#64-#399), as requested. The
+The stack is intentionally one PR per stage (#64-#400), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

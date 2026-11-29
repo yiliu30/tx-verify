@@ -12,6 +12,8 @@ public import Intel.TlaPlain
 PC 1975 combines the log result with the running max:
 `mad r2.1 = r7.0 * r2.4 + r1.2`. PC 1977 moves it to `r5`, and PC 1979
 stores `r5:1`. The stored lane is the combined LSE value.
+The `mad` value law is the word-level algebraic model; the hardware `:f`
+multiply-add's FP32 rounding is not modeled here.
 -/
 
 namespace IntelGpu

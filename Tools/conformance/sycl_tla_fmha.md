@@ -161,6 +161,10 @@ The polynomial's numerical accuracy is an explicit `LseLog2Model` contract
 (mirroring `MufuModel`) on the bit-level result over `[1, 2)`; the measured
 LSE budget is the current evidence for the instantiated error.
 
+The scalar `.mul`/`.mad` value laws above use the `TlaAlu` word-level model;
+the hardware `:f` FP32 rounding is not modeled. An FP32 mul/add/mad rounding
+model is the prerequisite for upgrading those laws to float semantics.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
