@@ -226,7 +226,8 @@
     <tr><td>Under the V load all sixteen groups are one repacked slab + one constant-128 slab</td><td><code>pvGroupV_two</code>, <code>pvGroupsV_all</code>, <code>pvPhaseV_all</code></td></tr>
     <tr><td>Phase slabs at the word level: A elements are <code>pRepackDword</code> halves</td><td><code>dpasSlab_readA16_pRepack</code>, <code>pvPhaseWord_all</code></td></tr>
     <tr><td>Row-19 depth-2 words: two half-ups from the pre-block window (16 words)</td><td><code>row19_lo</code>, <code>row19_hi</code>, <code>row19_depth</code></td></tr>
-    <tr><td>Audit reads every report: 2844 theorems, 1156 documented exceptions, 106 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Audit reads every report: 2855 theorems, 1164 documented exceptions, 74 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>

@@ -3,6 +3,7 @@ module
 
 public import Intel.TlaMovExec
 public import Intel.TlaWordView
+public import Intel.TlaWordBits
 
 @[expose] public section
 
@@ -118,7 +119,9 @@ def gWordAt (rf : RegFile) (g : Nat) : Word :=
 theorem gWordAt_land (rf : RegFile) (g : Nat) :
     gWordAt rf g &&& 0xFFFF = gWordAt rf g := by
   unfold gWordAt wordAt
-  split <;> bv_decide
+  split
+  · rw [BitVec.and_assoc, BitVec.and_self]
+  · exact ushr16_land _
 
 /-- Execute one word move on the register file: destination dwords `0..15`
 of the window starting at `m.dst` are the packed pairs of source words. -/
@@ -154,14 +157,23 @@ theorem gWordAt_pMoveReg_dst (rf : RegFile) (m : PWordMove) (l : Nat)
     rw [show m.src * 16 + 1 + 2 * l = m.src * 16 + (2 * l + 1) by omega]
     have hA : gWordAt rf (m.src * 16 + (2 * l + 1)) &&& 0xFFFF =
         gWordAt rf (m.src * 16 + (2 * l + 1)) := gWordAt_land _ _
-    bv_decide
+    have hA' : gWordAt rf (m.src * 16 + (2 * l + 1)) &&& (BitVec.allOnes 32 >>> 16)
+        = gWordAt rf (m.src * 16 + (2 * l + 1)) := by
+      simpa only [mask16_ofNat, mask16_natCast, mask16_ofNatLit] using hA
+    simp only [mask16_ofNat, mask16_natCast, mask16_ofNatLit]
+    rw [BitVec.and_or_distrib_right, BitVec.and_assoc, BitVec.and_self,
+      shift16_and16_ones, BitVec.or_zero, hA']
   · have hl2 : l % 16 % 2 = 1 := by omega
     simp [hl2]
     rw [show m.src * 16 + 4 * (l / 2) + 3 = m.src * 16 + (2 * l + 1) by omega]
     rw [show m.src * 16 + 1 + 2 * l = m.src * 16 + (2 * l + 1) by omega]
     have hA : gWordAt rf (m.src * 16 + (2 * l + 1)) &&& 0xFFFF =
         gWordAt rf (m.src * 16 + (2 * l + 1)) := gWordAt_land _ _
-    bv_decide
+    have hA' : gWordAt rf (m.src * 16 + (2 * l + 1)) &&& (BitVec.allOnes 32 >>> 16)
+        = gWordAt rf (m.src * 16 + (2 * l + 1)) := by
+      simpa only [mask16_ofNat, mask16_natCast, mask16_ofNatLit] using hA
+    simp only [mask16_ofNat, mask16_natCast, mask16_ofNatLit]
+    rw [or_shift_ushr16_ones, hA']
 
 /-- Every word outside the destination window is unchanged. -/
 theorem gWordAt_pMoveReg_frame (rf : RegFile) (m : PWordMove) (g : Nat)

@@ -2846,6 +2846,27 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 332: kernel-checked word-bit algebra
+
+`Intel/TlaWordBits.lean` replaces the `bv_decide` steps of the word-move
+and P-dword layer with kernel-checked bit-vector proofs. The identities are
+`ushr16_land`, `and16_ushr16`, `shift16_and16`, `or_shift_ushr16`,
+`and_or_shift_land16`, `mask16_getLsbD`, plus the three numeral forms of the
+16-bit mask (`0xFFFF`, `(65535 : Nat) : Word`, `BitVec.ofNat 32 65535`),
+which are syntactically distinct even though they are equal.
+
+`gWordAt_land`, `gWordAt_pMoveReg_dst`, `packBf16Words_lo`,
+`packBf16Words_hi` and `dword_ext` now carry no native-certificate axioms,
+and every consumer — the P repack, the P value chains, the row-19 words and
+the phase summaries — inherits the clean footprint. The row-19 word
+theorems are now in the headline audit list as well (stage 330 kept them
+out while they carried native certificates). Native-certificate
+theorems drop from 106 to 74. What remains is concentrated in the bf16 and
+half-ulp bit lemmas (`FmhaHalfUlp*`, `Bf16Pack`, `Bf16Decode`,
+`TlaBf16Rne`, `TlaBf16HalfUp`), the loop modules (`LoopP3/P6`,
+`LoopKernelExit`, `LoopMultiIteration`), `DwordView`, `LoopPack` and
+`TlaWordView.wordAt_setWord_same`.
+
 ## Stage 331: the audit reads every report
 
 `Tools/check_axioms.py` no longer misses theorems with long axiom lists. The
@@ -4700,4 +4721,5 @@ lake build Intel
 328. Stage 328: the PV phase under the V load.
 329. Stage 329: the PV phase at the word level.
 330. Stage 330: the row-19 double-add chains.
-331. Stage 331 (this PR): the audit reads every report.
+331. Stage 331: the audit reads every report.
+332. Stage 332 (this PR): kernel-checked word-bit algebra.
