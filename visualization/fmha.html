@@ -224,6 +224,7 @@
     <tr><td>Eight mixed groups: one repacked slab + one constant-128 slab</td><td><code>pvMixedTwo_sum</code>, <code>pvMixedAll_sum</code></td></tr>
     <tr><td>Whole PV phase: each accumulator is its initial block plus its own group's slabs</td><td><code>pvPhase_sum</code>, <code>readTileC_physRun_filter</code></td></tr>
     <tr><td>Under the V load all sixteen groups are one repacked slab + one constant-128 slab</td><td><code>pvGroupV_two</code>, <code>pvGroupsV_all</code>, <code>pvPhaseV_all</code></td></tr>
+    <tr><td>Phase slabs at the word level: A elements are <code>pRepackDword</code> halves</td><td><code>dpasSlab_readA16_pRepack</code>, <code>pvPhaseWord_all</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
     <tr><td>Loop tail: exit iff `r1.10 &ge; r2.2`, else back edge</td><td><code>fmhaLoopExit_iff</code>, <code>fmhaBackJmp_taken</code></td></tr>
