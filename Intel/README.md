@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 397: the FP32 multiply significand
+
+The multiply base of the FP32 ALU plan:
+
+* `f32Sig x = 2^23 + frac` lies in `[2^23, 2^24)`;
+* the exact product `f32Sig a * f32Sig b` lies in `[2^46, 2^48)`;
+* `fpMulShift` picks 23 or 24 so the shifted product lies in
+  `[2^23, 2^25)`, ready for round-to-nearest-even.
+
+`Fp32MulBaseSummary` is wired into the consolidated summary and headline.
+
+Gates: `lake build Intel`; audit **3257 theorems, 1398 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 396: the FP32 decode classes
 
 First step of the FP32 ALU plan:
@@ -5840,4 +5854,5 @@ lake build Intel
 393. Stage 393: the software log2 contract boundary.
 394. Stage 394: scalar float ALU scope correction.
 395. Stage 395: the FP32 scalar ALU plan.
-396. Stage 396 (this PR): the FP32 decode classes.
+396. Stage 396: the FP32 decode classes.
+397. Stage 397 (this PR): the FP32 multiply significand.
