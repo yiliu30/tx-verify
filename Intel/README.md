@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 380: the row max and running max
+
+The softmax max chain is now verified:
+
+* the first reduction stage has 16 `sel (ge)` pair maxima over `r66`-`r73`
+  and `r42`-`r57`, writing `r26`-`r41`;
+* PC 1266: `(W) sel (ge)f0.0 acc0.0 = max(r7, r4)` (the row max);
+* PC 1268: `sel (ge)f0.0 r4.0 = max(r251, acc0)` (the running max).
+
+The fused `ge` select is the maximum; both branches and the two writes are
+proved. `FmhaRowMaxSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3176 theorems, 1350 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 379: the mask broadcast
 
 PCs 1171-1202 apply the masked score to the 32 score registers:
@@ -5584,4 +5599,5 @@ lake build Intel
 376. Stage 376: the accumulator zero-fill census.
 377. Stage 377: running the zero-fill.
 378. Stage 378: the masked-score select.
-379. Stage 379 (this PR): the mask broadcast.
+379. Stage 379: the mask broadcast.
+380. Stage 380 (this PR): the row max and running max.
