@@ -70,12 +70,13 @@ theorem fmhaCounterBound_first (st st1 st2 : TlaState)
     exact hv
   rw [hv2, hv1, hfr]
 
-/-- The final pre-loop write to the counter: `r1.10 = r3.0 << 1`. -/
+/-- PC 100: `r1.10 = r3.0 << 1` is the 2-byte LSC block-descriptor width
+(`head_size_qk * 2`), not the loop counter. -/
 def fmhaCounterFinal : TlaAlu :=
   ⟨.shl, ⟨1, 0, true⟩, .r ⟨1, 0, 10, 1, 1, 1⟩,
     .reg ⟨3, 0, 0, 0, 1, 0⟩, .imm 1 .w16, none⟩
 
-/-- The final pre-loop write to the bound: `r1.14 = r2.6 + r2.7`. -/
+/-- PC 156: the final pre-loop write to the bound: `r1.14 = r2.6 + r2.7. -/
 def fmhaBoundFinal : TlaAlu :=
   ⟨.add, ⟨1, 0, true⟩, .r ⟨1, 0, 14, 1, 1, 1⟩,
     .reg ⟨2, 0, 6, 0, 1, 0⟩, .reg ⟨2, 0, 7, 0, 1, 0⟩, none⟩

@@ -8,11 +8,15 @@ public import Intel.TlaCmpCond
 /-!
 # The `sel` instruction
 
-The FMHA prefill kernel uses `sel` to pick between two values under a flag:
+The FMHA prefill kernel uses `sel` in three spellings. A condition such as
+`(ge)f0.0` is a fused compare-select: the hardware compares the two sources
+and writes the named flag, so the flag is an output. An outer predicate such
+as `(f3.1)` reads a stored flag. The dump's VISA IR confirms the fused form
+(`smax` for `sel (ge)`, `smin` for `sel (lt)`).
 
-* `(W) sel (1|M0) (ge)f0.0 r1.10<1>:d r1.12<0;1,0>:d 0:w`,
-* `sel (16|M0) (lt)f0.0 r66.0<1>:f r66.0<1;1,0>:f acc0.0<1;1,0>:f`,
-* `(f3.1) sel (16|M0) acc0.0<1>:f r2.2<0;1,0>:f 0xFF800000:f`.
+* `(W) sel (1|M0) (ge)f0.0 r1.10<1>:d r1.12<0;1,0>:d 0:w` (`smax`),
+* `sel (16|M0) (lt)f0.0 r66.0<1>:f r66.0<1;1,0>:f acc0.0<1;1,0>:f` (`smin`),
+* `(f3.1) sel (16|M0) acc0.0<1>:f r2.2<0;1,0>:f 0xFF800000:f` (outer flag).
 
 The destination may be a GRF region or an `acc`/`a`/`cr`/`f` bank element,
 and a source may be an accumulator-bank element (`acc0.0`), which the plain
@@ -65,26 +69,48 @@ def parseTlaSelInstr : TlaInstr → Option TlaSel
       else none
   | _ => none
 
-/-- The flag a `sel` tests: the `(op)fN.M` condition, or the outer
-predicate `(fN.M)`. -/
+/-- The fused comparison predicate of a `sel (cond)fN.M` form. The hardware
+compares the two sources directly; the flag named in the condition is an
+output, not a stored input. -/
+def TlaSel.fusedCmp? (s : TlaSel) : Option String :=
+  (parseCmpFlag s.cond).map (fun (p, _, _) => p)
+
+/-- The outer predicate flag of a `(fN.M) sel` form. Conditional forms with a
+fused comparison carry no outer flag. -/
 def TlaSel.flag? (s : TlaSel) : Option (Nat × Nat) :=
-  match parseCmpFlag s.cond with
-  | some (_, n, m) => some (n, m)
-  | none =>
-      match numRuns s.predOp with
-      | [n, m] => some (n, m)
-      | _ => none
+  match s.cond, numRuns s.predOp with
+  | "", [n, m] => some (n, m)
+  | _, _ => none
 
 /-- Read a `sel` source at a lane. -/
 def readSelSrc (st : TlaState) : TlaSelSrc → Nat → Word
   | .src s => readTlaSrcState st s
   | .acc n sub => fun _ => st.acc n sub
 
-/-- The selected value at a lane. -/
+/-- The integer comparison of a fused `sel` condition. The `:d` sources are
+signed dwords. -/
+def tlaSelCmpHolds (p : String) (a b : Word) : Bool :=
+  match p with
+  | "eq" => decide (a = b)
+  | "ne" => decide (a ≠ b)
+  | "lt" => decide (a.toInt < b.toInt)
+  | "le" => decide (a.toInt ≤ b.toInt)
+  | "gt" => decide (b.toInt < a.toInt)
+  | "ge" => decide (b.toInt ≤ a.toInt)
+  | _ => false
+
+/-- The selected value at a lane. A fused comparison selects the first source
+when it compares true, otherwise the second; an outer predicate reads its
+stored flag. -/
 def TlaSel.value (st : TlaState) (s : TlaSel) (i : Nat) : Word :=
-  match s.flag? with
-  | some (n, m) => if st.flags n m = 0 then readSelSrc st s.src2 i else readSelSrc st s.src1 i
-  | none => readSelSrc st s.src1 i
+  let a := readSelSrc st s.src1 i
+  let b := readSelSrc st s.src2 i
+  match s.fusedCmp? with
+  | some p => if tlaSelCmpHolds p a b then a else b
+  | none =>
+      match s.flag? with
+      | some (n, m) => if st.flags n m = 0 then b else a
+      | none => a
 
 /-- Execute a `sel` on the multi-bank state. -/
 def TlaSel.step (st : TlaState) (s : TlaSel) : TlaState :=
@@ -117,10 +143,11 @@ theorem parseTlaSel_outer :
       some ⟨"(f3.1)", ⟨16, 0, true⟩, "", .acc 0 0,
         .src (.reg ⟨2, 0, 2, 0, 1, 0⟩), .src (.imm 4286578688 .d32)⟩ := by decide
 
-theorem parseTlaSel_plain_flag :
+theorem parseTlaSel_plain_fused :
     (parseTlaSelInstr (.plain "sel"
-      ["(16|M0)", "(lt)f0.0", "r66.0<1>:f", "r66.0<1;1,0>:f", "acc0.0<1;1,0>:f", "{Compacted}"])).bind
-      (fun s => s.flag?) = some (0, 0) := by decide
+      ["(16|M0)", "(lt)f0.0", "r66.0<1>:f", "r66.0<1;1,0>:f",
+       "acc0.0<1;1,0>:f", "{Compacted}"])).bind
+      (fun s => s.fusedCmp?) = some "lt" := by decide
 
 theorem parseTlaSel_outer_flag :
     (parseTlaSelInstr (.predicated "(f3.1) sel"
@@ -129,19 +156,28 @@ theorem parseTlaSel_outer_flag :
 
 /-- A true flag selects the first source. -/
 theorem tlaSelStep_true (st : TlaState) (s : TlaSel) (n m : Nat)
-    (hf : s.flag? = some (n, m)) (h : st.flags n m ≠ 0) (i : Nat) :
+    (hc : s.fusedCmp? = none) (hf : s.flag? = some (n, m))
+    (h : st.flags n m ≠ 0) (i : Nat) :
     s.value st i = readSelSrc st s.src1 i := by
   unfold TlaSel.value
-  rw [hf]
-  exact ite_eq_right h
+  rw [hc]
+  simp only [hf, if_neg h]
 
 /-- A clear flag selects the second source. -/
 theorem tlaSelStep_false (st : TlaState) (s : TlaSel) (n m : Nat)
-    (hf : s.flag? = some (n, m)) (h : st.flags n m = 0) (i : Nat) :
+    (hc : s.fusedCmp? = none) (hf : s.flag? = some (n, m))
+    (h : st.flags n m = 0) (i : Nat) :
     s.value st i = readSelSrc st s.src2 i := by
   unfold TlaSel.value
-  rw [hf]
-  exact ite_eq_left h
+  rw [hc]
+  simp only [hf, if_pos h]
+
+/-- A true `ge` comparison selects the first source. -/
+theorem tlaSelStep_fused_ge (st : TlaState) (s : TlaSel) (i : Nat)
+    (hc : s.fusedCmp? = some "ge")
+    (h : (readSelSrc st s.src1 i).toInt ≥ (readSelSrc st s.src2 i).toInt) :
+    s.value st i = readSelSrc st s.src1 i := by
+  simp [TlaSel.value, hc, tlaSelCmpHolds, h]
 
 /-- A `sel` to a GRF frames other registers. -/
 theorem tlaSelStep_frame (st : TlaState) (s : TlaSel) (g : Grf)

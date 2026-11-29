@@ -46,6 +46,35 @@ Individual path, not the persistent path.
 `Intel/FmhaIndividualLaunchBridge` records the matching zero-start launch
 contract (`blk_k0 = 0`) and its loop consequences.
 
+### Individual-path input table
+
+The same dump's `.asm` input table binds the loop-entry sources:
+
+```text
+V0046  :d  0x4  r2+0x18  inline+0x18
+V0047  :d  0x4  r2+0x1C  inline+0x1C
+V0048  :d  0x4  r3       cti+0x20
+```
+
+The VISA IR shows these are `const_reg_dword4`, `const_reg_dword5` and
+`const_reg_dword6`: `FMHAProblemShape::seq_len_kv` (byval offset 16),
+`seq_len_kv_cache` (offset 20) and `head_size_qk` (offset 24). PC 156 adds the
+first two into the KV-loop bound. PC 100's `r1.10 = r3.0 << 1` is the 2-byte
+LSC block-descriptor width, not the loop counter.
+
+The counter is the cache-tile clamp at PC 477/482/487/492:
+
+```text
+%qot = ashr(seq_len_kv_cache + 31, 5)
+%96  = smax(%qot, 0)
+%97  = %96 - %qot
+```
+
+`Intel/FmhaLaunchEntry` models this sequence, including the fused
+compare-select `sel (ge)f0.0` semantics, and derives
+`FmhaIndividualLoopBridge`; the zero-cache specialization recovers the
+zero-start prefill bridge.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

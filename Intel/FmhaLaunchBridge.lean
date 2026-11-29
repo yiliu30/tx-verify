@@ -90,46 +90,9 @@ theorem fmhaIndividualLaunchBridge_firstSlice (st : TlaState) (localK : Nat)
       (r.1.stop = localK ∨ r.2 = 0) :=
   fmhaKvSlice_bounds 0 localK localK (Nat.zero_le _)
 
-/-- The two source-register facts left before the final loop-entry writes. -/
-structure FmhaIndividualEntryPre (st : TlaState) (localK : Nat) : Prop where
-  counterSource : st.regs 3 0 = 0#32
-  boundSource : st.regs 2 6 + st.regs 2 7 = BitVec.ofNat 32 localK
-  localK_pos : 0 < localK
-  localK_word : localK < 2 ^ 32
-
-/-- Executing PC 100 then PC 156 turns the entry preconditions into the
-Individual zero-start launch bridge. -/
-theorem fmhaIndividualEntryPre_bridge (st st1 st2 : TlaState) (localK : Nat)
-    (hpre : FmhaIndividualEntryPre st localK)
-    (h1 : tlaAluStateStep? st fmhaCounterFinal = some st1)
-    (h2 : tlaAluStateStep? st1 fmhaBoundFinal = some st2) :
-    FmhaIndividualLaunchBridge st2 localK := by
-  have hc : st1.regs 1 10 = 0#32 := by
-    obtain ⟨s', hs', hv⟩ := fmhaCounterFinal_value st
-    rw [h1] at hs'
-    cases hs'
-    rw [hv, hpre.counterSource]
-    simp
-  have hcFrame : st2.regs 1 10 = st1.regs 1 10 := by
-    unfold tlaAluStateStep? at h2
-    simp [fmhaBoundFinal, tlaAluFun, writeTlaMasked, Exec.laneActive] at h2
-    cases h2
-    simp [writeTlaMasked, Exec.laneActive]
-  have hfr6 : st1.regs 2 6 = st.regs 2 6 := by
-    unfold tlaAluStateStep? at h1
-    simp [fmhaCounterFinal, tlaAluFun, writeTlaMasked, Exec.laneActive] at h1
-    cases h1
-    simp [writeTlaMasked, Exec.laneActive]
-  have hfr7 : st1.regs 2 7 = st.regs 2 7 := by
-    unfold tlaAluStateStep? at h1
-    simp [fmhaCounterFinal, tlaAluFun, writeTlaMasked, Exec.laneActive] at h1
-    cases h1
-    simp [writeTlaMasked, Exec.laneActive]
-  have hb : st2.regs 1 14 = BitVec.ofNat 32 localK := by
-    obtain ⟨s', hs', hv⟩ := fmhaBoundFinal_value st1
-    rw [h2] at hs'
-    cases hs'
-    rw [hv, hfr6, hfr7, hpre.boundSource]
-  exact ⟨hcFrame.trans hc, hb, hpre.localK_pos, hpre.localK_word⟩
+/-! The stage-370 source-register contract (`r3.0 = 0`) was withdrawn in
+stage 371: the dump binds `r3.0` to `head_size_qk`, not to the loop counter.
+The corrected problem-shape inputs and the cache-tile entry live in
+`Intel.FmhaLaunchEntry`. -/
 
 end IntelGpu
