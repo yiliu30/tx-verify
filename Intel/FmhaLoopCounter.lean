@@ -70,6 +70,38 @@ theorem fmhaCounterBound_first (st st1 st2 : TlaState)
     exact hv
   rw [hv2, hv1, hfr]
 
+/-- The final pre-loop write to the counter: `r1.10 = r3.0 << 1`. -/
+def fmhaCounterFinal : TlaAlu :=
+  ⟨.shl, ⟨1, 0, true⟩, .r ⟨1, 0, 10, 1, 1, 1⟩,
+    .reg ⟨3, 0, 0, 0, 1, 0⟩, .imm 1 .w16, none⟩
+
+/-- The final pre-loop write to the bound: `r1.14 = r2.6 + r2.7`. -/
+def fmhaBoundFinal : TlaAlu :=
+  ⟨.add, ⟨1, 0, true⟩, .r ⟨1, 0, 14, 1, 1, 1⟩,
+    .reg ⟨2, 0, 6, 0, 1, 0⟩, .reg ⟨2, 0, 7, 0, 1, 0⟩, none⟩
+
+set_option maxRecDepth 1000000 in
+theorem parseFmhaCounterFinal :
+    (fmhaParsedAt 100).bind parseTlaAluInstr = some fmhaCounterFinal := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem parseFmhaBoundFinal :
+    (fmhaParsedAt 156).bind parseTlaAluInstr = some fmhaBoundFinal := by
+  decide
+
+theorem fmhaCounterFinal_value (st : TlaState) :
+    ∃ st', tlaAluStateStep? st fmhaCounterFinal = some st' ∧
+      st'.regs 1 10 = st.regs 3 0 <<< 1 := by
+  refine ⟨_, rfl, ?_⟩
+  simp [fmhaCounterFinal, readTlaSrcState, srcIndex, writeTlaMasked, Exec.laneActive]
+
+theorem fmhaBoundFinal_value (st : TlaState) :
+    ∃ st', tlaAluStateStep? st fmhaBoundFinal = some st' ∧
+      st'.regs 1 14 = st.regs 2 6 + st.regs 2 7 := by
+  refine ⟨_, rfl, ?_⟩
+  simp [fmhaBoundFinal, readTlaSrcState, srcIndex, writeTlaMasked, Exec.laneActive]
+
 def fmhaLoopInc : TlaAlu :=
   ⟨.add, ⟨1, 0, true⟩, .r ⟨1, 0, 10, 1, 1, 1⟩,
     .reg ⟨1, 0, 10, 0, 1, 0⟩, .imm 1 .w16, none⟩
