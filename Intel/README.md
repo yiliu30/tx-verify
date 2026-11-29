@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 390: consolidated stage 371-389 coverage
+
+`FmhaStage371to389Summary` conjoins the nineteen stage summaries from
+launch inputs through the LSE store, giving one audited entry point for the
+session's coverage:
+
+- launch inputs, FastDivmod path, Q block and guard, cache-tile entry;
+- zero-start branch, pre-loop guard, loop prologue and zero-fill run;
+- mask select/broadcast, row/running max, sum/reciprocal;
+- epilogue normalization, generic output stores, LSE inv/log/combination/store.
+
+Gates: `lake build Intel`; audit **3222 theorems, 1380 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 389: the LSE combination and first store
 
 The LSE value is combined and stored:
@@ -5734,4 +5748,5 @@ lake build Intel
 386. Stage 386: the LSE log value.
 387. Stage 387: the final LSE store.
 388. Stage 388: the LSE input reciprocal.
-389. Stage 389 (this PR): the LSE combination and first store.
+389. Stage 389: the LSE combination and first store.
+390. Stage 390 (this PR): consolidated stage 371-389 coverage.
