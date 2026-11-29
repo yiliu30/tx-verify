@@ -125,6 +125,10 @@ statements in PC 1777-1880 target `r7`-`r58` and `r202`-`r225`.
 `Intel/FmhaEpilogueNorm` proves a representative lane and records the
 census.
 
+The normalized output is written by 16 plain block stores (PC 1787 onward),
+starting with `[r1:1], r218:8`. `Intel/FmhaOStore` proves the `r218:8`
+window lane value and records the store census.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

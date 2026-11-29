@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 383: the epilogue O stores
+
+The normalized output leaves through 16 plain block stores:
+
+* PC 1787: `store_block2d.ugm.d32.a64 [r1:1], r218:8`;
+* `store218_readTileC` shows the stored lane is `readTileC st.regs 218`;
+* the 16 stores carry the windows `r218:8` down to `r103:8`.
+
+`FmhaOStoreSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3193 theorems, 1362 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 382: the epilogue normalization
 
 The O normalization by the reciprocal is now verified:
@@ -5631,4 +5644,5 @@ lake build Intel
 379. Stage 379: the mask broadcast.
 380. Stage 380: the row max and running max.
 381. Stage 381: the final sum and reciprocal.
-382. Stage 382 (this PR): the epilogue normalization.
+382. Stage 382: the epilogue normalization.
+383. Stage 383 (this PR): the epilogue O stores.
