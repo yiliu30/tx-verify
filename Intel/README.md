@@ -2846,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 340: two-move fragments at r14 and r16
+
+`Intel/TlaPFrags.lean` handles two of the remaining depth-1 fragments, which
+need two moves before their add:
+
+* `r14` lanes 0-3: move 1394 (`r14 <- r30`), move 1391 (`r29 <- r22`),
+  add 1373 (`r23 <- r35`); lane `l` lands on dword `(24, 1+2l)` and reads
+  `rf 36 (1+2l)` (`row14frag`).
+* `r16` lanes 4-7: move 1399 (`r15 <- r12`), move 1394 (`r14 <- r30`),
+  add 1388 (`r30 <- r29`); lane `l` lands on dword `(31, 2l-7)` and reads
+  `rf 30 (2l-7)` (`row16frag`).
+
+The remaining depth-1 fragments (r14 lanes 4/6/7, r16 lanes 0/1/3, r29
+lanes 4-7, r30 lanes 8/9/12-15) need three-move chains or packed reads; the
+eight load words (r25 lanes 4-7 and four more) are the PC 1367 spill
+reloads rather than half-up results. A-window value coverage is 246 of 272.
+
 ## Stage 339: the rows-25/30 clusters
 
 `Intel/TlaPRows2530.lean` adds two more clusters (12 words):
@@ -4864,4 +4881,5 @@ lake build Intel
 336. Stage 336: the depth-3 chains.
 337. Stage 337: the first depth-1 move-plus-add clusters.
 338. Stage 338: the rows-18/20/22/24 clusters.
-339. Stage 339 (this PR): the rows-25/30 clusters.
+339. Stage 339: the rows-25/30 clusters.
+340. Stage 340 (this PR): two-move fragments at r14 and r16.
