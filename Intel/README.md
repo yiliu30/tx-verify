@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 347: telescoping the rescale factors
+
+`Intel/TlaPRescale.lean` collapses the product of successive online-softmax
+rescales:
+
+* `rescalesFrom e m0 ms` is the factor list `e (m0 - m1), e (m1 - m2), ...`
+  and `lastOf` its final maximum;
+* `rescales_prod`: for any nonempty maximum list the product is
+  `e (m0 - lastOf ms)`, by the exponential law;
+* `tileRun_maxima`: the stage-346 tile decomposition specialised to these
+  factors — the initial tile is scaled by the single telescoped factor.
+
+With `TlaOnlineSoftmax`, the loop-level rescale algebra is closed: the
+output after a KV run is the final maximum's exponential times the initial
+tile plus the weighted per-tile contributions.
+
 ## Stage 346: the loop-carried tile accumulator
 
 `Intel/TlaPTileAcc.lean` isolates the algebraic skeleton of the KV loop's
@@ -4995,4 +5011,5 @@ lake build Intel
 343. Stage 343: the exp-1332 residual words.
 344. Stage 344: the exp-1308 and exp-1327 residual words.
 345. Stage 345: the PC 1367 load words.
-346. Stage 346 (this PR): the loop-carried tile accumulator.
+346. Stage 346: the loop-carried tile accumulator.
+347. Stage 347 (this PR): telescoping the rescale factors.

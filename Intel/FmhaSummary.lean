@@ -66,6 +66,7 @@ public import Intel.TlaPExp1332
 public import Intel.TlaPExp1308
 public import Intel.TlaPLoadWords
 public import Intel.TlaPTileAcc
+public import Intel.TlaPRescale
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -962,6 +963,21 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The telescoping of the online-softmax rescale factors. -/
+def FmhaPRescaleSummary : Prop :=
+  (∀ (e : Rat → Rat), (∀ a b, e a * e b = e (a + b)) →
+    ∀ (m0 : Rat) (ms : List Rat), ms ≠ [] →
+      (rescalesFrom e m0 ms).prod = e (m0 - lastOf ms)) ∧
+  (∀ (e : Rat → Rat), (∀ a b, e a * e b = e (a + b)) →
+    ∀ (m0 : Rat) (ms : List Rat), ms ≠ [] → ∀ (S : List Tile),
+      ms.length ≤ S.length → ∀ (T : Tile) (m n : Nat),
+        tileRun ((rescalesFrom e m0 ms).zip S) T m n =
+          e (m0 - lastOf ms) * T m n +
+            tileRun ((rescalesFrom e m0 ms).zip S) (fun _ _ => 0) m n)
+
+theorem fmha_prescale_summary : FmhaPRescaleSummary :=
+  ⟨fun e hLaw => rescales_prod e hLaw, fun e hLaw => tileRun_maxima e hLaw⟩
 
 /-- The loop-carried tile accumulator laws. -/
 def FmhaPTileAccSummary : Prop :=

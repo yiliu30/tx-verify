@@ -990,6 +990,11 @@ KNOWN = {
     "IntelGpu.tileRun_decomp": {"Classical.choice"},
     "IntelGpu.tileRun_single": {"Classical.choice"},
     "IntelGpu.fmha_ptileacc_summary": {"Classical.choice"},
+    # Stage 347: the exp-rescale telescoping.
+    "IntelGpu.rescalesFrom_length": {"Classical.choice"},
+    "IntelGpu.rescales_prod": {"Classical.choice"},
+    "IntelGpu.tileRun_maxima": {"Classical.choice"},
+    "IntelGpu.fmha_prescale_summary": {"Classical.choice"},
     # Stage 327: the whole PV phase.
     "IntelGpu.pvDpas_src_lt74": {"Classical.choice"},
     "IntelGpu.pvDpas_acc_ge74": {"Classical.choice"},
@@ -4035,6 +4040,10 @@ THEOREMS = [
     ("Intel.TlaPTileAcc", "IntelGpu.tileRun_decomp"),
     ("Intel.TlaPTileAcc", "IntelGpu.tileRun_single"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_ptileacc_summary"),
+    ("Intel.TlaPRescale", "IntelGpu.rescalesFrom_length"),
+    ("Intel.TlaPRescale", "IntelGpu.rescales_prod"),
+    ("Intel.TlaPRescale", "IntelGpu.tileRun_maxima"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_prescale_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_prows2328_summary"),
     ("Intel.TlaWordBits", "IntelGpu.ushr16_land"),
     ("Intel.TlaWordBits", "IntelGpu.or_shift_ushr16"),
