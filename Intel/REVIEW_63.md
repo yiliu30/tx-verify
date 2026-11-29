@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (295 jobs) and `Tools/check_axioms.py --all`
-  (3222 theorems, 1380 documented exceptions and **0 native-certificate**
-  theorems at stage 390; the audit fails on any new native certificate).
+  (3229 theorems, 1384 documented exceptions and **0 native-certificate**
+  theorems at stage 391; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -414,6 +414,7 @@ from `Classical.choose` in the racing-store model.
 | 388 | #394 | the LSE input reciprocal |
 | 389 | #395 | the LSE combination and first store |
 | 390 | #396 | consolidated stage 371-389 coverage |
+| 391 | #397 | the LSE software log2 anchors |
 
-The stack is intentionally one PR per stage (#64-#396), as requested. The
+The stack is intentionally one PR per stage (#64-#397), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
