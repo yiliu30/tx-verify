@@ -2846,6 +2846,28 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 415: finite-normal FP32 FMA and the concrete ALU model
+
+`Intel/Fp32Fma.lean` models `a * b + c` at the common scale `2^300`:
+`fmaScaledInt` is the exact signed product plus addend, `fmaDestExp`/
+`fmaDestQuantum` select the destination binade with `Nat.log2`,
+`fmaRoundedFine` applies one `roundEvenNat`, and `fmaResultWord` encodes the
+normal result. `fmaScaledInt_value` proves the exact value identity;
+`fmaResult_halfUlp` bounds the signed error by `f32HalfUlp`.
+
+`Intel/Fp32AluConcrete.lean` instantiates the stage-413 contract:
+`fp32AluModel` uses `fp32Mul`, `f32AddNormal` and `fmaResultWord` with their
+proved half-ulp budgets. `fmhaNormMul_value_concrete` and
+`lseMad_value_concrete` are PC 1777 and PC 1975 with concrete budgets.
+
+The proved FMA class requires normal inputs, exact fused magnitude at least
+`2^174`, and rounded fine magnitude below `2^428`; subnormal/zero results,
+overflow, NaN/infinity and flags are out of scope. `Fp32FmaSummary` and
+`Fp32AluConcreteSummary` are wired into `Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3420 theorems, 1486 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 414: finite-normal FP32 addition
 
 `Intel/Fp32Add.lean` models one-rounding addition for normal finite words:
@@ -6112,4 +6134,5 @@ lake build Intel
 411. Stage 411: the FP32 value error.
 412. Stage 412: the signed FP32 value.
 413. Stage 413: the FP32 scalar ALU model.
-414. Stage 414 (this PR): finite-normal FP32 addition.
+414. Stage 414: finite-normal FP32 addition.
+415. Stage 415 (this PR): finite-normal FP32 FMA and the concrete ALU model.
