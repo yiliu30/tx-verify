@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 406: the FP32 half-ulp bound and concrete tests
+
+* `fpMulRoundNat_error`: the rounded product is within `2^(shift-1)` of the
+  exact integer product (the half-ulp bound);
+* `f32One`/`f32Two` and the concrete 1.0 x 2.0 checks: the significand
+  product is `2^46`, the encoded product has exponent 128, zero fraction
+  and positive sign.
+
+`Fp32ValueSummary` now carries the bound and the tests. Gates:
+`lake build Intel`; audit **3284 theorems, 1408 documented exceptions,
+0 native-certificate theorems**.
+
 ## Stage 405: the FP32 value domain
 
 `f32Value x = f32Sig x * 2^exp / 2^150` reads a normal word as a rational.
@@ -5966,4 +5978,5 @@ lake build Intel
 402. Stage 402: the FP32 multiply result composition.
 403. Stage 403: the FP32 product decode.
 404. Stage 404: consolidated FP32 multiply phase.
-405. Stage 405 (this PR): the FP32 value domain.
+405. Stage 405: the FP32 value domain.
+406. Stage 406 (this PR): the FP32 half-ulp bound and concrete tests.
