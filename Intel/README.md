@@ -2841,6 +2841,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 329: the PV phase at the word level
+
+`Intel/TlaFmhaPvWord.lean` rewrites both A functions of every phase slab
+into the 272-word table: `dpasSlab_readA16_pRepack` turns
+`readA16 (pRunReg rf ...)` into `bf16Half (pRepackDword rf ...)`, i.e. a
+pair of consecutive words of `prefillPvATrace`. `pv74_phaseV_repacked` ...
+`pv194_phaseV_repacked` restate all sixteen accumulators in this form
+(`PvPhaseWordAll`); the P value chains now plug directly into the DPAS
+operands.
+
 ## Stage 328: the PV phase under the V load
 
 `Intel/TlaFmhaPvVState.lean` closes the V-load state model. The restored
@@ -4647,4 +4657,5 @@ lake build Intel
 325. Stage 325: the eight B=30 atoms in the V state.
 326. Stage 326: mixed PV groups.
 327. Stage 327: the whole PV phase.
-328. Stage 328 (this PR): the PV phase under the V load.
+328. Stage 328: the PV phase under the V load.
+329. Stage 329 (this PR): the PV phase at the word level.
