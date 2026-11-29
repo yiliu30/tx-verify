@@ -842,6 +842,13 @@ KNOWN = {
     "IntelGpu.fpMulSig_bounds": {"Classical.choice"},
     "IntelGpu.fpMulShift_bounds": {"Classical.choice"},
     "IntelGpu.fp32_mul_base_summary": {"Classical.choice"},
+    # Stage 398: the FP32 rounded multiply core.
+    "IntelGpu.fpMulShift_pos": {"Classical.choice"},
+    "IntelGpu.fpMulRoundNat_dvd": {"Classical.choice"},
+    "IntelGpu.fpMulRoundNat_half": {"Classical.choice"},
+    "IntelGpu.fpMulRoundNat_exact": {"Classical.choice"},
+    "IntelGpu.fpMulRoundSig_exact": {"Classical.choice"},
+    "IntelGpu.fp32_mul_round_summary": {"Classical.choice"},
     # Stage 390: the consolidated 371-389 coverage.
     "IntelGpu.fmha_stage371_389_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
@@ -4019,6 +4026,11 @@ THEOREMS = [
     ("Intel.Fp32MulBase", "IntelGpu.fpMulSig_bounds"),
     ("Intel.Fp32MulBase", "IntelGpu.fpMulShift_bounds"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_mul_base_summary"),
+    ("Intel.Fp32MulRound", "IntelGpu.fpMulRoundNat_dvd"),
+    ("Intel.Fp32MulRound", "IntelGpu.fpMulRoundNat_half"),
+    ("Intel.Fp32MulRound", "IntelGpu.fpMulRoundNat_exact"),
+    ("Intel.Fp32MulRound", "IntelGpu.fpMulRoundSig_exact"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_mul_round_summary"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_stage371_389_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
