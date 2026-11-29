@@ -137,6 +137,10 @@ The same window law is generic over the base register:
 `Intel/FmhaOStoreAll` proves `storeWindow_readTileC` and
 `storeWindow_norm_value` for every `rBASE:8` store.
 
+The LSE kernel's 16 `math.log` instructions start at PC 1946; PC 1946 is
+`math.log r2.4 = log(r2.2)`. `Intel/FmhaLseLog` proves the `MufuModel.logFun`
+value law and records the lookup.
+
 `Intel/TlaMath.lean` models `math.exp`/`math.inv` as a `MufuModel`: bit-level
 functions plus a rational contract (`expErr`, `invErr`, monotonicity). The
 contract fields are parameters, so every theorem that consumes a budget shows

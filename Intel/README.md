@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 386: the LSE log value
+
+The LSE kernel's 16 `math.log` instructions are now anchored:
+
+* `lseParsedAt` is the LSE program-counter lookup;
+* PC 1946: `(W) math.log r2.4 = log(r2.2)`;
+* `lseLog_value` writes `MufuModel.logFun` of the source.
+
+`FmhaLseLogSummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3204 theorems, 1369 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 385: the generic output store window
 
 All 16 epilogue stores share one window law:
@@ -5675,4 +5688,5 @@ lake build Intel
 382. Stage 382: the epilogue normalization.
 383. Stage 383: the epilogue O stores.
 384. Stage 384: the normalized O value.
-385. Stage 385 (this PR): the generic output store window.
+385. Stage 385: the generic output store window.
+386. Stage 386 (this PR): the LSE log value.
