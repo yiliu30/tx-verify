@@ -244,7 +244,8 @@
     <tr><td>KV loop unrolls into the tile fold; <code>kvBodyCount</code> included</td><td><code>iterStep_eq</code>, <code>iterStep_prod</code>, <code>iterStep_kvBody</code></td></tr>
     <tr><td>Counter after n increments = init + n; visited KV tiles stay in range</td><td><code>loopIncN_value</code>, <code>kvTiles_in_range</code></td></tr>
     <tr><td>Rounded significand fits in 24 bits (kernel-checked, no <code>bv_decide</code>)</td><td><code>fpRSigBV_lt</code></td></tr>
-    <tr><td>Audit reads every report: 2965 theorems, 1246 documented exceptions, 71 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Exponent field stays or +1 on the half-up carry (kernel-checked)</td><td><code>fpRExp_bv_cases</code></td></tr>
+    <tr><td>Audit reads every report: 2965 theorems, 1246 documented exceptions, 69 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

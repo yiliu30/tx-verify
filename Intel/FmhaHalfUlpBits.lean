@@ -61,11 +61,56 @@ theorem halfUpRoundBits_bits_bv (x : Word) :
   bv_decide
 
 set_option maxRecDepth 1000000 in
-/-- The exponent field either stays or increments by one. -/
+set_option maxHeartbeats 8000000 in
+/-- The exponent field either stays or increments by one (kernel-checked). -/
 theorem fpRExp_bv_cases (x : Word) (hE : ((x >>> 23) &&& 0xFF) ≤ (254 : Word)) :
     (((x + 0x8000) >>> 23) &&& 0xFF) = ((x >>> 23) &&& 0xFF) ∨
     (((x + 0x8000) >>> 23) &&& 0xFF) = ((x >>> 23) &&& 0xFF) + 1 := by
-  bv_decide
+  have ha : ((x >>> 23) &&& 0xFF).toNat = (x.toNat / 2 ^ 23) % 256 := by
+    rw [BitVec.toNat_and, BitVec.toNat_ushiftRight]
+    have h255 : BitVec.toNat (0xFF : Word) = 255 := by decide
+    rw [h255, Nat.shiftRight_eq_div_pow]
+    have h255' : (255 : Nat) = 2 ^ 8 - 1 := by decide
+    rw [h255', Nat.and_two_pow_sub_one_eq_mod]
+  have hb : (((x + 0x8000) >>> 23) &&& 0xFF).toNat = ((x.toNat + 32768) / 2 ^ 23) % 256 := by
+    rw [BitVec.toNat_and, BitVec.toNat_ushiftRight, BitVec.toNat_add]
+    have h255 : BitVec.toNat (0xFF : Word) = 255 := by decide
+    have h8000 : BitVec.toNat (0x8000 : Word) = 32768 := by decide
+    rw [h255, h8000, Nat.shiftRight_eq_div_pow]
+    have h255' : (255 : Nat) = 2 ^ 8 - 1 := by decide
+    rw [h255', Nat.and_two_pow_sub_one_eq_mod]
+    have h32 : 2 ^ 32 = 2 ^ 23 * 512 := by decide
+    rw [h32, Nat.mod_mul_right_div_self]
+    exact Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 512)
+  have hle : (x.toNat / 2 ^ 23) % 256 ≤ 254 := by
+    rw [← ha]
+    exact BitVec.le_def.mp hE
+  have hdiv := Nat.add_div (a := x.toNat) (b := 32768) (c := 2 ^ 23) (by decide)
+  have key : (((x + 0x8000) >>> 23) &&& 0xFF).toNat = ((x >>> 23) &&& 0xFF).toNat ∨
+      (((x + 0x8000) >>> 23) &&& 0xFF).toNat = ((x >>> 23) &&& 0xFF).toNat + 1 := by
+    rw [hb, ha]
+    rw [hdiv]
+    have hsmall : (32768 : Nat) / 2 ^ 23 = 0 := by decide
+    rw [hsmall, Nat.add_zero]
+    by_cases hc : 2 ^ 23 ≤ x.toNat % 2 ^ 23 + 32768 % 2 ^ 23
+    · rw [if_pos hc]
+      right
+      have hq : (x.toNat / 2 ^ 23 + 1) % 256 = (x.toNat / 2 ^ 23) % 256 + 1 := by
+        omega
+      rw [hq]
+    · rw [if_neg hc]
+      left
+      rfl
+  rcases key with h | h
+  · left
+    exact BitVec.eq_of_toNat_eq h
+  · right
+    refine BitVec.eq_of_toNat_eq ?_
+    show ((x + 0x8000) >>> 23 &&& 0xFF).toNat = (((x >>> 23) &&& 0xFF) + 1).toNat
+    rw [BitVec.toNat_add]
+    have h1 : BitVec.toNat (1 : Word) = 1 := by decide
+    rw [h1, h]
+    omega
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 8000000 in
