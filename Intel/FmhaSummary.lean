@@ -58,6 +58,7 @@ public import Intel.TlaPRow29
 public import Intel.TlaPDeep3
 public import Intel.TlaPMoveAdd
 public import Intel.TlaPRows1824
+public import Intel.TlaPRows2530
 public import Intel.TlaGlobalView
 public import Intel.TlaGlobalViewFlat
 public import Intel.TlaGlobalViewDiverge
@@ -954,6 +955,18 @@ def FmhaPvPhaseSummary : Prop :=
 
 /-- The PV phase under the V load: sixteen uniform two-slab groups. -/
 def FmhaPvVStateSummary : Prop := PvGroupsVAll ∧ PvPhaseVAll
+
+/-- The rows-25/30 move-plus-add words. -/
+def FmhaPRows2530Summary : Prop :=
+  (∀ (rf : RegFile) (l : Nat), l < 4 →
+    gWordAt (pMoveReg (pAddStep rf 18 45) ⟨25, 18⟩) (25 * 16 + l) =
+      (rf 45 l + 0x8000) >>> 16) ∧
+  (∀ (rf : RegFile) (l : Nat), l < 8 →
+    gWordAt (pMoveReg (pAddStep rf 23 35) ⟨29, 22⟩) (30 * 16 + l) =
+      (rf 36 l + 0x8000) >>> 16)
+
+theorem fmha_prows2530_summary : FmhaPRows2530Summary :=
+  ⟨row25deep, row30deep⟩
 
 /-- The rows-18/20/22/24 move-plus-add words. -/
 def FmhaPRows1824Summary : Prop :=
