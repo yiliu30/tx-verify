@@ -779,6 +779,10 @@ KNOWN = {
     "IntelGpu.storeWindow_readTileC": {"Classical.choice"},
     "IntelGpu.storeWindow_norm_value": {"Classical.choice"},
     "IntelGpu.fmha_o_store_all_summary": {"Classical.choice"},
+    # Stage 386: the LSE log value.
+    "IntelGpu.parseLseLog": {"Classical.choice"},
+    "IntelGpu.lseLog_value": {"Classical.choice"},
+    "IntelGpu.fmha_lse_log_summary": {"Classical.choice"},
     # Stage 289: half-ulp core.
     "IntelGpu.halfUpRoundBits_upper": {"Classical.choice"},
     "IntelGpu.halfUpRoundBits_lower": {"Classical.choice"},
@@ -3911,6 +3915,9 @@ THEOREMS = [
     ("Intel.FmhaOStoreAll", "IntelGpu.storeWindow_readTileC"),
     ("Intel.FmhaOStoreAll", "IntelGpu.storeWindow_norm_value"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_o_store_all_summary"),
+    ("Intel.FmhaLseLog", "IntelGpu.parseLseLog"),
+    ("Intel.FmhaLseLog", "IntelGpu.lseLog_value"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_lse_log_summary"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaLabels_length"),
     ("Intel.FmhaCfg", "IntelGpu.fmhaJmps_predicated"),
