@@ -142,7 +142,7 @@ theorem writeId24_qword (r : DRegs) (low high : Nat → Word) (l : Nat) (hl : l 
   have he : (2 * l) % 2 = 0 := by omega
   have ho : (2 * l + 1) % 2 = 1 := by omega
   have hdiv : (2 * l + 1) / 2 = l := by omega
-  simp [qwordOf, writeId24, h2, h2', he, ho, hdiv]
+  simp [qwordOf, packWords, writeId24, h2, h2', he, ho, hdiv]
 
 /-- The loop-carried index after one iteration: take the new id when the
 continuation predicate is true, otherwise keep the old id. -/
@@ -168,6 +168,6 @@ theorem writeId24_selected_qword (r : DRegs) (old new : Nat → Addr)
       (fun l => ((selectId old new takeNew l) >>> 32).truncate 32)) l =
       selectId old new takeNew l := by
   rw [writeId24_qword r _ _ l hl]
-  bv_decide
+  exact packWords_id _
 
 end IntelGpu

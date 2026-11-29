@@ -638,7 +638,7 @@ theorem vaLoop_loopBack_id (s : RealState) (stride : Addr) (l : Nat) (hl : l < 2
     by_cases hp : s.preds 6 l
     · simp [selectId, hp, h.newHigh l hl]
     · simp [selectId, hp, h.oldHigh l hl]
-  unfold qwordOf dwordReg
+  unfold qwordOf packWords dwordReg
   rw [hlow, hhigh, hlow32, hhigh32]
   exact qword_merge _
 
@@ -668,7 +668,7 @@ only dword slots 0..47, while qword lane `l >= 24` reads dwords `2*l` and
 theorem vaLoop_loopBack_qword_frame_ge24 (s : RealState) (l : Nat) (hl : 24 ≤ l) :
     qwordOf (dwordReg (runRealWith stepLoop s vaLoopLoopBackSlice) 59) l =
       qwordOf (dwordReg s 59) l := by
-  unfold qwordOf dwordReg
+  unfold qwordOf packWords dwordReg
   rw [vaLoopLoopBack_frame_ge48 _ (2 * l) (by omega),
     vaLoopLoopBack_frame_ge48 _ (2 * l + 1) (by omega)]
 

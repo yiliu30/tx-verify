@@ -18,8 +18,7 @@ noncomputable section
 
 theorem vaLoopSize_id (v : Addr) :
     vaLoopSize (v.truncate 32) ((v >>> 32).truncate 32) = v := by
-  unfold vaLoopSize
-  bv_decide
+  simpa [vaLoopSize] using packWords_id v
 
 theorem stepLoop_guardBlock_eq (s : RealState) :
     runRealWith stepLoop s vaGuardBlock = runVAL s vaGuardBlock := by

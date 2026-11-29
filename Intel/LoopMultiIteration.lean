@@ -88,9 +88,9 @@ as stage 136's `vaLoop_lane_body_exit`.
 
 The theorems that unfold the decoded store inherit `Classical.choice` from
 `storeVec`'s aliasing-lane choice, exactly as stages 158 and 160. The
-guard-shaped theorems also inherit the existing `bv_decide` axioms of
-`vaGuard32_eq` and `vaLoopSize_id` through stage 129/133's `vaLoopP6_exec`;
-they are not introduced here. The state-level variant
+guard-shaped theorems use the kernel-checked `vaGuard32_eq` and
+`vaLoopSize_id` (stage 356) through stage 129/133's `vaLoopP6_exec`, so they
+add no native certificate. The state-level variant
 `vaLoop_coalesced_iteration_p6` avoids that bridge and depends only on
 `propext`, `Classical.choice` and `Quot.sound`. No new axioms, no
 `native_decide` and no `sorry` are added by this module.
@@ -290,7 +290,7 @@ theorem coalescedLoopBackId_eq_add_of_halves (s : RealState) (stride : Addr) (l 
       (((s.regs 59 l + stride) >>> 32).truncate 32))
     (htake : s.preds 6 l = true) :
     coalescedLoopBackId s l = s.regs 59 l + stride := by
-  unfold coalescedLoopBackId qwordOf dwordReg
+  unfold coalescedLoopBackId qwordOf packWords dwordReg
   rw [vaLoopLoopBack_low s l hl, vaLoopLoopBack_high s l hl]
   simp [htake, hnewLow, hnewHigh, qword_merge]
 

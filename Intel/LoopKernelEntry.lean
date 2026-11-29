@@ -134,14 +134,12 @@ theorem vaLoopPreamble_stepLoop_id (s : RealState) (localSize r0 globalOffset : 
 /-- Truncating the packed size recovers the low half. -/
 theorem vaLoopSize_truncate (lo hi : Word) :
     (vaLoopSize lo hi).truncate 32 = lo := by
-  unfold vaLoopSize
-  bv_decide
+  simpa [vaLoopSize] using packWords_truncate lo hi
 
 /-- Shifting and truncating the packed size recovers the high half. -/
 theorem vaLoopSize_shift_truncate (lo hi : Word) :
     ((vaLoopSize lo hi) >>> 32).truncate 32 = hi := by
-  unfold vaLoopSize
-  bv_decide
+  simpa [vaLoopSize] using packWords_shift_truncate lo hi
 
 /-- The preamble leaves memory unchanged under `stepLoop`. -/
 theorem vaLoopPreamble_stepLoop_mem (s : RealState) :

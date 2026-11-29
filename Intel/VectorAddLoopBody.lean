@@ -3,6 +3,7 @@ module
 
 public import Intel.VectorAddLoop
 public import Intel.VectorAdd
+public import Intel.WordPack
 
 @[expose] public section
 
@@ -193,7 +194,7 @@ theorem vaLoopNext_not_lt (id : Addr) (size : Word)
 
 /-- The 64-bit size assembled from the two dwords. -/
 def vaLoopSize (lo hi : Word) : Addr :=
-  (lo.zeroExtend 64) ||| ((hi.zeroExtend 64) <<< 32)
+  packWords lo hi
 
 /-- The continuation guard used by the first compare. -/
 def vaLoopGuard (id size : Addr) : Bool := decide (id < size)
