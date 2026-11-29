@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 379: the mask broadcast
+
+PCs 1171-1202 apply the masked score to the 32 score registers:
+
+* 32 `sel (lt)f0.0 rX rX acc0.0` statements target `r42`-`r73`;
+* the fused `lt` select is the minimum, so each register becomes
+  `min(score, maskedScore)`;
+* `fmhaMaskApplySel_keep`/`_takeMask` give both branches and
+  `fmhaMaskApplySel_step` writes the result to `rX.0`.
+
+`FmhaMaskApplySummary` is wired into `fmha_prefill_summary`.
+
+Gates: `lake build Intel`; audit **3162 theorems, 1336 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 378: the masked-score select
 
 The causal mask pair is now verified:
@@ -5568,4 +5583,5 @@ lake build Intel
 375. Stage 375: the pre-loop guard.
 376. Stage 376: the accumulator zero-fill census.
 377. Stage 377: running the zero-fill.
-378. Stage 378 (this PR): the masked-score select.
+378. Stage 378: the masked-score select.
+379. Stage 379 (this PR): the mask broadcast.

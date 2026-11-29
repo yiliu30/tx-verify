@@ -272,7 +272,8 @@
     <tr><td>Accumulator zero-fill: 144 moves cover <code>r4</code> and all of <code>r74</code>-<code>r201</code></td><td><code>fmhaZeroFill_regs</code>, <code>tlaMovStep_zero16</code></td></tr>
     <tr><td>Zero-fill run: 187 straight-line statements execute; all 128 accumulator registers end at zero</td><td><code>fmhaPrologueAfter_some</code>, <code>fmhaZeroFill_run</code></td></tr>
     <tr><td>Masked-score select: PC 1169/1170 keep the score or write <code>0xFF800000</code></td><td><code>fmhaMask_keep</code>, <code>fmhaMask_kill</code></td></tr>
-    <tr><td>Audit reads every report: 3152 theorems, 1326 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Mask broadcast: 32 <code>sel (lt)</code> statements apply <code>min(score, maskedScore)</code> to <code>r42</code>-<code>r73</code></td><td><code>fmhaMaskApplySel_step</code></td></tr>
+    <tr><td>Audit reads every report: 3162 theorems, 1336 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

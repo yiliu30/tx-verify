@@ -26,6 +26,7 @@ public import Intel.FmhaPreLoop
 public import Intel.FmhaZeroFill
 public import Intel.FmhaZeroFillRun
 public import Intel.FmhaMask
+public import Intel.FmhaMaskApply
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -616,6 +617,24 @@ theorem fmha_mask_summary : FmhaMaskSummary :=
   ⟨parseFmhaMaskCmp, parseFmhaMaskSel,
     fun st st' hcmp h => fmhaMask_keep st st' hcmp h,
     fun st st' hcmp h => fmhaMask_kill st st' hcmp h⟩
+
+/-- The mask broadcast covers the 32 score registers r42-r73. -/
+def FmhaMaskApplySummary : Prop :=
+  ((fmhaPrefillPc.filter (fun p => 1171 ≤ p.1 ∧ p.1 ≤ 1202)).filterMap
+    (fun p => fmhaMaskApplyReg p.2)).length = 32 ∧
+  fmhaMaskApplyRegs = (List.range 32).map (fun i => 42 + i) ∧
+  (fmhaParsedAt 1171).bind parseTlaSelInstr = some (fmhaMaskApplySel 66) ∧
+  (∀ (st : TlaState) (reg : Nat),
+    (st.regs reg 0).toInt ≤ (st.acc 0 0).toInt →
+      TlaSel.value st (fmhaMaskApplySel reg) 0 = st.regs reg 0) ∧
+  (∀ (st : TlaState) (reg : Nat),
+    (st.acc 0 0).toInt ≤ (st.regs reg 0).toInt →
+      TlaSel.value st (fmhaMaskApplySel reg) 0 = st.acc 0 0)
+
+theorem fmha_mask_apply_summary : FmhaMaskApplySummary :=
+  ⟨fmhaMaskApply_count, fmhaMaskApply_regs, parseFmhaMaskApply,
+    fun st reg h => fmhaMaskApplySel_keep st reg h,
+    fun st reg h => fmhaMaskApplySel_takeMask st reg h⟩
 
 /-- Control-flow census: labels, jumps and target validity. -/
 def FmhaCfgSummary : Prop :=
@@ -1576,7 +1595,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -1606,7 +1625,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
