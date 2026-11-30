@@ -190,6 +190,7 @@ Done:
   machine.
 - `Intel/Fp32Subnormal.lean`: the subnormal value function and an exact
   subnormal product example.
+- `Intel/Fp32SubnormalRound.lean`: variable-shift round-to-nearest-even.
 
 Remaining:
 
