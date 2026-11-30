@@ -2846,6 +2846,23 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 420: the LSE Horner chain under the concrete model
+
+`Intel/FmhaLseHornerFloat.lean` runs the seven Horner steps through
+`tlaAluFloatStateStep? fp32AluModel`:
+
+* `fmhaHornerStep_float_value` gives the concrete `fmaResultWord` and its
+  per-step half-ulp budget;
+* `runHornerStepsFloat_value` folds the coefficient list into
+  `hornerEvalConcrete`;
+* `lseHornerChain_float_value` instantiates PCs 1962-1968.
+
+The accumulated chain-error bound is left to the next stage.
+`Fp32LseHornerSummary` is wired into `Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3444 theorems, 1508 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 419: the LSE mad-move-store composition
 
 `Intel/FmhaLseFloat.lean` now composes the LSE output path:
@@ -6194,4 +6211,5 @@ lake build Intel
 416. Stage 416: the softmax denominator add.
 417. Stage 417: all 76 epilogue normalization muls.
 418. Stage 418: LSE MUFU specs and log2 anchors.
-419. Stage 419 (this PR): the LSE mad-move-store composition.
+419. Stage 419: the LSE mad-move-store composition.
+420. Stage 420 (this PR): the LSE Horner chain under the concrete model.
