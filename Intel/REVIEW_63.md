@@ -490,6 +490,7 @@ from `Classical.choose` in the racing-store model.
 | 464 | #470 | the true-prefix window stores |
 | 465 | #471 | totality of the ALU opcode tables |
 | 466 | #472 | totality of the state-threaded ALU steps |
+| 467 | #473 | epilogue verification status report |
 
-The stack is intentionally one PR per stage (#64-#472), as requested. The
+The stack is intentionally one PR per stage (#64-#473), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
