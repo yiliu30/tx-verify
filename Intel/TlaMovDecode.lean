@@ -124,12 +124,12 @@ def parseTlaSrc (s : String) : Option TlaSrc :=
   match negatedReg s with
   | some g => some g
   | none =>
-      match parseTlaSrcGrfAny s with
-      | some g => some (.reg g)
-      | none =>
-          match parseIntLit s, parseTlaWidth s with
-          | some v, some w => some (.imm v w)
-          | _, _ => none
+      match parseIntLit s, parseTlaWidth s with
+      | some v, some w => some (.imm v w)
+      | _, _ =>
+          match parseTlaSrcGrfAny s with
+          | some g => some (.reg g)
+          | none => none
 
 /-- Decode a `(W) mov` statement. -/
 def parseTlaMovInstr : TlaInstr → Option TlaMov
@@ -153,6 +153,21 @@ theorem parseTlaMov_id :
     parseTlaMovInstr (.predicated "(W) mov"
       ["(8|M0)", "r2.0<1>:ud", "r1.0<1;1,0>:ud"]) =
       some ⟨⟨8, 0, true⟩, .reg ⟨2, 0, 0, 1, 1, 1⟩, .reg ⟨1, 0, 0, 1, 1, 0⟩⟩ := by
+  decide
+
+/-- A hex float immediate is an immediate, not a register shorthand. -/
+theorem parseTlaSrc_hex_float :
+    parseTlaSrc "0x4B000000:f" = some (.imm (0x4B000000 : Int) .d32) := by
+  decide
+
+/-- A negative hex float immediate is still an immediate. -/
+theorem parseTlaSrc_hex_neg :
+    parseTlaSrc "0xBF800000:f" = some (.imm (0xBF800000 : Int) .d32) := by
+  decide
+
+/-- Register operands still parse as registers after the precedence change. -/
+theorem parseTlaSrc_reg_still :
+    parseTlaSrc "r2.2<0;1,0>:f" = some (.reg ⟨2, 0, 2, 0, 1, 0⟩) := by
   decide
 
 set_option maxRecDepth 100000 in

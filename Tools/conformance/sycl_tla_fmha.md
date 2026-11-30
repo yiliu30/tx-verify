@@ -254,6 +254,10 @@ Stage 421 proves the accumulated error bound: the rational Horner fold is
 affine in its accumulator, so the chain error is bounded by the summed
 per-step half-ulps (`hornerErrBound`).
 
+Stage 422 fixes hex-immediate precedence in `parseTlaSrc` and models the
+seven software-log2 float sites (1951, 1958, 1960, 1961, 1969-1971) with
+concrete mul/add/FMA half-ulp laws.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

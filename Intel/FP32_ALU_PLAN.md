@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 421)
+## Status (stage 422)
 
 Done:
 
@@ -91,10 +91,13 @@ Done:
   concrete model, with the per-step half-ulp budget and `hornerEvalConcrete`.
 - `Intel/FmhaLseHornerError.lean`: the affine rational fold, the summed
   `hornerErrBound`, and the accumulated chain-error theorem.
+- `Intel/FmhaLseLogPath.lean`: the seven software-log2 float sites with
+  concrete mul/add/FMA half-ulp laws; `parseTlaSrc` now gives hex immediates
+  precedence over register shorthand.
 
 Remaining:
 
-- The missing LSE 1951-1971 sites and control predicates.
+- The remaining LSE 1954/1956/1959/1952/1953 sites and control predicates.
 - Subnormal/zero/overflow/special-value classes and a bit-level FMA.
 
 ## Acceptance
