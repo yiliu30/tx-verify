@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 465: totality of the ALU opcode tables
+
+`Intel/TlaAluTotal.lean` proves every integer and float ALU opcode has a
+defined result: `tlaAluFun` and `tlaAluFloatFun` return `some` for all
+operands. These are the base facts for step totality over the epilogue
+range.
+
+`TlaAluTotalSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4174 theorems, 2121 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 464: the true-prefix window stores
 
 `Intel/FmhaEpilogueTruePrefix.lean` closes the epilogue program-order story:

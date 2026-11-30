@@ -179,6 +179,8 @@ Done:
   piece not-store censuses.
 - `Intel/FmhaEpilogueTruePrefix.lean`: every window store from the literal
   PC range prefix, earlier stores included.
+- `Intel/TlaAluTotal.lean`: totality of the integer and float ALU opcode
+  tables.
 
 Remaining:
 
