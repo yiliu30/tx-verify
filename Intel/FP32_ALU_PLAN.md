@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 432)
+## Status (stage 433)
 
 Done:
 
@@ -114,12 +114,14 @@ Done:
   abstract full op list.
 - `Intel/FmhaOStoreWindow.lean`: the generic `rBASE:8` store FP32 value
   bound with source/reciprocal index functions.
+- `Intel/FmhaOStoreCoverage.lean`: the exact O-store normalization coverage
+  census (76 rows covered, 52-row gap).
 
 Remaining:
 
-- The subnormal/zero/overflow/special-value classes and the end-to-end
-  composition.
-- Subnormal/zero/overflow/special-value classes and a bit-level FMA.
+- The missing 52 O-store rows' normalization pass.
+- The subnormal/zero/overflow/special-value classes, the end-to-end
+  composition and a bit-level FMA.
 
 ## Acceptance
 
