@@ -166,6 +166,8 @@ Done:
   class multiply and its soundness.
 - `Intel/FmhaEpilogueFullRange.lean`: every window store from the full
   store-erased epilogue prefix.
+- `Intel/Fp32MulOverflow.lean`: finite-product overflow to infinity and
+  its agreement laws.
 
 Remaining:
 
