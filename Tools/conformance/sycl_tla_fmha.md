@@ -330,6 +330,9 @@ Stage 444 accounts for every instruction in PCs 1777-1964: 128 muls,
 16 stores, 42 housekeeping operations and 2 labels, with housekeeping
 destinations outside the data windows.
 
+Stage 445 adds the IEEE-class dispatch around `fp32Mul`: NaN, infinity and
+zero laws, with normal operands falling back to the verified normal product.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
