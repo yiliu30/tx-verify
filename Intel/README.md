@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 446: frames for the epilogue housekeeping instructions
+
+`Intel/FmhaEpilogueFrames.lean` proves what the housekeeping instructions
+of the epilogue range can change: integer and float ALU writes touch only
+their destination register, `send` changes only the machine log, labels and
+syncs change nothing. The concrete EOT send at PC 1959 and the labels at
+PC 1957 and 1960 are classified for the FMHA dispatcher.
+
+`FmhaEpilogueFramesSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3709 theorems, 1714 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 445: the IEEE-class FP32 multiply
 
 `Intel/Fp32MulClass.lean` puts a class dispatch around the finite-normal
