@@ -182,6 +182,8 @@ Done:
 - `Intel/TlaAluTotal.lean`: totality of the integer and float ALU opcode
   tables.
 - `Intel/TlaAluStepTotal.lean`: totality of the state-threaded ALU steps.
+- `Intel/FmhaEpilogueStepTotal.lean`: per-class totality of the epilogue
+  step.
 
 Remaining:
 

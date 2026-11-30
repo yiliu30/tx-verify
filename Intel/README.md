@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 468: per-class totality of the epilogue step
+
+`Intel/FmhaEpilogueStepTotal.lean` proves every epilogue instruction class
+executes successfully from any machine: table ALU steps via the FP32 model,
+block2d stores when the address parses, and the housekeeping classes
+directly.
+
+`FmhaEpilogueStepTotalSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4185 theorems, 2131 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 467: epilogue verification status report
 
 `Intel/EPILOGUE_STATUS.md` consolidates the verified SYCL-TLA FMHA prefill
