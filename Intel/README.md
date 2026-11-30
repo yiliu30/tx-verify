@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 462: piece-level state-only censuses
+
+`Intel/FmhaEpiloguePieces.lean` reduces the state-only census of a
+flattened piece list to per-piece censuses (`flatten_all`). Every mul
+block, housekeeping group and store PC is state-only, giving cheap
+compositional censuses for the epilogue prefix without parsing the whole
+list.
+
+`FmhaEpiloguePiecesSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3997 theorems, 1964 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 461: store erasure for the epilogue run
 
 `Intel/FmhaEpilogueErase.lean` proves that running an epilogue PC list
