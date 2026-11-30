@@ -146,6 +146,8 @@ Done:
   sync machine frames, and the PC 1959 EOT send classification.
 - `Intel/FmhaEpilogueStep.lean`: the float-aware epilogue step and its
   mul/store/housekeeping PC bridges.
+- `Intel/FmhaEpilogueRun.lean`: the PC-list runner, its append law, and
+  the store-state preservation for all sixteen store PCs.
 
 Remaining:
 
