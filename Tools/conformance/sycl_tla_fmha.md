@@ -312,6 +312,9 @@ Stage 439 runs the second eight-mul window (PCs 1785-1793) end to end,
 anchors it to the second slice of the parser-derived table, and proves the
 `r210..r217` values for all 16 lanes.
 
+Stage 440 runs the remaining fourteen windows (PCs 1796-1953), each anchored
+to its table slice, completing all 16 windows and 128 muls.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

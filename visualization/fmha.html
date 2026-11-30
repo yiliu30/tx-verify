@@ -334,6 +334,7 @@
     <tr><td>Normalization execution list: 128 ALU ops with strictly increasing, distinct PCs</td><td><code>fmhaNormMulOps_length</code>, <code>fmhaNormPcsAll_sorted</code></td></tr>
     <tr><td>First epilogue window end to end: PCs 1777-1784, <code>r218..r225 = fp32Mul(r74..r81, r4.0..r4.7)</code>, all 16 lanes</td><td><code>firstNormRun</code>, <code>fp32_o_store_first_window_summary</code></td></tr>
     <tr><td>Second epilogue window end to end: PCs 1785-1793, <code>r210..r217 = fp32Mul(r82..r89, r4.8..r4.15)</code>, anchored to the table slice, all 16 lanes</td><td><code>secondNormRun</code>, <code>secondNormEntries_eq_table</code>, <code>fp32_o_store_second_window_summary</code></td></tr>
+    <tr><td>Remaining fourteen epilogue windows end to end: PCs 1796-1953, windows 3-16 anchored to their table slices, all 128 muls covered</td><td><code>thirdRun</code> ... <code>sixteenthRun</code>, <code>fmha_remaining_windows_summary</code></td></tr>
     <tr><td>Audit reads every report: 3577 theorems, 1613 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
