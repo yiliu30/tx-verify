@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 431)
+## Status (stage 432)
 
 Done:
 
@@ -112,6 +112,8 @@ Done:
   composition laws.
 - `Intel/FmhaLseFullRunChain.lean`: the single-run composition over an
   abstract full op list.
+- `Intel/FmhaOStoreWindow.lean`: the generic `rBASE:8` store FP32 value
+  bound with source/reciprocal index functions.
 
 Remaining:
 
