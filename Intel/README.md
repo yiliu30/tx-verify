@@ -2846,6 +2846,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 467: epilogue verification status report
+
+`Intel/EPILOGUE_STATUS.md` consolidates the verified SYCL-TLA FMHA prefill
+epilogue pipeline: instruction stream, numeric model, normalization table
+and runs, program order and memory bounds, and the LSE output path, with
+the theorem pointers for each layer. No Lean declarations change in this
+stage.
+
 ## Stage 466: totality of the state-threaded ALU steps
 
 `Intel/TlaAluStepTotal.lean` proves both `tlaAluStateStep?` and
