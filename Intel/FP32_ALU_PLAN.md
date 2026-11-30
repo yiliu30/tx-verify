@@ -156,6 +156,8 @@ Done:
   frame and the table-order facts for the program-order invariant.
 - `Intel/FmhaEpilogueStoreAsm.lean`: all sixteen window store bounds at
   the parsed store instructions, through `loadStoreStep`.
+- `Intel/FmhaEpilogueWindowRun.lean`: per-instruction window frames and the
+  `runPcs_frame` list induction.
 
 Remaining:
 

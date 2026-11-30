@@ -357,6 +357,10 @@ table-order facts.
 Stage 452 instantiates all sixteen window store bounds at the parsed store
 instructions, using `loadStoreStep` as the store hypothesis.
 
+Stage 453 gives the window frames: muls with out-of-window destinations,
+stores and safe housekeeping all preserve `base..base+7`, lifted to PC lists
+by `runPcs_frame`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
