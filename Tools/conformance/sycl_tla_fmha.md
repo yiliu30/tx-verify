@@ -361,6 +361,10 @@ Stage 453 gives the window frames: muls with out-of-window destinations,
 stores and safe housekeeping all preserve `base..base+7`, lifted to PC lists
 by `runPcs_frame`.
 
+Stage 454 proves the first program-order store: the interleaved muls
+1777-1786 keep the verified `fp32Mul` values and the store at PC 1787
+writes tile values within half an ulp.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

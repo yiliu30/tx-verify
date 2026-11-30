@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 454: the first window store in program order
+
+`Intel/FmhaEpilogueOrderStore.lean` proves the first fully program-order,
+instruction-anchored store result: the actual order (muls 1777-1784, the
+second window's muls 1785-1786, store 1787) still leaves the verified
+`fp32Mul` values in `r218..r225` (`firstWindowProgramRun`), and the store
+at PC 1787 writes tile values within half an ulp of those products
+(`firstWindowProgramStore`).
+
+`FmhaEpilogueOrderStoreSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3813 theorems, 1808 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 453: window frames for the program-order run
 
 `Intel/FmhaEpilogueWindowRun.lean` gives the per-instruction window frames
