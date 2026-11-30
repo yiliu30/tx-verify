@@ -1133,6 +1133,9 @@ KNOWN = {
     "IntelGpu.lseOutputChain_ofAlu": {"Classical.choice"},
     "IntelGpu.lseOutputChain_error": {"Classical.choice"},
     "IntelGpu.fp32_lse_output_summary": {"Classical.choice"},
+    # Stage 427: the full PC 1940-1979 LSE chain.
+    "IntelGpu.lseFullChain": {"Classical.choice"},
+    "IntelGpu.fp32_lse_full_chain_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -4584,6 +4587,8 @@ THEOREMS = [
     ("Intel.FmhaLseOutputChain", "IntelGpu.lseOutputChain_ofAlu"),
     ("Intel.FmhaLseOutputChain", "IntelGpu.lseOutputChain_error"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_lse_output_summary"),
+    ("Intel.FmhaLseFullChain", "IntelGpu.lseFullChain"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_lse_full_chain_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

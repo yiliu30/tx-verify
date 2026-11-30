@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 426)
+## Status (stage 427)
 
 Done:
 
@@ -102,6 +102,8 @@ Done:
   1950-1972 software-log2 chain, with integer vs FP32 add distinguished.
 - `Intel/FmhaLseOutputChain.lean`: PC 1975/1977/1979 composition and the
   stored-tile half-ulp bound.
+- `Intel/FmhaLseFullChain.lean`: the full PC 1940-1979 software-log2 LSE
+  chain, including the `inv` MUFU budget, branch, selects and store.
 
 Remaining:
 
