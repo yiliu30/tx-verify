@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 450: housekeeping preserves the data registers
+
+`Intel/FmhaEpilogueSafe.lean` proves that every housekeeping instruction
+of the epilogue range leaves the data registers `r7..r110` and `r202..r225`
+untouched: movs and `or`s write only `r1`, `r240` or `null`, sends touch
+only the log, and labels/syncs change nothing. `fmhaEpilogueStep_safe` is
+the per-instruction frame, `fmhaEpilogueOther_safe` the decide-checked
+census over the 44 housekeeping PCs, and `fmhaEpilogueStep_otherPc_safe`
+the packaged per-PC law.
+
+`FmhaEpilogueSafeSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3766 theorems, 1770 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 449: the mul-PC program-order run
 
 `Intel/FmhaEpilogueMulRun.lean` proves that running the normalization
