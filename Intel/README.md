@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 440: the remaining fourteen epilogue windows, end to end
+
+`Intel/FmhaEpilogueRemainingWindows.lean` executes windows 3-16 of the
+epilogue normalization (PCs 1796-1953) in PC order, eight muls each. Every
+window carries a slice-equality lemma against the parser-derived table, and
+each run proves its eight destination registers equal `fp32Mul` of the
+original sources and reciprocals across all 16 lanes: `r202..r209`,
+`r7..r14`, ..., `r103..r110`.
+
+`FmhaRemainingWindowsSummary` is wired into `Fp32ModelSummary` and the
+headline. With stages 438-439 this covers all 16 windows and all 128 table
+entries. Gates: `lake build Intel`; audit **3606 theorems, 1628 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 439: the second epilogue window, end to end
 
 `Intel/FmhaEpilogueSecondWindow.lean` executes the eight normalization muls

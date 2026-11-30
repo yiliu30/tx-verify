@@ -128,10 +128,13 @@ Done:
   end to end, all 16 lanes.
 - `Intel/FmhaEpilogueSecondWindow.lean`: the eight-mul `r210:8` window run
   end to end, anchored to the second table slice.
+- `Intel/FmhaEpilogueRemainingWindows.lean`: windows 3-16 (PCs 1796-1953),
+  eight muls each, anchored to their table slices.
 
 Remaining:
 
-- The remaining 14 epilogue windows.
+- The frame/read-before-write composition of the 16 window runs into one
+  full-table run.
 - The subnormal/zero/overflow/special-value classes, the end-to-end
   composition and a bit-level FMA.
 
