@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 439: the second epilogue window, end to end
+
+`Intel/FmhaEpilogueSecondWindow.lean` executes the eight normalization muls
+at PCs 1785-1793 in PC order. `secondNormEntries_eq_table` pins the window
+to the second eight-entry slice of the parser-derived table, and
+`secondNormRun` proves the final state has `r210..r217` equal to `fp32Mul`
+of the original sources `r82..r89` and the reciprocals `r4.8..r4.15`,
+across all 16 lanes.
+
+`Fp32OStoreSecondWindowSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3577 theorems, 1613 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 438: the first epilogue window, end to end
 
 `Intel/FmhaEpilogueFirstWindow.lean` executes the eight normalization muls

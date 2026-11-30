@@ -126,9 +126,12 @@ Done:
   its strictly increasing, distinct PC order.
 - `Intel/FmhaEpilogueFirstWindow.lean`: the eight-mul `r218:8` window run
   end to end, all 16 lanes.
+- `Intel/FmhaEpilogueSecondWindow.lean`: the eight-mul `r210:8` window run
+  end to end, anchored to the second table slice.
 
 Remaining:
 
+- The remaining 14 epilogue windows.
 - The subnormal/zero/overflow/special-value classes, the end-to-end
   composition and a bit-level FMA.
 
