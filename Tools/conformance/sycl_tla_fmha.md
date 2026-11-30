@@ -250,6 +250,10 @@ and the store, proving the stored lane is `fmaResultWord` under `f32FmaOk`.
 Stage 420 runs the seven Horner steps through `fp32AluModel`, with the
 per-step `fmaResultWord` half-ulp budget and the `hornerEvalConcrete` fold.
 
+Stage 421 proves the accumulated error bound: the rational Horner fold is
+affine in its accumulator, so the chain error is bounded by the summed
+per-step half-ulps (`hornerErrBound`).
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

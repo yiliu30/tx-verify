@@ -315,7 +315,8 @@
     <tr><td>LSE MUFU budgets and log2 anchors: inv/log specs, mantissa/exponent extraction, PC 1972 concrete <code>mad</code></td><td><code>lseInv_spec</code>, <code>lseLog_spec</code>, <code>lseLogFinal_float_value</code></td></tr>
     <tr><td>LSE output path: concrete <code>mad</code> word, move to <code>r5</code>, PC 1979 store; stored lane is <code>fmaResultWord</code></td><td><code>lseMad_float_word</code>, <code>lseMad_mov_store5_concrete</code></td></tr>
     <tr><td>LSE Horner chain: seven concrete FMA steps, per-step half-ulp budget, fold to <code>hornerEvalConcrete</code></td><td><code>fmhaHornerStep_float_value</code>, <code>lseHornerChain_float_value</code></td></tr>
-    <tr><td>Audit reads every report: 3444 theorems, 1508 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Accumulated Horner error: affine rational fold, summed <code>f32HalfUlp</code> budget along the concrete run</td><td><code>hornerEvalRat_eq_const_add</code>, <code>runHornerStepsFloat_error</code></td></tr>
+    <tr><td>Audit reads every report: 3452 theorems, 1515 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

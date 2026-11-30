@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 421: the accumulated LSE Horner error
+
+`Intel/FmhaLseHornerError.lean` closes the numerical Horner chain. The exact
+rational fold is affine in its initial accumulator
+(`hornerEvalRat_eq_const_add`), so the chain error is the sum of per-step
+half-ulps rather than an amplified recurrence. `hornerErrBound` sums the
+`f32HalfUlp` budgets along the concrete run, `HornerOK` carries the per-step
+`f32FmaOk` conditions, and `runHornerStepsFloat_error` proves the accumulated
+bound. `lseHornerChain_error` instantiates PCs 1962-1968.
+
+`Fp32LseHornerErrSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3452 theorems, 1515 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 420: the LSE Horner chain under the concrete model
 
 `Intel/FmhaLseHornerFloat.lean` runs the seven Horner steps through
@@ -6212,4 +6226,5 @@ lake build Intel
 417. Stage 417: all 76 epilogue normalization muls.
 418. Stage 418: LSE MUFU specs and log2 anchors.
 419. Stage 419: the LSE mad-move-store composition.
-420. Stage 420 (this PR): the LSE Horner chain under the concrete model.
+420. Stage 420: the LSE Horner chain under the concrete model.
+421. Stage 421 (this PR): the accumulated LSE Horner error.
