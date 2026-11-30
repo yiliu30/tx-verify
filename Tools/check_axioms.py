@@ -1186,6 +1186,9 @@ KNOWN = {
     "IntelGpu.fmhaNormPcsAll_sorted": {"Classical.choice"},
     "IntelGpu.fmhaNormPcsAll_nodup": {"Classical.choice"},
     "IntelGpu.fp32_o_store_norm_ops_summary": {"Classical.choice"},
+    # Stage 438: the first epilogue window.
+    "IntelGpu.firstNormRun": {"Classical.choice"},
+    "IntelGpu.fp32_o_store_first_window_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -4679,6 +4682,8 @@ THEOREMS = [
     ("Intel.FmhaEpilogueNormOps", "IntelGpu.fmhaNormPcsAll_sorted"),
     ("Intel.FmhaEpilogueNormOps", "IntelGpu.fmhaNormPcsAll_nodup"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_o_store_norm_ops_summary"),
+    ("Intel.FmhaEpilogueFirstWindow", "IntelGpu.firstNormRun"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_o_store_first_window_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),
