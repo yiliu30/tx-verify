@@ -333,6 +333,10 @@ destinations outside the data windows.
 Stage 445 adds the IEEE-class dispatch around `fp32Mul`: NaN, infinity and
 zero laws, with normal operands falling back to the verified normal product.
 
+Stage 446 gives the housekeeping frames for the epilogue range: ALU writes
+touch only their destination, send touches only the log, labels and syncs
+change nothing.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

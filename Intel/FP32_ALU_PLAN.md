@@ -142,6 +142,8 @@ Done:
   disjointness of the housekeeping destinations.
 - `Intel/Fp32MulClass.lean`: NaN/inf/zero class dispatch around `fp32Mul`,
   with agreement on normal operands.
+- `Intel/FmhaEpilogueFrames.lean`: ALU register-write frames, send/label/
+  sync machine frames, and the PC 1959 EOT send classification.
 
 Remaining:
 
