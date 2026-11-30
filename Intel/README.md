@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 435: per-entry FP32 value laws for all 128 muls
+
+`Intel/FmhaEpilogueNormAllValue.lean` gives every entry of the complete
+normalization table a concrete FP32 value law:
+
+* `fmhaNormMulEntryAlu` reconstructs the `mul` instruction from the table;
+* `fmhaNormMulEntriesAll_alu_spec` proves every entry parses to it;
+* `fmhaNormMulEntryAlu_float_value` proves the lane write is `fp32Mul` of
+  the source and reciprocal, with the half-ulp bound.
+
+`Fp32OStoreNormAllValueSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3564 theorems, 1609 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 434: the complete epilogue normalization table
 
 The stage-433 gap was a window-truncation bug in the census: the epilogue
@@ -6431,4 +6445,5 @@ lake build Intel
 431. Stage 431: the single-run LSE chain.
 432. Stage 432: generic O-store FP32 value bound.
 433. Stage 433: epilogue O-store normalization coverage.
-434. Stage 434 (this PR): the complete epilogue normalization table.
+434. Stage 434: the complete epilogue normalization table.
+435. Stage 435 (this PR): per-entry FP32 value laws for all 128 muls.

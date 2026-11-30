@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 434)
+## Status (stage 435)
 
 Done:
 
@@ -118,6 +118,8 @@ Done:
   census (76 rows covered, 52-row gap).
 - `Intel/FmhaEpilogueNormAll.lean`: the complete 128-mul table (PCs
   1777-1965), full 16-window coverage and zero missing rows.
+- `Intel/FmhaEpilogueNormAllValue.lean`: parse and concrete FP32 value laws
+  for every one of the 128 normalization muls.
 
 Remaining:
 
