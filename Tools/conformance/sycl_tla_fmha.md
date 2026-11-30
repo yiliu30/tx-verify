@@ -275,6 +275,9 @@ Stage 427 composes the full PC 1940-1979 software-log2 LSE path: `inv` MUFU
 budget, the positive-finite branch, selects, the state-threaded ALU result,
 the final `mad` and the PC 1979 store.
 
+Stage 428 adds the model-aware runner and proves the PC 1940-1944 inv/branch
+prefix from the initial state.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

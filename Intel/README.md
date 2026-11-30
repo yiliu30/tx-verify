@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 428: the LSE inv/branch prefix, PC 1940-1944
+
+`Intel/FmhaLseInvBranch.lean` extends the runner with `math` instructions
+(`LseOpM`/`runLseOpsM`). `lseBranchOps` executes PC 1940 `inv`, the
+1941/1943 comparisons and the 1942 sign mask; `lseInvBranchPrefix` proves
+the `inv` MUFU budget and that the positive-finite branch to `_0_136` is
+taken. `Fp32LseInvBranchSummary` is wired into `Fp32ModelSummary` and the
+headline.
+
+Gates: `lake build Intel`; audit **3535 theorems, 1585 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 427: the full LSE chain, PC 1940-1979
 
 `Intel/FmhaLseFullChain.lean` composes the complete software-log2 LSE path
@@ -6331,4 +6343,5 @@ lake build Intel
 424. Stage 424: the LSE exponent select chain.
 425. Stage 425: the state-threaded LSE software-log2 chain.
 426. Stage 426: the LSE output chain.
-427. Stage 427 (this PR): the full LSE chain, PC 1940-1979.
+427. Stage 427: the full LSE chain, PC 1940-1979.
+428. Stage 428 (this PR): the LSE inv/branch prefix, PC 1940-1944.
