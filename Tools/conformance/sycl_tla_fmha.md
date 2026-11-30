@@ -262,6 +262,8 @@ Stage 423 closes the software-log2 entry decision (PCs 1941-1944), the
 subnormal compare/select sites (1949/1952/1953), the integer bias adds
 (1954/1956) and the self move (1959).
 
+Stage 424 adds PC 1950 and composes the 1950-1953 exponent select chain.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

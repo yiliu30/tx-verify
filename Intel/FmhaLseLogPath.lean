@@ -183,4 +183,25 @@ theorem lseLogFinalMad_float_value (st : TlaState)
       writeTlaMasked, Exec.laneActive]
   · exact fp32Fma_value _ _ _ hok
 
+theorem lseLogSquare_word (st : TlaState) :
+    ∃ st', tlaAluFloatStateStep? fp32AluModel st lseLogSquare = some st' ∧
+      st'.regs 2 1 = fp32Mul (st.regs 2 2) (st.regs 2 1) := by
+  refine ⟨_, rfl, ?_⟩
+  simp [lseLogSquare, fp32AluModel, readTlaSrcState, srcIndex, writeTlaMasked,
+    Exec.laneActive]
+
+theorem lseLogSquareMad_word (st : TlaState) :
+    ∃ st', tlaAluFloatStateStep? fp32AluModel st lseLogSquareMad = some st' ∧
+      st'.regs 2 1 = fmaResultWord (st.regs 2 2) (st.regs 2 2) (st.regs 2 1) := by
+  refine ⟨_, rfl, ?_⟩
+  simp [lseLogSquareMad, fp32AluModel, readTlaSrcState, srcIndex,
+    writeTlaMasked, Exec.laneActive]
+
+theorem lseLogFinalMad_word (st : TlaState) :
+    ∃ st', tlaAluFloatStateStep? fp32AluModel st lseLogFinalMad = some st' ∧
+      st'.regs 2 1 = fmaResultWord (st.regs 2 1) (st.regs 1 4) (st.regs 2 3) := by
+  refine ⟨_, rfl, ?_⟩
+  simp [lseLogFinalMad, fp32AluModel, readTlaSrcState, srcIndex,
+    writeTlaMasked, Exec.laneActive]
+
 end IntelGpu
