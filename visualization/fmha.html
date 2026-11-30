@@ -330,7 +330,8 @@
     <tr><td>O-store coverage census: 76 of 128 rows covered (9 full windows, r55 half, 6 windows uncovered)</td><td><code>fmhaOStoreCoverage</code>, <code>fp32_o_store_coverage_summary</code></td></tr>
     <tr><td>Complete epilogue normalization table: 128 muls (PC 1777-1965), all 16 store windows fully covered, zero missing rows</td><td><code>fmhaNormMulEntriesAll</code>, <code>fp32_o_store_coverage_all_summary</code></td></tr>
     <tr><td>Per-entry FP32 value laws for all 128 normalization muls: parse equality, <code>fp32Mul</code> lane value and half-ulp bound</td><td><code>fmhaNormMulEntriesAll_alu_spec</code>, <code>fmhaNormMulEntryAlu_float_value</code></td></tr>
-    <tr><td>Audit reads every report: 3564 theorems, 1609 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Normalization mul ordering: unique destinations, destination ranges, read-before-write for PC-order execution</td><td><code>fmhaNormDstRegsAll_nodup</code>, <code>fmhaNorm_read_before_write</code></td></tr>
+    <tr><td>Audit reads every report: 3568 theorems, 1609 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

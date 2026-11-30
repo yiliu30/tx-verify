@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 436: normalization mul ordering
+
+`Intel/FmhaEpilogueNormOrder.lean` proves the dependency facts needed to
+run the 128 normalization muls in PC order:
+
+* destination registers are unique;
+* destinations lie in `r7..r110` or `r202..r225`;
+* every read of a source register happens before any write to it.
+
+`Fp32OStoreNormOrderSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3568 theorems, 1609 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 435: per-entry FP32 value laws for all 128 muls
 
 `Intel/FmhaEpilogueNormAllValue.lean` gives every entry of the complete
@@ -6446,4 +6459,5 @@ lake build Intel
 432. Stage 432: generic O-store FP32 value bound.
 433. Stage 433: epilogue O-store normalization coverage.
 434. Stage 434: the complete epilogue normalization table.
-435. Stage 435 (this PR): per-entry FP32 value laws for all 128 muls.
+435. Stage 435: per-entry FP32 value laws for all 128 muls.
+436. Stage 436 (this PR): normalization mul ordering.

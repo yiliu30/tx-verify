@@ -299,6 +299,9 @@ muls, one per O-store row, and all 16 windows are fully covered.
 Stage 435 proves every table entry parses to its reconstructed `mul` and
 carries the concrete `fp32Mul` half-ulp bound.
 
+Stage 436 proves the 128 muls are schedulable in PC order: unique
+destinations, destination ranges, and read-before-write.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
