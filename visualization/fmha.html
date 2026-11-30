@@ -360,7 +360,8 @@
     <tr><td>Insertion/filter machinery for the store-interleaved prefix and piece not-store censuses</td><td><code>insertAt</code>, <code>filter_insertAt</code>, <code>all_insertAt</code>, <code>*_notStore</code>, <code>fmha_epilogue_insert_summary</code></td></tr>
     <tr><td>True-prefix window stores: literal PC range with earlier stores, half-ulp tile bounds at the actual store instructions</td><td><code>*TruePrefix</code>, <code>*TrueProgramStore</code>, <code>fmha_epilogue_true_prefix_summary</code></td></tr>
     <tr><td>ALU opcode totality: integer and float ALU tables return a result for every opcode and operands</td><td><code>tlaAluFun_some</code>, <code>tlaAluFloatFun_some</code>, <code>tla_alu_total_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4174 theorems, 2121 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>State-threaded ALU step totality: integer and float steps succeed on every instruction and state</td><td><code>tlaAluStateStep?_total</code>, <code>tlaAluFloatStateStep?_total</code>, <code>tla_alu_step_total_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4177 theorems, 2123 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

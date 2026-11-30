@@ -398,6 +398,9 @@ proves the window store bounds for the literal PC range run.
 Stage 465 proves the ALU opcode tables are total, the base facts for step
 totality over the epilogue range.
 
+Stage 466 proves the state-threaded integer and float ALU steps total on
+every instruction and state.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
