@@ -296,6 +296,9 @@ rows are covered, leaving a 52-row gap for the remaining windows.
 Stage 434 closes the gap: the complete table is PCs 1777-1965 with 128
 muls, one per O-store row, and all 16 windows are fully covered.
 
+Stage 435 proves every table entry parses to its reconstructed `mul` and
+carries the concrete `fp32Mul` half-ulp bound.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
