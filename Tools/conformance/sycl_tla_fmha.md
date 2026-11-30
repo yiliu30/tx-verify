@@ -247,6 +247,9 @@ software log2 mantissa/exponent extraction, and the PC 1972 concrete `mad`.
 Stage 419 composes PC 1975-1979: the concrete `mad` word, the move to `r5`
 and the store, proving the stored lane is `fmaResultWord` under `f32FmaOk`.
 
+Stage 420 runs the seven Horner steps through `fp32AluModel`, with the
+per-step `fmaResultWord` half-ulp budget and the `hornerEvalConcrete` fold.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
