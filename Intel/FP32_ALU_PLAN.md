@@ -173,6 +173,8 @@ Done:
 - `Intel/FmhaEpilogueStateCongr.lean`: state congruence of state-only
   steps and PC lists.
 - `Intel/FmhaEpilogueErase.lean`: store erasure preserves the run state.
+- `Intel/FmhaEpiloguePieces.lean`: piece-level state-only censuses and the
+  flatten lemma.
 
 Remaining:
 

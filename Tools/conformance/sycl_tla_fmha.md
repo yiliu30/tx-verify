@@ -386,6 +386,9 @@ every state-only instruction, lifted to PC lists.
 Stage 461 proves store erasure: dropping the store PCs from an epilogue run
 preserves the final state.
 
+Stage 462 gives piece-level state-only censuses and the flatten lemma, so
+the epilogue prefix census needs no whole-list parsing.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
