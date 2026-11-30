@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 444: the epilogue PC-range census
+
+`Intel/FmhaEpilogueCensus.lean` accounts for every instruction in PCs
+1777-1964: 188 total = 128 normalization muls + 16 O-stores + 42
+housekeeping operations (35 `mov`, 6 `or`, 1 `send.gtwy`) + 2 labels.
+`fmhaEpilogueAluPcs_eq` pins the ALU subset to `fmhaNormPcsAll` and
+`fmhaEpilogueStorePcs_eq` pins the store subset to `fmhaOStorePcs`. The 42
+housekeeping destinations are only `r1.5`, `r1.6`, `r1.10`, `r1.11`,
+`r240`, `null` — outside the data windows `r7..r110` and `r202..r225`.
+
+`FmhaEpilogueCensusSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3671 theorems, 1689 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 443: the sixteen epilogue store PCs
 
 `Intel/FmhaOStorePcs.lean` pins the 16 O-store PCs of the epilogue

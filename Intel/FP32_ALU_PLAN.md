@@ -137,6 +137,9 @@ Done:
   `rBASE:8` O-store, with a lane-aware store bound and 16 window theorems.
 - `Intel/FmhaOStorePcs.lean`: the 16 store PCs, their parsed instructions,
   and the window-order correspondence with the normalization windows.
+- `Intel/FmhaEpilogueCensus.lean`: the full PC 1777-1964 census (128 muls,
+  16 stores, 42 housekeeping ops, 2 labels) and the data-register
+  disjointness of the housekeeping destinations.
 
 Remaining:
 
