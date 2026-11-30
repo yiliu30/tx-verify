@@ -362,7 +362,8 @@
     <tr><td>ALU opcode totality: integer and float ALU tables return a result for every opcode and operands</td><td><code>tlaAluFun_some</code>, <code>tlaAluFloatFun_some</code>, <code>tla_alu_total_summary</code></td></tr>
     <tr><td>State-threaded ALU step totality: integer and float steps succeed on every instruction and state</td><td><code>tlaAluStateStep?_total</code>, <code>tlaAluFloatStateStep?_total</code>, <code>tla_alu_step_total_summary</code></td></tr>
     <tr><td>Per-class epilogue step totality: table ALU, block2d stores with parsed addresses, and housekeeping succeed from any machine</td><td><code>fmhaEpilogueStep_total_alu</code>, <code>fmhaEpilogueStep_total_store</code>, <code>fmha_epilogue_step_total_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4185 theorems, 2131 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Range-level totality: any epilogue PC list whose instructions are total executes from any machine</td><td><code>FmhaStepTotal</code>, <code>fmhaEpilogueStep_total_of</code>, <code>runPcs_total</code>, <code>fmha_epilogue_range_total_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4188 theorems, 2134 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

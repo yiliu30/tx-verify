@@ -184,6 +184,8 @@ Done:
 - `Intel/TlaAluStepTotal.lean`: totality of the state-threaded ALU steps.
 - `Intel/FmhaEpilogueStepTotal.lean`: per-class totality of the epilogue
   step.
+- `Intel/FmhaEpilogueRangeTotal.lean`: the per-PC total predicate and
+  range-level run totality.
 
 Remaining:
 

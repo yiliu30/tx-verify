@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 469: range-level totality of the epilogue step
+
+`Intel/FmhaEpilogueRangeTotal.lean` adds `FmhaStepTotal`, the per-PC
+executability predicate (ALU parses, stores with parsed addresses, and the
+housekeeping classes), and `runPcs_total`: any epilogue PC list whose
+instructions are all total executes successfully from any machine.
+
+`FmhaEpilogueRangeTotalSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4188 theorems, 2134 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 468: per-class totality of the epilogue step
 
 `Intel/FmhaEpilogueStepTotal.lean` proves every epilogue instruction class
