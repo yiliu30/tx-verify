@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 447: the float-aware epilogue step
+
+`Intel/FmhaEpilogueStep.lean` adds `fmhaEpilogueStep`: table ALU
+instructions run through the verified FP32 model, plain block2d stores run
+through the store semantics, and everything else falls back to the FMHA
+dispatcher. Bridge lemmas connect the step to every mul PC of the
+normalization table (`fmhaEpilogueStep_mulPC`), every store PC
+(`fmhaEpilogueStep_store*`), and every housekeeping PC
+(`fmhaEpilogueStep_otherPC`).
+
+`FmhaEpilogueStepSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3733 theorems, 1738 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 446: frames for the epilogue housekeeping instructions
 
 `Intel/FmhaEpilogueFrames.lean` proves what the housekeeping instructions

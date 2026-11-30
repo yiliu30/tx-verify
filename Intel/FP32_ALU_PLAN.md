@@ -144,6 +144,8 @@ Done:
   with agreement on normal operands.
 - `Intel/FmhaEpilogueFrames.lean`: ALU register-write frames, send/label/
   sync machine frames, and the PC 1959 EOT send classification.
+- `Intel/FmhaEpilogueStep.lean`: the float-aware epilogue step and its
+  mul/store/housekeeping PC bridges.
 
 Remaining:
 
