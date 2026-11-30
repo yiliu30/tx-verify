@@ -1136,6 +1136,10 @@ KNOWN = {
     # Stage 427: the full PC 1940-1979 LSE chain.
     "IntelGpu.lseFullChain": {"Classical.choice"},
     "IntelGpu.fp32_lse_full_chain_summary": {"Classical.choice"},
+    # Stage 428: the PC 1940-1944 inv/branch prefix.
+    "IntelGpu.lseAbsMask_frame22": {"Classical.choice"},
+    "IntelGpu.lseInvBranchPrefix": {"Classical.choice"},
+    "IntelGpu.fp32_lse_inv_branch_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -4589,6 +4593,9 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fp32_lse_output_summary"),
     ("Intel.FmhaLseFullChain", "IntelGpu.lseFullChain"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_lse_full_chain_summary"),
+    ("Intel.FmhaLseInvBranch", "IntelGpu.lseAbsMask_frame22"),
+    ("Intel.FmhaLseInvBranch", "IntelGpu.lseInvBranchPrefix"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_lse_inv_branch_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),
