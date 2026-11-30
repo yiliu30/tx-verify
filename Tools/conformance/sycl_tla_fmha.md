@@ -284,6 +284,9 @@ Stage 429 adds the reusable model-aware runner bridge, append law and
 Stage 430 adds the generic branch+prefix+tail and ALU+tail composition laws
 for the single-run 1940-1979 chain.
 
+Stage 431 packages the branch, prefix, ALU and output ops into one runner
+result over an abstract full op list.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

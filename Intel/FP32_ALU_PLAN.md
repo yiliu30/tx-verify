@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 430)
+## Status (stage 431)
 
 Done:
 
@@ -110,6 +110,8 @@ Done:
   and 1950-1953 prefix composition.
 - `Intel/FmhaLseFullRun.lean`: the branch+prefix+tail and ALU+tail
   composition laws.
+- `Intel/FmhaLseFullRunChain.lean`: the single-run composition over an
+  abstract full op list.
 
 Remaining:
 
