@@ -350,6 +350,10 @@ Stage 450 proves the housekeeping instructions preserve the data registers:
 movs and `or`s write only `r1`, `r240` or `null`, sends touch the log, and
 labels/syncs change nothing.
 
+Stage 451 extends the housekeeping frame to the protected set `r4` and
+`r7..r225` and packages the destination uniqueness and read-before-write
+table-order facts.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
