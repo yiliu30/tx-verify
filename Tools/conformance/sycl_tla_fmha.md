@@ -319,6 +319,10 @@ Stage 441 composes the whole table: `fmhaNormAllRun` executes all 128 muls
 from any state and proves every destination register equals `fp32Mul` of the
 original source and reciprocal across all 16 lanes.
 
+Stage 442 connects registers to memory: for each of the 16 windows, the
+store after the window writes tile values within half an ulp of `fp32Mul` of
+the pre-window source and reciprocal.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

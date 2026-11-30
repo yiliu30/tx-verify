@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 442: epilogue store windows, from registers to memory
+
+`Intel/FmhaEpilogueStoreWindow.lean` runs each window and then its
+`rBASE:8` O-store. `storeWindow_fp32_value_lane` generalizes the stage-432
+store bound to a per-row reciprocal lane, and `fmhaNormWindowAux` packages
+the decide-checked window hypotheses for the stage-441 induction. The 16
+`*WindowStore` theorems prove every active stored tile value is within half
+an ulp of `fp32Mul` of the pre-window source and reciprocal.
+
+`FmhaEpilogueStoreSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3633 theorems, 1651 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 441: the full 128-mul normalization run, end to end
 
 `Intel/FmhaEpilogueFullRun.lean` runs `fmhaNormMulOps` (all 128 muls, PCs

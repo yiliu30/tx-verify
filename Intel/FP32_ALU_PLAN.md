@@ -133,6 +133,8 @@ Done:
 - `Intel/FmhaEpilogueFullRun.lean`: the full 128-mul `fmhaNormMulOps` run
   from any state, with `writeTlaMasked` frame/value lemmas and an induction
   carrying a frame condition.
+- `Intel/FmhaEpilogueStoreWindow.lean`: each window run followed by its
+  `rBASE:8` O-store, with a lane-aware store bound and 16 window theorems.
 
 Remaining:
 

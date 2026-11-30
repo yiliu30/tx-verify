@@ -336,7 +336,8 @@
     <tr><td>Second epilogue window end to end: PCs 1785-1793, <code>r210..r217 = fp32Mul(r82..r89, r4.8..r4.15)</code>, anchored to the table slice, all 16 lanes</td><td><code>secondNormRun</code>, <code>secondNormEntries_eq_table</code>, <code>fp32_o_store_second_window_summary</code></td></tr>
     <tr><td>Remaining fourteen epilogue windows end to end: PCs 1796-1953, windows 3-16 anchored to their table slices, all 128 muls covered</td><td><code>thirdRun</code> ... <code>sixteenthRun</code>, <code>fmha_remaining_windows_summary</code></td></tr>
     <tr><td>Full 128-mul normalization run: <code>fmhaNormMulOps</code> executes from any state; every destination register = <code>fp32Mul</code> of the original source and reciprocal, 16 lanes</td><td><code>fmhaNormAllRun</code>, <code>fmha_norm_all_run_summary</code></td></tr>
-    <tr><td>Audit reads every report: 3614 theorems, 1632 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Epilogue store windows: each window run plus its <code>rBASE:8</code> store; stored tile within half an ulp of <code>fp32Mul</code> of the pre-window source and reciprocal</td><td><code>storeWindow_fp32_value_lane</code>, <code>*WindowStore</code>, <code>fmha_epilogue_store_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3633 theorems, 1651 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
