@@ -154,6 +154,8 @@ Done:
   the decide-checked census over the 44 housekeeping PCs.
 - `Intel/FmhaEpilogueOrder.lean`: the protected-register housekeeping
   frame and the table-order facts for the program-order invariant.
+- `Intel/FmhaEpilogueStoreAsm.lean`: all sixteen window store bounds at
+  the parsed store instructions, through `loadStoreStep`.
 
 Remaining:
 

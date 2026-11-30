@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 452: window store bounds at the actual instructions
+
+`Intel/FmhaEpilogueStoreAsm.lean` instantiates every window store theorem
+at the parsed `store_block2d.ugm.d32.a64 [r1:1]` instruction of its PC,
+with the store hypothesis stated through `TlaBlock2d.loadStoreStep` (the
+machine semantics). `loadStoreStep_store` bridges that to the window store
+function. The sixteen `*WindowStoreAsm` theorems give the half-ulp memory
+bound directly for the dump's instructions.
+
+`FmhaEpilogueStoreAsmSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3799 theorems, 1796 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 451: protected-register frames and table-order facts
 
 `Intel/FmhaEpilogueOrder.lean` strengthens the housekeeping frame to the
