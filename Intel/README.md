@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 451: protected-register frames and table-order facts
+
+`Intel/FmhaEpilogueOrder.lean` strengthens the housekeeping frame to the
+protected set `r4` and `r7..r225` (normalization destinations, sources and
+the reciprocal register) and packages the table-order facts needed by the
+program-order invariant: destination uniqueness, `dst ≠ 4`, every source
+and destination protected, and the later-writer form of read-before-write.
+
+`FmhaEpilogueProtectedSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3781 theorems, 1778 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 450: housekeeping preserves the data registers
 
 `Intel/FmhaEpilogueSafe.lean` proves that every housekeeping instruction

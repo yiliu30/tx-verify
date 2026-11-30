@@ -152,6 +152,8 @@ Done:
   model run, with the register value law on the actual PCs.
 - `Intel/FmhaEpilogueSafe.lean`: the housekeeping data-register frame and
   the decide-checked census over the 44 housekeeping PCs.
+- `Intel/FmhaEpilogueOrder.lean`: the protected-register housekeeping
+  frame and the table-order facts for the program-order invariant.
 
 Remaining:
 
