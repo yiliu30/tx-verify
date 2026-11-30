@@ -135,6 +135,8 @@ Done:
   carrying a frame condition.
 - `Intel/FmhaEpilogueStoreWindow.lean`: each window run followed by its
   `rBASE:8` O-store, with a lane-aware store bound and 16 window theorems.
+- `Intel/FmhaOStorePcs.lean`: the 16 store PCs, their parsed instructions,
+  and the window-order correspondence with the normalization windows.
 
 Remaining:
 

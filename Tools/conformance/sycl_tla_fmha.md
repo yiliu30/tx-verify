@@ -323,6 +323,9 @@ Stage 442 connects registers to memory: for each of the 16 windows, the
 store after the window writes tile values within half an ulp of `fp32Mul` of
 the pre-window source and reciprocal.
 
+Stage 443 pins the 16 epilogue store PCs and proves each parses to its
+`store_block2d.ugm.d32.a64 [r1:1]` window, in normalization-window order.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
