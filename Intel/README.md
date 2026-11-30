@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 423: LSE control predicates and data sites
+
+`Intel/FmhaLseControl.lean` closes the software-log2 entry decision and the
+remaining data sites:
+
+* PCs 1941/1943 set `f3.0` from `0 < r2.2` and the masked finite check;
+* PC 1942 masks the sign bit, and PC 1944 jumps to `_0_136` (PC 1948);
+* `lseSoftwarePath` composes those steps and proves the jump is taken for a
+  positive finite input;
+* PCs 1949/1952/1953 cover the subnormal comparison and the two selects;
+* PCs 1954/1956 are the integer bias adds, and PC 1959 is a self move.
+
+`Fp32LseControlSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3508 theorems, 1562 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 422: the software-log2 float path and immediate parsing
 
 The dump exposed a parser bug: hex ALU immediates such as `0x4B000000:f`
@@ -6250,4 +6266,5 @@ lake build Intel
 419. Stage 419: the LSE mad-move-store composition.
 420. Stage 420: the LSE Horner chain under the concrete model.
 421. Stage 421: the accumulated LSE Horner error.
-422. Stage 422 (this PR): the software-log2 float path and immediate parsing.
+422. Stage 422: the software-log2 float path and immediate parsing.
+423. Stage 423 (this PR): LSE control predicates and data sites.
