@@ -278,6 +278,9 @@ the final `mad` and the PC 1979 store.
 Stage 428 adds the model-aware runner and proves the PC 1940-1944 inv/branch
 prefix from the initial state.
 
+Stage 429 adds the reusable model-aware runner bridge, append law and
+1950-1953 prefix composition.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

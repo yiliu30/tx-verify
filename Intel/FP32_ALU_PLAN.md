@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 428)
+## Status (stage 429)
 
 Done:
 
@@ -106,6 +106,8 @@ Done:
   chain, including the `inv` MUFU budget, branch, selects and store.
 - `Intel/FmhaLseInvBranch.lean`: the model-aware `LseOpM` runner and the
   PC 1940-1944 inv/branch prefix.
+- `Intel/FmhaLseRunCompose.lean`: the model-aware runner bridge, append law
+  and 1950-1953 prefix composition.
 
 Remaining:
 
