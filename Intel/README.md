@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 427: the full LSE chain, PC 1940-1979
+
+`Intel/FmhaLseFullChain.lean` composes the complete software-log2 LSE path
+for a positive finite input:
+
+* PC 1940 `inv` with its `MufuModel.Spec` error budget;
+* PCs 1941-1944, proving the `_0_136` jump is taken;
+* PCs 1950-1953, exposing the selected exponent and mantissa;
+* PCs 1954-1972, the state-threaded `lseAluWord` result;
+* PCs 1975-1979, the concrete `mad`, move and store.
+
+The theorem carries the remaining step equalities, the final `f32FmaOk`, and
+the store data. `Fp32LseFullChainSummary` is wired into `Fp32ModelSummary`
+and the headline. Gates: `lake build Intel`; audit **3532 theorems, 1583
+documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 426: the LSE output chain
 
 `Intel/FmhaLseOutputChain.lean` composes the software-log2 result through
@@ -6314,4 +6330,5 @@ lake build Intel
 423. Stage 423: LSE control predicates and data sites.
 424. Stage 424: the LSE exponent select chain.
 425. Stage 425: the state-threaded LSE software-log2 chain.
-426. Stage 426 (this PR): the LSE output chain.
+426. Stage 426: the LSE output chain.
+427. Stage 427 (this PR): the full LSE chain, PC 1940-1979.

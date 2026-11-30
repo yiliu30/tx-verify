@@ -321,7 +321,8 @@
     <tr><td>LSE exponent select chain: PC 1950 <code>-23.0</code> load and the 1950-1953 selects</td><td><code>lseLogNeg23_value</code>, <code>lseLogSelectChain</code></td></tr>
     <tr><td>State-threaded software-log2 chain: PC 1950-1972 through the <code>LseOp</code> runner; integer bias adds use integer ALU</td><td><code>lseAluChain</code>, <code>lseSoftwareChain</code></td></tr>
     <tr><td>LSE output chain: PC 1975/1977/1979 stored tile is the concrete <code>fmaResultWord</code>, within half an ulp</td><td><code>lseOutputChain</code>, <code>lseOutputChain_error</code></td></tr>
-    <tr><td>Audit reads every report: 3530 theorems, 1581 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Full LSE chain PC 1940-1979: inv MUFU budget, positive-finite branch, selects, software-log2 ALU result, final mad and store</td><td><code>lseFullChain</code>, <code>fp32_lse_full_chain_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3532 theorems, 1583 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

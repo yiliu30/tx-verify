@@ -271,6 +271,10 @@ integer ALU step.
 Stage 426 composes PC 1975-1979: the stored tile is the concrete
 `fmaResultWord` of the software-log2 result and is within half an ulp.
 
+Stage 427 composes the full PC 1940-1979 software-log2 LSE path: `inv` MUFU
+budget, the positive-finite branch, selects, the state-threaded ALU result,
+the final `mad` and the PC 1979 store.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
