@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 443: the sixteen epilogue store PCs
+
+`Intel/FmhaOStorePcs.lean` pins the 16 O-store PCs of the epilogue
+(1787, 1798, 1809, ..., 1956), proves the parsed instruction at each PC, and
+shows the store windows are exactly the normalization windows in order,
+`r218:8` through `r103:8`, all `store_block2d.ugm.d32.a64 [r1:1]`. The
+`fmhaOStoreTable` pairing ties every PC to its parsed `TlaBlock2d`.
+
+`FmhaOStorePcsSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3655 theorems, 1673 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 442: epilogue store windows, from registers to memory
 
 `Intel/FmhaEpilogueStoreWindow.lean` runs each window and then its
