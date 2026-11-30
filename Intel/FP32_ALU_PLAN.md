@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 424)
+## Status (stage 425)
 
 Done:
 
@@ -98,6 +98,8 @@ Done:
   subnormal compare/select sites, the integer bias adds and the self move.
 - `Intel/FmhaLseSelectChain.lean`: PC 1950 and the 1950-1953 exponent select
   chain.
+- `Intel/FmhaLseChain.lean`: the `LseOp` runner and the state-threaded
+  1950-1972 software-log2 chain, with integer vs FP32 add distinguished.
 
 Remaining:
 

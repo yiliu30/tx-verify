@@ -264,6 +264,10 @@ subnormal compare/select sites (1949/1952/1953), the integer bias adds
 
 Stage 424 adds PC 1950 and composes the 1950-1953 exponent select chain.
 
+Stage 425 adds the `LseOp` runner and composes PC 1950 through PC 1972 as a
+single state-threaded software-log2 chain; the integer bias adds use the
+integer ALU step.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
