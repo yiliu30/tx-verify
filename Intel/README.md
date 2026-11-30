@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 432: generic O-store FP32 value bound
+
+`Intel/FmhaOStoreWindow.lean` specializes the generic `rBASE:8` store law to
+an `fp32Mul` normalization: `storeWindow_fp32_value` bounds the stored tile
+by half an ulp of the source-times-reciprocal product. The source and
+reciprocal indices are functions, so the same theorem covers every
+epilogue store window. `Fp32OStoreWindowSummary` is wired into
+`Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3547 theorems, 1597 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 431: the single-run LSE chain
 
 `Intel/FmhaLseFullRunChain.lean` packages the branch, select prefix, ALU
@@ -6387,4 +6399,5 @@ lake build Intel
 428. Stage 428: the LSE inv/branch prefix, PC 1940-1944.
 429. Stage 429: model-aware LSE runner composition.
 430. Stage 430: generic full-run composition.
-431. Stage 431 (this PR): the single-run LSE chain.
+431. Stage 431: the single-run LSE chain.
+432. Stage 432 (this PR): generic O-store FP32 value bound.

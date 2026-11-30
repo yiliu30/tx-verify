@@ -287,6 +287,9 @@ for the single-run 1940-1979 chain.
 Stage 431 packages the branch, prefix, ALU and output ops into one runner
 result over an abstract full op list.
 
+Stage 432 generalizes the epilogue O-store value bound to any `rBASE:8`
+window with an `fp32Mul` normalization.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
