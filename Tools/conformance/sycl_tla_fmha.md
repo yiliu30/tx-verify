@@ -308,6 +308,10 @@ strictly increasing and distinct.
 Stage 438 runs the first eight-mul window (PCs 1777-1784) end to end and
 proves the `r218..r225` values for all 16 lanes.
 
+Stage 439 runs the second eight-mul window (PCs 1785-1793) end to end,
+anchors it to the second slice of the parser-derived table, and proves the
+`r210..r217` values for all 16 lanes.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

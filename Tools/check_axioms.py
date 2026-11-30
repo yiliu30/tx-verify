@@ -1189,6 +1189,10 @@ KNOWN = {
     # Stage 438: the first epilogue window.
     "IntelGpu.firstNormRun": {"Classical.choice"},
     "IntelGpu.fp32_o_store_first_window_summary": {"Classical.choice"},
+    # Stage 439: the second epilogue window.
+    "IntelGpu.secondNormEntries_eq_table": {"Classical.choice"},
+    "IntelGpu.secondNormRun": {"Classical.choice"},
+    "IntelGpu.fp32_o_store_second_window_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -4684,6 +4688,9 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fp32_o_store_norm_ops_summary"),
     ("Intel.FmhaEpilogueFirstWindow", "IntelGpu.firstNormRun"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_o_store_first_window_summary"),
+    ("Intel.FmhaEpilogueSecondWindow", "IntelGpu.secondNormEntries_eq_table"),
+    ("Intel.FmhaEpilogueSecondWindow", "IntelGpu.secondNormRun"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_o_store_second_window_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),
