@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 420)
+## Status (stage 421)
 
 Done:
 
@@ -89,10 +89,12 @@ Done:
   word, the move and the store, ending in `fmaResultWord`.
 - `Intel/FmhaLseHornerFloat.lean`: the seven-step Horner fold through the
   concrete model, with the per-step half-ulp budget and `hornerEvalConcrete`.
+- `Intel/FmhaLseHornerError.lean`: the affine rational fold, the summed
+  `hornerErrBound`, and the accumulated chain-error theorem.
 
 Remaining:
 
-- The accumulated LSE Horner chain-error bound.
+- The missing LSE 1951-1971 sites and control predicates.
 - Subnormal/zero/overflow/special-value classes and a bit-level FMA.
 
 ## Acceptance
