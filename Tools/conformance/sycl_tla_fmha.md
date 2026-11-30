@@ -346,6 +346,10 @@ store-state preservation for all sixteen store PCs.
 Stage 449 shows the mul-PC program-order run equals the model run: every
 data register carries the verified `fp32Mul` value on the actual PCs.
 
+Stage 450 proves the housekeeping instructions preserve the data registers:
+movs and `or`s write only `r1`, `r240` or `null`, sends touch the log, and
+labels/syncs change nothing.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

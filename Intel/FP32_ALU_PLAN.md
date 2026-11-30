@@ -150,6 +150,8 @@ Done:
   the store-state preservation for all sixteen store PCs.
 - `Intel/FmhaEpilogueMulRun.lean`: the mul-PC program-order run equals the
   model run, with the register value law on the actual PCs.
+- `Intel/FmhaEpilogueSafe.lean`: the housekeeping data-register frame and
+  the decide-checked census over the 44 housekeeping PCs.
 
 Remaining:
 
