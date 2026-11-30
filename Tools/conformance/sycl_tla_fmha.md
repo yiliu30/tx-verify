@@ -315,6 +315,10 @@ anchors it to the second slice of the parser-derived table, and proves the
 Stage 440 runs the remaining fourteen windows (PCs 1796-1953), each anchored
 to its table slice, completing all 16 windows and 128 muls.
 
+Stage 441 composes the whole table: `fmhaNormAllRun` executes all 128 muls
+from any state and proves every destination register equals `fp32Mul` of the
+original source and reciprocal across all 16 lanes.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

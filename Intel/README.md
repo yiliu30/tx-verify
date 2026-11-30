@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 441: the full 128-mul normalization run, end to end
+
+`Intel/FmhaEpilogueFullRun.lean` runs `fmhaNormMulOps` (all 128 muls, PCs
+1777-1965) from any state. The support lemmas are a `writeTlaMasked`
+frame/value pair, `fmhaNormMulStep` for one table entry, and
+`fmhaNormMulRunAux`, an induction over an abstract entry list carrying a
+frame condition. `fmhaNormAllRun` proves every destination register holds
+`fp32Mul` of the original source and reciprocal across all 16 lanes,
+consuming the destination uniqueness, destination range, read-before-write
+and PC-order facts from stages 436-437.
+
+`FmhaNormAllRunSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3614 theorems, 1632 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 440: the remaining fourteen epilogue windows, end to end
 
 `Intel/FmhaEpilogueRemainingWindows.lean` executes windows 3-16 of the

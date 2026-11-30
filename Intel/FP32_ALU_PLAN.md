@@ -130,11 +130,12 @@ Done:
   end to end, anchored to the second table slice.
 - `Intel/FmhaEpilogueRemainingWindows.lean`: windows 3-16 (PCs 1796-1953),
   eight muls each, anchored to their table slices.
+- `Intel/FmhaEpilogueFullRun.lean`: the full 128-mul `fmhaNormMulOps` run
+  from any state, with `writeTlaMasked` frame/value lemmas and an induction
+  carrying a frame condition.
 
 Remaining:
 
-- The frame/read-before-write composition of the 16 window runs into one
-  full-table run.
 - The subnormal/zero/overflow/special-value classes, the end-to-end
   composition and a bit-level FMA.
 
