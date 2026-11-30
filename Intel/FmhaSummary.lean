@@ -92,6 +92,7 @@ public import Intel.FmhaEpilogueOrder
 public import Intel.FmhaEpilogueStoreAsm
 public import Intel.FmhaEpilogueWindowRun
 public import Intel.FmhaEpilogueOrderStore
+public import Intel.FmhaEpilogueOrderAll
 public import Intel.FmhaScheduler256
 public import Intel.FmhaLaunchBridge
 public import Intel.FmhaLoop
@@ -3132,6 +3133,267 @@ theorem fmha_epilogue_order_store_summary : FmhaEpilogueOrderStoreSummary :=
   { run := firstWindowProgramRun
     store := firstWindowProgramStore }
 
+/-- Every remaining window store in its actual program order. -/
+structure FmhaEpilogueOrderAllSummary where
+  secondRun : ∀ (m m1 m' : TlaFullMachine), runPcs m secondPrefix = some m1 →
+    runPcs m1 secondInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (210 + i) k = fp32Mul (m.state.regs (82 + i) k) (m.state.regs 4 (8 + i))
+  secondStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m secondPrefix = some m1 → runPcs m1 secondInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1798 = some p →
+    parseTlaAddr store1798.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1798.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (82 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (82 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (82 + row) col) (m.state.regs 4 (8 + row)))
+  thirdRun : ∀ (m m1 m' : TlaFullMachine), runPcs m thirdPrefix = some m1 →
+    runPcs m1 thirdInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (202 + i) k = fp32Mul (m.state.regs (90 + i) k) (m.state.regs 4 (0 + i))
+  thirdStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m thirdPrefix = some m1 → runPcs m1 thirdInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1809 = some p →
+    parseTlaAddr store1809.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1809.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (90 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (90 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (90 + row) col) (m.state.regs 4 (0 + row)))
+  fourthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m fourthPrefix = some m1 →
+    runPcs m1 fourthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (7 + i) k = fp32Mul (m.state.regs (98 + i) k) (m.state.regs 4 (8 + i))
+  fourthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m fourthPrefix = some m1 → runPcs m1 fourthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1821 = some p →
+    parseTlaAddr store1821.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1821.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (98 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (98 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (98 + row) col) (m.state.regs 4 (8 + row)))
+  fifthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m fifthPrefix = some m1 →
+    runPcs m1 fifthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (15 + i) k = fp32Mul (m.state.regs (106 + i) k) (m.state.regs 4 (0 + i))
+  fifthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m fifthPrefix = some m1 → runPcs m1 fifthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1832 = some p →
+    parseTlaAddr store1832.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1832.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (106 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (106 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (106 + row) col) (m.state.regs 4 (0 + row)))
+  sixthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m sixthPrefix = some m1 →
+    runPcs m1 sixthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (23 + i) k = fp32Mul (m.state.regs (114 + i) k) (m.state.regs 4 (8 + i))
+  sixthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m sixthPrefix = some m1 → runPcs m1 sixthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1844 = some p →
+    parseTlaAddr store1844.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1844.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (114 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (114 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (114 + row) col) (m.state.regs 4 (8 + row)))
+  seventhRun : ∀ (m m1 m' : TlaFullMachine), runPcs m seventhPrefix = some m1 →
+    runPcs m1 seventhInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (31 + i) k = fp32Mul (m.state.regs (122 + i) k) (m.state.regs 4 (0 + i))
+  seventhStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m seventhPrefix = some m1 → runPcs m1 seventhInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1855 = some p →
+    parseTlaAddr store1855.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1855.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (122 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (122 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (122 + row) col) (m.state.regs 4 (0 + row)))
+  eighthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m eighthPrefix = some m1 →
+    runPcs m1 eighthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (39 + i) k = fp32Mul (m.state.regs (130 + i) k) (m.state.regs 4 (8 + i))
+  eighthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m eighthPrefix = some m1 → runPcs m1 eighthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1867 = some p →
+    parseTlaAddr store1867.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1867.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (130 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (130 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (130 + row) col) (m.state.regs 4 (8 + row)))
+  ninthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m ninthPrefix = some m1 →
+    runPcs m1 ninthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (47 + i) k = fp32Mul (m.state.regs (138 + i) k) (m.state.regs 4 (0 + i))
+  ninthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m ninthPrefix = some m1 → runPcs m1 ninthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1878 = some p →
+    parseTlaAddr store1878.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1878.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (138 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (138 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (138 + row) col) (m.state.regs 4 (0 + row)))
+  tenthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m tenthPrefix = some m1 →
+    runPcs m1 tenthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (55 + i) k = fp32Mul (m.state.regs (146 + i) k) (m.state.regs 4 (8 + i))
+  tenthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m tenthPrefix = some m1 → runPcs m1 tenthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1890 = some p →
+    parseTlaAddr store1890.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1890.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (146 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (146 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (146 + row) col) (m.state.regs 4 (8 + row)))
+  eleventhRun : ∀ (m m1 m' : TlaFullMachine), runPcs m eleventhPrefix = some m1 →
+    runPcs m1 eleventhInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (63 + i) k = fp32Mul (m.state.regs (154 + i) k) (m.state.regs 4 (0 + i))
+  eleventhStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m eleventhPrefix = some m1 → runPcs m1 eleventhInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1901 = some p →
+    parseTlaAddr store1901.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1901.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (154 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (154 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (154 + row) col) (m.state.regs 4 (0 + row)))
+  twelfthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m twelfthPrefix = some m1 →
+    runPcs m1 twelfthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (71 + i) k = fp32Mul (m.state.regs (162 + i) k) (m.state.regs 4 (8 + i))
+  twelfthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m twelfthPrefix = some m1 → runPcs m1 twelfthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1913 = some p →
+    parseTlaAddr store1913.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1913.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (162 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (162 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (162 + row) col) (m.state.regs 4 (8 + row)))
+  thirteenthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m thirteenthPrefix = some m1 →
+    runPcs m1 thirteenthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (79 + i) k = fp32Mul (m.state.regs (170 + i) k) (m.state.regs 4 (0 + i))
+  thirteenthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m thirteenthPrefix = some m1 → runPcs m1 thirteenthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1924 = some p →
+    parseTlaAddr store1924.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1924.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (170 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (170 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (170 + row) col) (m.state.regs 4 (0 + row)))
+  fourteenthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m fourteenthPrefix = some m1 →
+    runPcs m1 fourteenthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (87 + i) k = fp32Mul (m.state.regs (178 + i) k) (m.state.regs 4 (8 + i))
+  fourteenthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m fourteenthPrefix = some m1 → runPcs m1 fourteenthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1936 = some p →
+    parseTlaAddr store1936.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1936.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (178 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (178 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (178 + row) col) (m.state.regs 4 (8 + row)))
+  fifteenthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m fifteenthPrefix = some m1 →
+    runPcs m1 fifteenthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (95 + i) k = fp32Mul (m.state.regs (186 + i) k) (m.state.regs 4 (0 + i))
+  fifteenthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m fifteenthPrefix = some m1 → runPcs m1 fifteenthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1947 = some p →
+    parseTlaAddr store1947.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1947.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (186 + row) col) (m.state.regs 4 (0 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (186 + row) col) *
+          f32SignedValue (m.state.regs 4 (0 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (186 + row) col) (m.state.regs 4 (0 + row)))
+  sixteenthRun : ∀ (m m1 m' : TlaFullMachine), runPcs m sixteenthPrefix = some m1 →
+    runPcs m1 sixteenthInter = some m' → ∀ i < 8, ∀ k < 16,
+      m'.state.regs (103 + i) k = fp32Mul (m.state.regs (194 + i) k) (m.state.regs 4 (8 + i))
+  sixteenthStore : ∀ (m m1 m' : TlaFullMachine) (mem : TlaMem) (bti : Nat → Word)
+    (p : TlaState × TlaMem) (a : TlaAddr),
+    runPcs m sixteenthPrefix = some m1 → runPcs m1 sixteenthInter = some m' →
+    TlaBlock2d.loadStoreStep m'.state mem bti store1956 = some p →
+    parseTlaAddr store1956.addr = some a →
+    ∀ (row col : Nat), row < 8 → col < 8 →
+      store1956.exec.elementActive (row * 8 + col) = true →
+      f32MulOk (m.state.regs (194 + row) col) (m.state.regs 4 (8 + row)) →
+      (f32SignedValue (p.2.loadTile (a.effAddr m'.state bti) (row * 8 + col)) -
+        f32SignedValue (m.state.regs (194 + row) col) *
+          f32SignedValue (m.state.regs 4 (8 + row))).abs ≤
+        f32HalfUlp (fp32Mul (m.state.regs (194 + row) col) (m.state.regs 4 (8 + row)))
+
+theorem fmha_epilogue_order_all_summary : FmhaEpilogueOrderAllSummary :=
+  { secondRun := secondWindowProgramRun
+    secondStore := secondWindowProgramStore
+    thirdRun := thirdWindowProgramRun
+    thirdStore := thirdWindowProgramStore
+    fourthRun := fourthWindowProgramRun
+    fourthStore := fourthWindowProgramStore
+    fifthRun := fifthWindowProgramRun
+    fifthStore := fifthWindowProgramStore
+    sixthRun := sixthWindowProgramRun
+    sixthStore := sixthWindowProgramStore
+    seventhRun := seventhWindowProgramRun
+    seventhStore := seventhWindowProgramStore
+    eighthRun := eighthWindowProgramRun
+    eighthStore := eighthWindowProgramStore
+    ninthRun := ninthWindowProgramRun
+    ninthStore := ninthWindowProgramStore
+    tenthRun := tenthWindowProgramRun
+    tenthStore := tenthWindowProgramStore
+    eleventhRun := eleventhWindowProgramRun
+    eleventhStore := eleventhWindowProgramStore
+    twelfthRun := twelfthWindowProgramRun
+    twelfthStore := twelfthWindowProgramStore
+    thirteenthRun := thirteenthWindowProgramRun
+    thirteenthStore := thirteenthWindowProgramStore
+    fourteenthRun := fourteenthWindowProgramRun
+    fourteenthStore := fourteenthWindowProgramStore
+    fifteenthRun := fifteenthWindowProgramRun
+    fifteenthStore := fifteenthWindowProgramStore
+    sixteenthRun := sixteenthWindowProgramRun
+    sixteenthStore := sixteenthWindowProgramStore
+    }
+
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where
   decode : Fp32DecodeSummary
@@ -3187,6 +3449,7 @@ structure Fp32ModelSummary where
   epilogueStoreAsm : FmhaEpilogueStoreAsmSummary
   epilogueWindowRun : FmhaEpilogueWindowRunSummary
   epilogueOrderStore : FmhaEpilogueOrderStoreSummary
+  epilogueOrderAll : FmhaEpilogueOrderAllSummary
 
 theorem fp32_model_summary : Fp32ModelSummary :=
   { decode := fp32_decode_summary
@@ -3241,7 +3504,8 @@ theorem fp32_model_summary : Fp32ModelSummary :=
     epilogueProtected := fmha_epilogue_protected_summary
     epilogueStoreAsm := fmha_epilogue_store_asm_summary
     epilogueWindowRun := fmha_epilogue_window_run_summary
-    epilogueOrderStore := fmha_epilogue_order_store_summary }
+    epilogueOrderStore := fmha_epilogue_order_store_summary
+    epilogueOrderAll := fmha_epilogue_order_all_summary }
 
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
@@ -3255,7 +3519,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaLseHornerSummary ∧ FmhaLseLog2ModelSummary ∧ Fp32DecodeSummary ∧ Fp32MulBaseSummary ∧ Fp32MulRoundSummary ∧ Fp32EncodeSummary ∧ Fp32MulResultSummary ∧ Fp32MulSummary ∧ Fp32ValueSummary ∧ Fp32ValueAlgSummary ∧ Fp32ValueErrorSummary ∧ Fp32SignedValueSummary ∧ Fp32AluModelSummary ∧ Fp32AddSummary ∧ Fp32FmaSummary ∧ Fp32AluConcreteSummary ∧ FmhaSumFloatSummary ∧ FmhaNormAllFloatSummary ∧ Fp32LseLogSummary ∧ Fp32LseStoreSummary ∧ Fp32LseHornerSummary ∧ Fp32LseHornerErrSummary ∧ Fp32LseLogPathSummary ∧ Fp32LseControlSummary ∧ Fp32LseSelectChainSummary ∧ Fp32LseChainSummary ∧ Fp32LseOutputSummary ∧ Fp32LseFullChainSummary ∧ Fp32LseInvBranchSummary ∧ Fp32LseRunComposeSummary ∧ Fp32LseFullRunSummary ∧ Fp32LseFullRunChainSummary ∧ Fp32OStoreWindowSummary ∧ Fp32OStoreCoverageSummary ∧ Fp32OStoreCoverageAllSummary ∧ Fp32OStoreNormAllValueSummary ∧ Fp32OStoreNormOrderSummary ∧ Fp32OStoreNormOpsSummary ∧ Fp32OStoreFirstWindowSummary ∧ Fp32OStoreSecondWindowSummary ∧ FmhaRemainingWindowsSummary ∧ FmhaNormAllRunSummary ∧ FmhaEpilogueStoreSummary ∧ FmhaOStorePcsSummary ∧ FmhaEpilogueCensusSummary ∧ Fp32MulClassSummary ∧ FmhaEpilogueFramesSummary ∧ FmhaEpilogueStepSummary ∧ FmhaEpilogueRunSummary ∧ FmhaEpilogueMulRunSummary ∧ FmhaEpilogueSafeSummary ∧ FmhaEpilogueProtectedSummary ∧ FmhaEpilogueStoreAsmSummary ∧ FmhaEpilogueWindowRunSummary ∧ FmhaEpilogueOrderStoreSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaLseHornerSummary ∧ FmhaLseLog2ModelSummary ∧ Fp32DecodeSummary ∧ Fp32MulBaseSummary ∧ Fp32MulRoundSummary ∧ Fp32EncodeSummary ∧ Fp32MulResultSummary ∧ Fp32MulSummary ∧ Fp32ValueSummary ∧ Fp32ValueAlgSummary ∧ Fp32ValueErrorSummary ∧ Fp32SignedValueSummary ∧ Fp32AluModelSummary ∧ Fp32AddSummary ∧ Fp32FmaSummary ∧ Fp32AluConcreteSummary ∧ FmhaSumFloatSummary ∧ FmhaNormAllFloatSummary ∧ Fp32LseLogSummary ∧ Fp32LseStoreSummary ∧ Fp32LseHornerSummary ∧ Fp32LseHornerErrSummary ∧ Fp32LseLogPathSummary ∧ Fp32LseControlSummary ∧ Fp32LseSelectChainSummary ∧ Fp32LseChainSummary ∧ Fp32LseOutputSummary ∧ Fp32LseFullChainSummary ∧ Fp32LseInvBranchSummary ∧ Fp32LseRunComposeSummary ∧ Fp32LseFullRunSummary ∧ Fp32LseFullRunChainSummary ∧ Fp32OStoreWindowSummary ∧ Fp32OStoreCoverageSummary ∧ Fp32OStoreCoverageAllSummary ∧ Fp32OStoreNormAllValueSummary ∧ Fp32OStoreNormOrderSummary ∧ Fp32OStoreNormOpsSummary ∧ Fp32OStoreFirstWindowSummary ∧ Fp32OStoreSecondWindowSummary ∧ FmhaRemainingWindowsSummary ∧ FmhaNormAllRunSummary ∧ FmhaEpilogueStoreSummary ∧ FmhaOStorePcsSummary ∧ FmhaEpilogueCensusSummary ∧ Fp32MulClassSummary ∧ FmhaEpilogueFramesSummary ∧ FmhaEpilogueStepSummary ∧ FmhaEpilogueRunSummary ∧ FmhaEpilogueMulRunSummary ∧ FmhaEpilogueSafeSummary ∧ FmhaEpilogueProtectedSummary ∧ FmhaEpilogueStoreAsmSummary ∧ FmhaEpilogueWindowRunSummary ∧ FmhaEpilogueOrderStoreSummary ∧ FmhaEpilogueOrderAllSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -3285,7 +3549,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_lse_horner_summary, fmha_lse_log2_model_summary, fp32_decode_summary, fp32_mul_base_summary, fp32_mul_round_summary, fp32_encode_summary, fp32_mul_result_summary, fp32_mul_summary, fp32_value_summary, fp32_value_alg_summary, fp32_value_error_summary, fp32_signed_value_summary, fp32_alu_model_summary, fp32_add_summary, fp32_fma_summary, fp32_alu_concrete_summary, fmha_sum_float_summary, fmha_norm_all_float_summary, fp32_lse_log_summary, fp32_lse_store_summary, fp32_lse_horner_summary, fp32_lse_horner_err_summary, fp32_lse_log_path_summary, fp32_lse_control_summary, fp32_lse_select_chain_summary, fp32_lse_chain_summary, fp32_lse_output_summary, fp32_lse_full_chain_summary, fp32_lse_inv_branch_summary, fp32_lse_run_compose_summary, fp32_lse_full_run_summary, fp32_lse_full_run_chain_summary, fp32_o_store_window_summary, fp32_o_store_coverage_summary, fp32_o_store_coverage_all_summary, fp32_o_store_norm_all_value_summary, fp32_o_store_norm_order_summary, fp32_o_store_norm_ops_summary, fp32_o_store_first_window_summary, fp32_o_store_second_window_summary, fmha_remaining_windows_summary, fmha_norm_all_run_summary, fmha_epilogue_store_summary, fmha_o_store_pcs_summary, fmha_epilogue_census_summary, fp32_mul_class_summary, fmha_epilogue_frames_summary, fmha_epilogue_step_summary, fmha_epilogue_run_summary, fmha_epilogue_mul_run_summary, fmha_epilogue_safe_summary, fmha_epilogue_protected_summary, fmha_epilogue_store_asm_summary, fmha_epilogue_window_run_summary, fmha_epilogue_order_store_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_lse_horner_summary, fmha_lse_log2_model_summary, fp32_decode_summary, fp32_mul_base_summary, fp32_mul_round_summary, fp32_encode_summary, fp32_mul_result_summary, fp32_mul_summary, fp32_value_summary, fp32_value_alg_summary, fp32_value_error_summary, fp32_signed_value_summary, fp32_alu_model_summary, fp32_add_summary, fp32_fma_summary, fp32_alu_concrete_summary, fmha_sum_float_summary, fmha_norm_all_float_summary, fp32_lse_log_summary, fp32_lse_store_summary, fp32_lse_horner_summary, fp32_lse_horner_err_summary, fp32_lse_log_path_summary, fp32_lse_control_summary, fp32_lse_select_chain_summary, fp32_lse_chain_summary, fp32_lse_output_summary, fp32_lse_full_chain_summary, fp32_lse_inv_branch_summary, fp32_lse_run_compose_summary, fp32_lse_full_run_summary, fp32_lse_full_run_chain_summary, fp32_o_store_window_summary, fp32_o_store_coverage_summary, fp32_o_store_coverage_all_summary, fp32_o_store_norm_all_value_summary, fp32_o_store_norm_order_summary, fp32_o_store_norm_ops_summary, fp32_o_store_first_window_summary, fp32_o_store_second_window_summary, fmha_remaining_windows_summary, fmha_norm_all_run_summary, fmha_epilogue_store_summary, fmha_o_store_pcs_summary, fmha_epilogue_census_summary, fp32_mul_class_summary, fmha_epilogue_frames_summary, fmha_epilogue_step_summary, fmha_epilogue_run_summary, fmha_epilogue_mul_run_summary, fmha_epilogue_safe_summary, fmha_epilogue_protected_summary, fmha_epilogue_store_asm_summary, fmha_epilogue_window_run_summary, fmha_epilogue_order_store_summary, fmha_epilogue_order_all_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
