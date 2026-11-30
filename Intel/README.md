@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 430: generic full-run composition
+
+`Intel/FmhaLseFullRun.lean` adds the two composition laws needed for the
+single-run 1940-1979 chain:
+
+* `lseFullRunCompose` composes the branch, select prefix and an abstract
+  tail;
+* `lseTailCompose` composes the ALU segment with an abstract tail.
+
+Keeping the tails abstract avoids kernel reductions over the full
+instruction list. `Fp32LseFullRunSummary` is wired into `Fp32ModelSummary`
+and the headline. Gates: `lake build Intel`; audit **3543 theorems, 1593
+documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 429: model-aware LSE runner composition
 
 `Intel/FmhaLseRunCompose.lean` adds the reusable bridge between the
@@ -6360,4 +6374,5 @@ lake build Intel
 426. Stage 426: the LSE output chain.
 427. Stage 427: the full LSE chain, PC 1940-1979.
 428. Stage 428: the LSE inv/branch prefix, PC 1940-1944.
-429. Stage 429 (this PR): model-aware LSE runner composition.
+429. Stage 429: model-aware LSE runner composition.
+430. Stage 430 (this PR): generic full-run composition.
