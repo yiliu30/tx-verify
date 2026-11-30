@@ -172,6 +172,7 @@ Done:
   per-class state extraction lemmas.
 - `Intel/FmhaEpilogueStateCongr.lean`: state congruence of state-only
   steps and PC lists.
+- `Intel/FmhaEpilogueErase.lean`: store erasure preserves the run state.
 
 Remaining:
 

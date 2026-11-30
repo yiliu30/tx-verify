@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 461: store erasure for the epilogue run
+
+`Intel/FmhaEpilogueErase.lean` proves that running an epilogue PC list
+minus its store PCs yields the same final state as the full list: stores
+leave the register state unchanged and the surrounding steps are
+state-only, so the state congruence applies to the erased suffix. This
+connects the store-erased full prefix to the literal PC range.
+
+`FmhaEpilogueEraseSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3948 theorems, 1916 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 460: state congruence for state-only steps
 
 `Intel/FmhaEpilogueStateCongr.lean` proves machines with equal register
