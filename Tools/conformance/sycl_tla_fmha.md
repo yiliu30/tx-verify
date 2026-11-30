@@ -404,6 +404,9 @@ every instruction and state.
 Stage 468 gives per-class totality of the epilogue step: table ALU, block2d
 stores with parsed addresses, and the housekeeping classes.
 
+Stage 469 routes the per-class facts through `FmhaStepTotal` and lifts them
+to `runPcs_total` for arbitrary epilogue PC lists.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
