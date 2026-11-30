@@ -158,6 +158,8 @@ Done:
   the parsed store instructions, through `loadStoreStep`.
 - `Intel/FmhaEpilogueWindowRun.lean`: per-instruction window frames and the
   `runPcs_frame` list induction.
+- `Intel/FmhaEpilogueOrderStore.lean`: the first program-order store
+  theorem (muls 1777-1786, store 1787).
 
 Remaining:
 
