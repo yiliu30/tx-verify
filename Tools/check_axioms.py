@@ -1150,6 +1150,9 @@ KNOWN = {
     "IntelGpu.lseFullRunCompose": {"Classical.choice"},
     "IntelGpu.lseTailCompose": {"Classical.choice"},
     "IntelGpu.fp32_lse_full_run_summary": {"Classical.choice"},
+    # Stage 431: the single-run LSE chain.
+    "IntelGpu.lseFullRunChain": {"Classical.choice"},
+    "IntelGpu.fp32_lse_full_run_chain_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -4614,6 +4617,8 @@ THEOREMS = [
     ("Intel.FmhaLseFullRun", "IntelGpu.lseFullRunCompose"),
     ("Intel.FmhaLseFullRun", "IntelGpu.lseTailCompose"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_lse_full_run_summary"),
+    ("Intel.FmhaLseFullRunChain", "IntelGpu.lseFullRunChain"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_lse_full_run_chain_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),
