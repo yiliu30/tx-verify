@@ -392,6 +392,9 @@ the epilogue prefix census needs no whole-list parsing.
 Stage 463 adds the insertion/filter machinery for the store-interleaved
 prefix and the piece not-store censuses.
 
+Stage 464 builds each true prefix from the erased one by insertion and
+proves the window store bounds for the literal PC range run.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

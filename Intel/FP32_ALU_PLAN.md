@@ -177,6 +177,8 @@ Done:
   flatten lemma.
 - `Intel/FmhaEpilogueInsert.lean`: insertion/filter machinery and the
   piece not-store censuses.
+- `Intel/FmhaEpilogueTruePrefix.lean`: every window store from the literal
+  PC range prefix, earlier stores included.
 
 Remaining:
 

@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 464: the true-prefix window stores
+
+`Intel/FmhaEpilogueTruePrefix.lean` closes the epilogue program-order story:
+every window store is reached from the literal PC range prefix, including
+the earlier stores. Each true prefix is built from the store-erased prefix
+by insertion, filtered back with `filter_insertAt`, and the store erasure
+identifies the run states, so `*TrueProgramStore` proves the half-ulp tile
+bound for the literal range run.
+
+`FmhaEpilogueTruePrefixSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4171 theorems, 2119 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 463: insertion and filter machinery for the true prefix
 
 `Intel/FmhaEpilogueInsert.lean` adds `insertAt` for building the store-
