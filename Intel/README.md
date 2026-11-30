@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 448: the PC-ordered epilogue runner
+
+`Intel/FmhaEpilogueRun.lean` adds `runPcs`, which executes a PC list through
+`fmhaEpilogueStep`, with an append law. The generic
+`fmhaEpilogueStep_store_state` and its sixteen per-PC corollaries prove
+every O-store leaves the register state unchanged, and
+`fmhaEpilogueStep_mulState` states the mul step as the FP32 model step.
+
+`FmhaEpilogueRunSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3753 theorems, 1758 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 447: the float-aware epilogue step
 
 `Intel/FmhaEpilogueStep.lean` adds `fmhaEpilogueStep`: table ALU

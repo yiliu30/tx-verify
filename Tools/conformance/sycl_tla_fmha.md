@@ -340,6 +340,9 @@ change nothing.
 Stage 447 defines the float-aware epilogue step and proves its behaviour on
 every mul PC, every store PC and every housekeeping PC of the range.
 
+Stage 448 adds the PC-list runner `runPcs`, its append law, and the
+store-state preservation for all sixteen store PCs.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
