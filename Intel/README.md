@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 424: the LSE exponent select chain
+
+`Intel/FmhaLseSelectChain.lean` models PC 1950 (`r2.1 = -23.0`) and composes
+the 1950-1953 data path with the two selects:
+
+* `lseLogSel7` writes `0` for subnormals and `-23.0` otherwise into `r2.7`;
+* `lseLogSel1` writes the scaled mantissa `r2.3` for subnormals and `r2.2`
+  otherwise into `r2.1`;
+* `lseLogSelectChain` threads the move and both selects.
+
+`Fp32LseSelectChainSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3522 theorems, 1573 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 423: LSE control predicates and data sites
 
 `Intel/FmhaLseControl.lean` closes the software-log2 entry decision and the
@@ -6267,4 +6281,5 @@ lake build Intel
 420. Stage 420: the LSE Horner chain under the concrete model.
 421. Stage 421: the accumulated LSE Horner error.
 422. Stage 422: the software-log2 float path and immediate parsing.
-423. Stage 423 (this PR): LSE control predicates and data sites.
+423. Stage 423: LSE control predicates and data sites.
+424. Stage 424 (this PR): the LSE exponent select chain.

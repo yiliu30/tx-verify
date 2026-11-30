@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 423)
+## Status (stage 424)
 
 Done:
 
@@ -96,6 +96,8 @@ Done:
   precedence over register shorthand.
 - `Intel/FmhaLseControl.lean`: the 1941-1944 software-path decision, the
   subnormal compare/select sites, the integer bias adds and the self move.
+- `Intel/FmhaLseSelectChain.lean`: PC 1950 and the 1950-1953 exponent select
+  chain.
 
 Remaining:
 
