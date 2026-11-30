@@ -140,10 +140,12 @@ Done:
 - `Intel/FmhaEpilogueCensus.lean`: the full PC 1777-1964 census (128 muls,
   16 stores, 42 housekeeping ops, 2 labels) and the data-register
   disjointness of the housekeeping destinations.
+- `Intel/Fp32MulClass.lean`: NaN/inf/zero class dispatch around `fp32Mul`,
+  with agreement on normal operands.
 
 Remaining:
 
-- The subnormal/zero/overflow/special-value classes, the end-to-end
+- Subnormal operands and results, the flag/trap classes, the end-to-end
   composition and a bit-level FMA.
 
 ## Acceptance

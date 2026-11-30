@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 445: the IEEE-class FP32 multiply
+
+`Intel/Fp32MulClass.lean` puts a class dispatch around the finite-normal
+`fp32Mul`: NaN propagates as the canonical quiet NaN, infinities and zeros
+follow the sign rules, `inf * 0` is invalid and yields the canonical NaN,
+and normal operands fall back to `fp32Mul`. Subnormal operands are
+documented as out of scope and also fall back to the normal model.
+
+`Fp32MulClassSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3695 theorems, 1701 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 444: the epilogue PC-range census
 
 `Intel/FmhaEpilogueCensus.lean` accounts for every instruction in PCs

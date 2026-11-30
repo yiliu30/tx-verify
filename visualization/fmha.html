@@ -339,7 +339,8 @@
     <tr><td>Epilogue store windows: each window run plus its <code>rBASE:8</code> store; stored tile within half an ulp of <code>fp32Mul</code> of the pre-window source and reciprocal</td><td><code>storeWindow_fp32_value_lane</code>, <code>*WindowStore</code>, <code>fmha_epilogue_store_summary</code></td></tr>
     <tr><td>Sixteen epilogue store PCs (1787-1956) parsed to their <code>store_block2d.ugm.d32.a64 [r1:1]</code> windows, in normalization-window order</td><td><code>fmhaOStorePcs_eq</code>, <code>parseStore*</code>, <code>fmhaOStoreTable_windows</code>, <code>fmha_o_store_pcs_summary</code></td></tr>
     <tr><td>Epilogue PC-range census: 188 instructions = 128 muls + 16 stores + 42 housekeeping ops + 2 labels; housekeeping writes stay outside the data windows</td><td><code>fmhaEpilogueCoverage</code>, <code>fmhaEpilogueOtherDstRegs</code>, <code>fmha_epilogue_census_summary</code></td></tr>
-    <tr><td>Audit reads every report: 3671 theorems, 1689 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>IEEE-class FP32 multiply: NaN propagation, infinity and zero sign laws, <code>inf*0</code> invalid, normal operands fall back to <code>fp32Mul</code></td><td><code>fp32MulClass</code>, <code>fp32_mul_class_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3695 theorems, 1701 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
