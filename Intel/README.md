@@ -2846,6 +2846,19 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 434: the complete epilogue normalization table
+
+The stage-433 gap was a window-truncation bug in the census: the epilogue
+normalization muls run through PC 1965, not PC 1880. `Intel/FmhaEpilogueNormAll.lean`
+records all **128** muls (PCs 1777-1965), exactly one per O-store row. The
+table matches the parser-derived list, has 128 entries, parses correctly,
+and covers every one of the 16 `rBASE:8` windows with 8/8 rows: total 128,
+missing 0. The 52-row gap is closed.
+
+`Fp32OStoreCoverageAllSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3560 theorems, 1605 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 433: epilogue O-store normalization coverage
 
 `Intel/FmhaOStoreCoverage.lean` checks which O-store rows the 76
@@ -6417,4 +6430,5 @@ lake build Intel
 430. Stage 430: generic full-run composition.
 431. Stage 431: the single-run LSE chain.
 432. Stage 432: generic O-store FP32 value bound.
-433. Stage 433 (this PR): epilogue O-store normalization coverage.
+433. Stage 433: epilogue O-store normalization coverage.
+434. Stage 434 (this PR): the complete epilogue normalization table.
