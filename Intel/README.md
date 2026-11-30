@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 453: window frames for the program-order run
+
+`Intel/FmhaEpilogueWindowRun.lean` gives the per-instruction window frames
+needed to assemble program-order stores: a mul whose destination is outside
+the window, any store, and any safe housekeeping instruction all leave the
+window `base..base+7` untouched. `runPcs_frame` lifts them to a PC list.
+
+`FmhaEpilogueWindowRunSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3805 theorems, 1802 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 452: window store bounds at the actual instructions
 
 `Intel/FmhaEpilogueStoreAsm.lean` instantiates every window store theorem
