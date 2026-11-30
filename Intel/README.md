@@ -2846,6 +2846,28 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 422: the software-log2 float path and immediate parsing
+
+The dump exposed a parser bug: hex ALU immediates such as `0x4B000000:f`
+were parsed as register `r0.4` because register shorthand took precedence.
+`parseTlaSrc` now tries integer literals first; the regression theorems
+`parseTlaSrc_hex_float`, `parseTlaSrc_hex_neg` and `parseTlaSrc_reg_still`
+pin the fix, and the full Intel build is unchanged.
+
+`Intel/FmhaLseLogPath.lean` models the seven float arithmetic sites of the
+software log2 path:
+
+* 1951 `mul r2.3 = r2.2 * 2^23`;
+* 1958 `add r2.2 = r2.6 - 1`, 1960 `add r2.3 = r2.7 + r2.1`;
+* 1961 initial `mad`, 1969 `mul`, 1970 `mad`, 1971 final `mad`.
+
+Each site has its parse theorem and concrete `fp32Mul`/`f32AddNormal`/
+`fmaResultWord` half-ulp law. `Fp32LseLogPathSummary` is wired into
+`Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3470 theorems, 1533 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 421: the accumulated LSE Horner error
 
 `Intel/FmhaLseHornerError.lean` closes the numerical Horner chain. The exact
@@ -6227,4 +6249,5 @@ lake build Intel
 418. Stage 418: LSE MUFU specs and log2 anchors.
 419. Stage 419: the LSE mad-move-store composition.
 420. Stage 420: the LSE Horner chain under the concrete model.
-421. Stage 421 (this PR): the accumulated LSE Horner error.
+421. Stage 421: the accumulated LSE Horner error.
+422. Stage 422 (this PR): the software-log2 float path and immediate parsing.
