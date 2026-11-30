@@ -357,7 +357,8 @@
     <tr><td>State congruence: equal-state machines step identically on state-only instructions, lifted to PC lists (store-erasure core)</td><td><code>fmhaEpilogueStep_state_only_succ</code>, <code>runPcs_state_only_congr</code>, <code>fmha_epilogue_state_congr_summary</code></td></tr>
     <tr><td>Store erasure: dropping the store PCs from an epilogue run preserves the final state</td><td><code>fmhaIsStorePc</code>, <code>runPcs_filter_store_state</code>, <code>fmha_epilogue_erase_summary</code></td></tr>
     <tr><td>Piece-level state-only censuses: mul blocks, housekeeping groups and store PCs, with the flatten lemma</td><td><code>flatten_all</code>, <code>*Prefix_stateOnly</code>, <code>*Hk_stateOnly</code>, <code>fmha_epilogue_pieces_summary</code></td></tr>
-    <tr><td>Audit reads every report: 3997 theorems, 1964 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Insertion/filter machinery for the store-interleaved prefix and piece not-store censuses</td><td><code>insertAt</code>, <code>filter_insertAt</code>, <code>all_insertAt</code>, <code>*_notStore</code>, <code>fmha_epilogue_insert_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4033 theorems, 1997 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
