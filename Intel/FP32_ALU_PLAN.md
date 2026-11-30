@@ -181,6 +181,7 @@ Done:
   PC range prefix, earlier stores included.
 - `Intel/TlaAluTotal.lean`: totality of the integer and float ALU opcode
   tables.
+- `Intel/TlaAluStepTotal.lean`: totality of the state-threaded ALU steps.
 
 Remaining:
 

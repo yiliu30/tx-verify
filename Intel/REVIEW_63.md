@@ -33,9 +33,9 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (380 jobs) and `Tools/check_axioms.py --all`
-  (4174 theorems, 2121 documented exceptions and **0 native-certificate**
-  theorems at stage 465; the audit fails on any new native certificate).
+  `lake build Intel` (381 jobs) and `Tools/check_axioms.py --all`
+  (4177 theorems, 2123 documented exceptions and **0 native-certificate**
+  theorems at stage 466; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -489,6 +489,7 @@ from `Classical.choose` in the racing-store model.
 | 463 | #469 | insertion and filter machinery for the true prefix |
 | 464 | #470 | the true-prefix window stores |
 | 465 | #471 | totality of the ALU opcode tables |
+| 466 | #472 | totality of the state-threaded ALU steps |
 
-The stack is intentionally one PR per stage (#64-#471), as requested. The
+The stack is intentionally one PR per stage (#64-#472), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

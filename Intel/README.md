@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 466: totality of the state-threaded ALU steps
+
+`Intel/TlaAluStepTotal.lean` proves both `tlaAluStateStep?` and
+`tlaAluFloatStateStep?` succeed on every instruction and every state: the
+opcode tables are total and every destination bank has a defined write.
+
+`TlaAluStepTotalSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4177 theorems, 2123 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 465: totality of the ALU opcode tables
 
 `Intel/TlaAluTotal.lean` proves every integer and float ALU opcode has a
