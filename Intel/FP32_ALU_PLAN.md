@@ -148,6 +148,8 @@ Done:
   mul/store/housekeeping PC bridges.
 - `Intel/FmhaEpilogueRun.lean`: the PC-list runner, its append law, and
   the store-state preservation for all sixteen store PCs.
+- `Intel/FmhaEpilogueMulRun.lean`: the mul-PC program-order run equals the
+  model run, with the register value law on the actual PCs.
 
 Remaining:
 

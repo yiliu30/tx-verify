@@ -343,6 +343,9 @@ every mul PC, every store PC and every housekeeping PC of the range.
 Stage 448 adds the PC-list runner `runPcs`, its append law, and the
 store-state preservation for all sixteen store PCs.
 
+Stage 449 shows the mul-PC program-order run equals the model run: every
+data register carries the verified `fp32Mul` value on the actual PCs.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
