@@ -2846,6 +2846,20 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 425: the state-threaded LSE software-log2 chain
+
+`Intel/FmhaLseChain.lean` adds a uniform `LseOp` runner for ALU, integer
+ALU, select and move instructions. `lseAluOps` covers PCs 1954-1972 and
+`lseAluChain` proves the final `r2.4` is `lseAluWord`.
+`lseSoftwareChain` prepends the 1950-1953 select chain, so PC 1950 through
+PC 1972 is one state-threaded theorem.
+
+The chain also records a real modeling distinction: PCs 1954/1956 are
+integer `:d` adds and use `.aluInt`; treating them as FP32 adds would be
+wrong. `Fp32LseChainSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3526 theorems, 1577 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 424: the LSE exponent select chain
 
 `Intel/FmhaLseSelectChain.lean` models PC 1950 (`r2.1 = -23.0`) and composes
@@ -6282,4 +6296,5 @@ lake build Intel
 421. Stage 421: the accumulated LSE Horner error.
 422. Stage 422: the software-log2 float path and immediate parsing.
 423. Stage 423: LSE control predicates and data sites.
-424. Stage 424 (this PR): the LSE exponent select chain.
+424. Stage 424: the LSE exponent select chain.
+425. Stage 425 (this PR): the state-threaded LSE software-log2 chain.
