@@ -175,6 +175,8 @@ Done:
 - `Intel/FmhaEpilogueErase.lean`: store erasure preserves the run state.
 - `Intel/FmhaEpiloguePieces.lean`: piece-level state-only censuses and the
   flatten lemma.
+- `Intel/FmhaEpilogueInsert.lean`: insertion/filter machinery and the
+  piece not-store censuses.
 
 Remaining:
 

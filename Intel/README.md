@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 463: insertion and filter machinery for the true prefix
+
+`Intel/FmhaEpilogueInsert.lean` adds `insertAt` for building the store-
+interleaved prefix from the store-erased one: filtering the store PCs back
+out returns the erased list and the state-only census is preserved. The
+piece not-store censuses show the erased pieces contain no store PCs.
+
+`FmhaEpilogueInsertSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4033 theorems, 1997 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 462: piece-level state-only censuses
 
 `Intel/FmhaEpiloguePieces.lean` reduces the state-only census of a

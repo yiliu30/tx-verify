@@ -389,6 +389,9 @@ preserves the final state.
 Stage 462 gives piece-level state-only censuses and the flatten lemma, so
 the epilogue prefix census needs no whole-list parsing.
 
+Stage 463 adds the insertion/filter machinery for the store-interleaved
+prefix and the piece not-store censuses.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
