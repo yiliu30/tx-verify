@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 433: epilogue O-store normalization coverage
+
+`Intel/FmhaOStoreCoverage.lean` checks which O-store rows the 76
+normalization muls actually cover. The census is exact: 9 full windows
+(`r218`, `r210`, `r202`, `r7`, `r15`, `r23`, `r31`, `r39`, `r47`),
+`r55:8` half covered (`r55..r58`), and `r63`, `r71`, `r79`, `r87`, `r95`,
+`r103` uncovered. The total is 76 covered rows and a 52-row gap.
+
+The generic `storeWindow_fp32_value` applies exactly to the 76 covered
+rows. The remaining 52 rows need the missing normalization pass; this stage
+records the gap instead of claiming all 16 stores. `Fp32OStoreCoverageSummary`
+is wired into `Fp32ModelSummary` and the headline.
+
+Gates: `lake build Intel`; audit **3552 theorems, 1602 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 432: generic O-store FP32 value bound
 
 `Intel/FmhaOStoreWindow.lean` specializes the generic `rBASE:8` store law to
@@ -6400,4 +6416,5 @@ lake build Intel
 429. Stage 429: model-aware LSE runner composition.
 430. Stage 430: generic full-run composition.
 431. Stage 431: the single-run LSE chain.
-432. Stage 432 (this PR): generic O-store FP32 value bound.
+432. Stage 432: generic O-store FP32 value bound.
+433. Stage 433 (this PR): epilogue O-store normalization coverage.

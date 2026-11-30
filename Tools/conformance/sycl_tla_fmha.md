@@ -290,6 +290,9 @@ result over an abstract full op list.
 Stage 432 generalizes the epilogue O-store value bound to any `rBASE:8`
 window with an `fp32Mul` normalization.
 
+Stage 433 records the exact normalization coverage: 76 of the 128 O-store
+rows are covered, leaving a 52-row gap for the remaining windows.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

@@ -327,7 +327,8 @@
     <tr><td>Generic full-run composition: branch+prefix+tail and ALU+tail, with abstract tails to avoid kernel blowup</td><td><code>lseFullRunCompose</code>, <code>lseTailCompose</code></td></tr>
     <tr><td>Single-run LSE chain: branch, prefix, ALU and output ops over an abstract full op list</td><td><code>lseFullRunChain</code>, <code>fp32_lse_full_run_chain_summary</code></td></tr>
     <tr><td>Generic O-store FP32 value bound: any <code>rBASE:8</code> window, stored tile within half an ulp of source-times-reciprocal</td><td><code>storeWindow_fp32_value</code>, <code>fp32_o_store_window_summary</code></td></tr>
-    <tr><td>Audit reads every report: 3547 theorems, 1597 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>O-store coverage census: 76 of 128 rows covered (9 full windows, r55 half, 6 windows uncovered)</td><td><code>fmhaOStoreCoverage</code>, <code>fp32_o_store_coverage_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3552 theorems, 1602 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
