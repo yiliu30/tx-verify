@@ -351,7 +351,8 @@
     <tr><td>First program-order store: muls 1777-1786 then store 1787; tile values within half an ulp of the verified products</td><td><code>firstWindowProgramRun</code>, <code>firstWindowProgramStore</code>, <code>fmha_epilogue_order_store_summary</code></td></tr>
     <tr><td>All sixteen window stores in actual program order, housekeeping and next-window muls framed away; half-ulp tile bounds per window</td><td><code>*WindowProgramStore</code>, <code>*Prefix_frame</code>, <code>*Inter_frame</code>, <code>fmha_epilogue_order_all_summary</code></td></tr>
     <tr><td>Invalid-operation flag of the class multiply: NaN operands and <code>inf*0</code>; flagged multiplies return the canonical NaN</td><td><code>fp32MulClassInvalid</code>, <code>fp32MulClassInvalid_sound</code>, <code>fp32_mul_class_flag_summary</code></td></tr>
-    <tr><td>Audit reads every report: 3895 theorems, 1869 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Full-prefix window stores: every store reached from the complete store-erased epilogue prefix; half-ulp tile bounds against the original state</td><td><code>*FullProgramStore</code>, <code>runPcs_three</code>, <code>runPcs_pieces_frame</code>, <code>fmha_epilogue_full_range_summary</code></td></tr>
+    <tr><td>Audit reads every report: 3930 theorems, 1902 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

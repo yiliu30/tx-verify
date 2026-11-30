@@ -371,6 +371,9 @@ housekeeping operations and next-window muls framed away.
 Stage 456 adds the invalid-operation flag of the class multiply: NaN
 operands and `inf * 0`, all returning the canonical quiet NaN.
 
+Stage 457 lifts every window store to the full store-erased epilogue
+prefix, framing the earlier windows' blocks with the per-piece frames.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

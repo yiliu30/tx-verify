@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 457: full-prefix window stores
+
+`Intel/FmhaEpilogueFullRange.lean` lifts every window store to the full
+store-erased epilogue prefix: earlier windows' mul blocks and their
+housekeeping groups are framed away by `runPcs_pieces_frame`, so the
+stage-455 store theorem applies at the prefix end state and each store
+still writes tile values within half an ulp of the verified products of the
+original state.
+
+`FmhaEpilogueFullRangeSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3930 theorems, 1902 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 456: the invalid flag of the class multiply
 
 `Intel/Fp32MulClassFlag.lean` adds `fp32MulClassInvalid`, the IEEE
