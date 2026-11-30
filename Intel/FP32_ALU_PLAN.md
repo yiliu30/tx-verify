@@ -164,6 +164,8 @@ Done:
   actual program order, housekeeping and interleaved muls framed away.
 - `Intel/Fp32MulClassFlag.lean`: the invalid-operation predicate of the
   class multiply and its soundness.
+- `Intel/FmhaEpilogueFullRange.lean`: every window store from the full
+  store-erased epilogue prefix.
 
 Remaining:
 
