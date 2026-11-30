@@ -186,6 +186,8 @@ Done:
   step.
 - `Intel/FmhaEpilogueRangeTotal.lean`: the per-PC total predicate and
   range-level run totality.
+- `Intel/FmhaEpilogueRunExists.lean`: every true prefix executes from any
+  machine.
 
 Remaining:
 
