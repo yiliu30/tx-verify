@@ -268,6 +268,9 @@ Stage 425 adds the `LseOp` runner and composes PC 1950 through PC 1972 as a
 single state-threaded software-log2 chain; the integer bias adds use the
 integer ALU step.
 
+Stage 426 composes PC 1975-1979: the stored tile is the concrete
+`fmaResultWord` of the software-log2 result and is within half an ulp.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

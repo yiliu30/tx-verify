@@ -2846,6 +2846,22 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 426: the LSE output chain
+
+`Intel/FmhaLseOutputChain.lean` composes the software-log2 result through
+PC 1975 (`mad`), PC 1977 (move) and PC 1979 (store):
+
+* `lseOutputChain` proves the stored tile is
+  `fmaResultWord (st4.regs 7 0) (st4.regs 2 4) (st4.regs 1 2)`;
+* `lseOutputChain_ofAlu` specializes `st4.regs 2 4` to `lseAluWord st3`;
+* `lseOutputChain_error` bounds the stored tile by half an ulp of the fused
+  result.
+
+The final store is exact; PC 1975 is the only rounding in this segment.
+`Fp32LseOutputSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **3530 theorems, 1581 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 425: the state-threaded LSE software-log2 chain
 
 `Intel/FmhaLseChain.lean` adds a uniform `LseOp` runner for ALU, integer
@@ -6297,4 +6313,5 @@ lake build Intel
 422. Stage 422: the software-log2 float path and immediate parsing.
 423. Stage 423: LSE control predicates and data sites.
 424. Stage 424: the LSE exponent select chain.
-425. Stage 425 (this PR): the state-threaded LSE software-log2 chain.
+425. Stage 425: the state-threaded LSE software-log2 chain.
+426. Stage 426 (this PR): the LSE output chain.
