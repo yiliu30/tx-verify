@@ -2846,6 +2846,21 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 429: model-aware LSE runner composition
+
+`Intel/FmhaLseRunCompose.lean` adds the reusable bridge between the
+model-aware `runLseOpsM` and the model-free `runLseOps`:
+
+* `runLseOpsM_op` embeds a model-free op list;
+* `runLseOpsM_append` splits a run at a list boundary;
+* `lsePrefixRun` runs the 1950-1953 select prefix;
+* `lsePrefixRun_append` appends any tail to that prefix without unfolding
+  the full ALU list.
+
+`Fp32LseRunComposeSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3540 theorems, 1590 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 428: the LSE inv/branch prefix, PC 1940-1944
 
 `Intel/FmhaLseInvBranch.lean` extends the runner with `math` instructions
@@ -6344,4 +6359,5 @@ lake build Intel
 425. Stage 425: the state-threaded LSE software-log2 chain.
 426. Stage 426: the LSE output chain.
 427. Stage 427: the full LSE chain, PC 1940-1979.
-428. Stage 428 (this PR): the LSE inv/branch prefix, PC 1940-1944.
+428. Stage 428: the LSE inv/branch prefix, PC 1940-1944.
+429. Stage 429 (this PR): model-aware LSE runner composition.
