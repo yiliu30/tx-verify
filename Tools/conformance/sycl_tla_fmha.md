@@ -302,6 +302,9 @@ carries the concrete `fp32Mul` half-ulp bound.
 Stage 436 proves the 128 muls are schedulable in PC order: unique
 destinations, destination ranges, and read-before-write.
 
+Stage 437 builds the 128-entry ALU execution list and proves its PCs are
+strictly increasing and distinct.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

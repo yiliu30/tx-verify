@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 436)
+## Status (stage 437)
 
 Done:
 
@@ -122,6 +122,8 @@ Done:
   for every one of the 128 normalization muls.
 - `Intel/FmhaEpilogueNormOrder.lean`: destination uniqueness/range and the
   read-before-write ordering of the 128 muls.
+- `Intel/FmhaEpilogueNormOps.lean`: the 128-entry ALU execution list and
+  its strictly increasing, distinct PC order.
 
 Remaining:
 
