@@ -383,6 +383,9 @@ and flags the state-only steps for the store-erasure bridge.
 Stage 460 proves state congruence: equal-state machines step identically on
 every state-only instruction, lifted to PC lists.
 
+Stage 461 proves store erasure: dropping the store PCs from an epilogue run
+preserves the final state.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
