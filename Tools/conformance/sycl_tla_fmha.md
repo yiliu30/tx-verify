@@ -365,6 +365,9 @@ Stage 454 proves the first program-order store: the interleaved muls
 1777-1786 keep the verified `fp32Mul` values and the store at PC 1787
 writes tile values within half an ulp.
 
+Stage 455 generalizes program-order stores to all sixteen windows, with the
+housekeeping operations and next-window muls framed away.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

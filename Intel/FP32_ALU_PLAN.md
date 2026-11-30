@@ -160,6 +160,8 @@ Done:
   `runPcs_frame` list induction.
 - `Intel/FmhaEpilogueOrderStore.lean`: the first program-order store
   theorem (muls 1777-1786, store 1787).
+- `Intel/FmhaEpilogueOrderAll.lean`: all sixteen window stores in their
+  actual program order, housekeeping and interleaved muls framed away.
 
 Remaining:
 
