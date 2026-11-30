@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 456: the invalid flag of the class multiply
+
+`Intel/Fp32MulClassFlag.lean` adds `fp32MulClassInvalid`, the IEEE
+invalid-operation predicate for the class multiply: NaN operands and the
+`inf * 0` forms. `fp32MulClassInvalid_sound` proves any flagged multiply
+returns the canonical quiet NaN, with per-case introduction lemmas.
+
+`Fp32MulClassFlagSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3895 theorems, 1869 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 455: all window stores in program order
 
 `Intel/FmhaEpilogueOrderAll.lean` generalizes the stage-454 result to every

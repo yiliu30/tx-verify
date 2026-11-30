@@ -368,6 +368,9 @@ writes tile values within half an ulp.
 Stage 455 generalizes program-order stores to all sixteen windows, with the
 housekeeping operations and next-window muls framed away.
 
+Stage 456 adds the invalid-operation flag of the class multiply: NaN
+operands and `inf * 0`, all returning the canonical quiet NaN.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

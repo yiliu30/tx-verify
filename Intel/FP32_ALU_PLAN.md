@@ -162,6 +162,8 @@ Done:
   theorem (muls 1777-1786, store 1787).
 - `Intel/FmhaEpilogueOrderAll.lean`: all sixteen window stores in their
   actual program order, housekeeping and interleaved muls framed away.
+- `Intel/Fp32MulClassFlag.lean`: the invalid-operation predicate of the
+  class multiply and its soundness.
 
 Remaining:
 

@@ -33,9 +33,9 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (370 jobs) and `Tools/check_axioms.py --all`
-  (3889 theorems, 1869 documented exceptions and **0 native-certificate**
-  theorems at stage 455; the audit fails on any new native certificate).
+  `lake build Intel` (371 jobs) and `Tools/check_axioms.py --all`
+  (3895 theorems, 1869 documented exceptions and **0 native-certificate**
+  theorems at stage 456; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -479,6 +479,7 @@ from `Classical.choose` in the racing-store model.
 | 453 | #459 | window frames for the program-order run |
 | 454 | #460 | the first window store in program order |
 | 455 | #461 | all window stores in program order |
+| 456 | #462 | the invalid flag of the class multiply |
 
-The stack is intentionally one PR per stage (#64-#461), as requested. The
+The stack is intentionally one PR per stage (#64-#462), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
