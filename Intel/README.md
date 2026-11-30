@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 470: run existence for the true-prefix window stores
+
+`Intel/FmhaEpilogueRunExists.lean` proves every true prefix executes from
+any machine: the per-PC total predicate is census-checked per piece
+(prefixes, housekeeping groups, interleaved muls, store PCs), preserved by
+store insertion, and lifted by `runPcs_totalB` to `*TrueRunExists` for all
+16 windows.
+
+`FmhaEpilogueRunExistsSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4301 theorems, 2247 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 469: range-level totality of the epilogue step
 
 `Intel/FmhaEpilogueRangeTotal.lean` adds `FmhaStepTotal`, the per-PC
