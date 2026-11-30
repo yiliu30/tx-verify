@@ -326,6 +326,10 @@ the pre-window source and reciprocal.
 Stage 443 pins the 16 epilogue store PCs and proves each parses to its
 `store_block2d.ugm.d32.a64 [r1:1]` window, in normalization-window order.
 
+Stage 444 accounts for every instruction in PCs 1777-1964: 128 muls,
+16 stores, 42 housekeeping operations and 2 labels, with housekeeping
+destinations outside the data windows.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
