@@ -305,6 +305,9 @@ destinations, destination ranges, and read-before-write.
 Stage 437 builds the 128-entry ALU execution list and proves its PCs are
 strictly increasing and distinct.
 
+Stage 438 runs the first eight-mul window (PCs 1777-1784) end to end and
+proves the `r218..r225` values for all 16 lanes.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

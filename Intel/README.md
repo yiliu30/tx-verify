@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 438: the first epilogue window, end to end
+
+`Intel/FmhaEpilogueFirstWindow.lean` executes the eight normalization muls
+at PCs 1777-1784 in PC order. `firstNormRun` proves the final state has
+`r218..r225` equal to `fp32Mul` of the original sources `r74..r81` and the
+reciprocals `r4.0..r4.7`, across all 16 lanes.
+
+`Fp32OStoreFirstWindowSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3574 theorems, 1611 documented
+exceptions, 0 native-certificate theorems**.
+
 ## Stage 437: the normalization execution list
 
 `Intel/FmhaEpilogueNormOps.lean` builds `fmhaNormMulOps`, the 128-entry ALU
@@ -6472,4 +6483,5 @@ lake build Intel
 434. Stage 434: the complete epilogue normalization table.
 435. Stage 435: per-entry FP32 value laws for all 128 muls.
 436. Stage 436: normalization mul ordering.
-437. Stage 437 (this PR): the normalization execution list.
+437. Stage 437: the normalization execution list.
+438. Stage 438 (this PR): the first epilogue window, end to end.
