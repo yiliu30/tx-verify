@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 460: state congruence for state-only steps
+
+`Intel/FmhaEpilogueStateCongr.lean` proves machines with equal register
+state behave identically on every state-only instruction: the step succeeds
+with the same resulting state. `runPcs_state_only_congr` lifts this to a PC
+list, which is the core of the store-erasure bridge.
+
+`FmhaEpilogueStateCongrSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3945 theorems, 1914 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 459: state effects of the epilogue instruction classes
 
 `Intel/FmhaEpilogueStateOnly.lean` adds `fmhaStepStateOnly`, flagging the
