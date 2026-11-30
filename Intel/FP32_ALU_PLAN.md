@@ -188,6 +188,8 @@ Done:
   range-level run totality.
 - `Intel/FmhaEpilogueRunExists.lean`: every true prefix executes from any
   machine.
+- `Intel/Fp32Subnormal.lean`: the subnormal value function and an exact
+  subnormal product example.
 
 Remaining:
 

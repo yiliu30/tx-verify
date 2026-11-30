@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 471: subnormal-value arithmetic
+
+`Intel/Fp32Subnormal.lean` starts the subnormal result model: `f32SubValue`
+is the value of a subnormal word (`frac * 2^-149`), the encoded subnormal
+value and power-of-two operand values are proved, and the exact subnormal
+product `2^-64 * 2^-64 = 2^-128` matches the subnormal encoding
+(`encode false 0 (2^21)`).
+
+`Fp32SubnormalSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4309 theorems, 2254 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 470: run existence for the true-prefix window stores
 
 `Intel/FmhaEpilogueRunExists.lean` proves every true prefix executes from

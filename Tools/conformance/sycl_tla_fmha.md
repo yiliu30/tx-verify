@@ -410,6 +410,9 @@ to `runPcs_total` for arbitrary epilogue PC lists.
 Stage 470 census-checks the total predicate per piece and proves every true
 prefix executes from any machine.
 
+Stage 471 starts the subnormal result model: the subnormal value function,
+power-of-two operand values, and an exact subnormal product example.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
