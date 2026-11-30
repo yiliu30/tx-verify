@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 458: finite-product overflow in the class multiply
+
+`Intel/Fp32MulOverflow.lean` closes the finite-product overflow hole:
+`fp32MulFull` returns the signed infinity when the normal-product exponent
+exceeds 254, agrees with `fp32Mul` on `f32MulOk` inputs, and with
+`fp32MulClass` on non-normal operand pairs. The overflow result decodes as
+infinity with the xor sign.
+
+`Fp32MulOverflowSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3935 theorems, 1904 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 457: full-prefix window stores
 
 `Intel/FmhaEpilogueFullRange.lean` lifts every window store to the full
