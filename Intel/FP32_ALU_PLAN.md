@@ -170,6 +170,8 @@ Done:
   its agreement laws.
 - `Intel/FmhaEpilogueStateOnly.lean`: the state-only step flag and the
   per-class state extraction lemmas.
+- `Intel/FmhaEpilogueStateCongr.lean`: state congruence of state-only
+  steps and PC lists.
 
 Remaining:
 
