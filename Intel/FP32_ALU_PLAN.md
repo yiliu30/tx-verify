@@ -49,7 +49,7 @@ A faithful model needs:
 5. Re-state the epilogue normalization, LSE combination and log2 Horner value
    laws in terms of the model; keep the word-level laws as structural lemmas.
 
-## Status (stage 422)
+## Status (stage 423)
 
 Done:
 
@@ -94,10 +94,13 @@ Done:
 - `Intel/FmhaLseLogPath.lean`: the seven software-log2 float sites with
   concrete mul/add/FMA half-ulp laws; `parseTlaSrc` now gives hex immediates
   precedence over register shorthand.
+- `Intel/FmhaLseControl.lean`: the 1941-1944 software-path decision, the
+  subnormal compare/select sites, the integer bias adds and the self move.
 
 Remaining:
 
-- The remaining LSE 1954/1956/1959/1952/1953 sites and control predicates.
+- The subnormal/zero/overflow/special-value classes and the end-to-end
+  composition.
 - Subnormal/zero/overflow/special-value classes and a bit-level FMA.
 
 ## Acceptance

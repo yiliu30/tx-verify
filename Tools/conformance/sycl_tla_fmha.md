@@ -258,6 +258,10 @@ Stage 422 fixes hex-immediate precedence in `parseTlaSrc` and models the
 seven software-log2 float sites (1951, 1958, 1960, 1961, 1969-1971) with
 concrete mul/add/FMA half-ulp laws.
 
+Stage 423 closes the software-log2 entry decision (PCs 1941-1944), the
+subnormal compare/select sites (1949/1952/1953), the integer bias adds
+(1954/1956) and the self move (1959).
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
