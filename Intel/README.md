@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 449: the mul-PC program-order run
+
+`Intel/FmhaEpilogueMulRun.lean` proves that running the normalization
+table's PCs in program order through the float-aware epilogue step gives
+exactly the model state of `fmhaNormMulOps` (`runPcs_aluPcs`). Consequently
+every data register after the program-order mul run carries the verified
+`fp32Mul` value of the original source and reciprocal
+(`runPcs_aluPcs_values`).
+
+`FmhaEpilogueMulRunSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **3757 theorems, 1762 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 448: the PC-ordered epilogue runner
 
 `Intel/FmhaEpilogueRun.lean` adds `runPcs`, which executes a PC list through
