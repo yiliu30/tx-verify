@@ -354,6 +354,9 @@ Stage 451 extends the housekeeping frame to the protected set `r4` and
 `r7..r225` and packages the destination uniqueness and read-before-write
 table-order facts.
 
+Stage 452 instantiates all sixteen window store bounds at the parsed store
+instructions, using `loadStoreStep` as the store hypothesis.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
