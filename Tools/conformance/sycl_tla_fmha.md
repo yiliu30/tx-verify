@@ -377,6 +377,9 @@ prefix, framing the earlier windows' blocks with the per-piece frames.
 Stage 458 adds finite-product overflow: exponent above 254 yields the
 signed infinity, with agreement to `fp32Mul` and `fp32MulClass`.
 
+Stage 459 records the exact state effect of each epilogue instruction class
+and flags the state-only steps for the store-erasure bridge.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

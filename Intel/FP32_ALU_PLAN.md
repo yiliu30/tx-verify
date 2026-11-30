@@ -168,6 +168,8 @@ Done:
   store-erased epilogue prefix.
 - `Intel/Fp32MulOverflow.lean`: finite-product overflow to infinity and
   its agreement laws.
+- `Intel/FmhaEpilogueStateOnly.lean`: the state-only step flag and the
+  per-class state extraction lemmas.
 
 Remaining:
 
