@@ -401,6 +401,9 @@ totality over the epilogue range.
 Stage 466 proves the state-threaded integer and float ALU steps total on
 every instruction and state.
 
+Stage 468 gives per-class totality of the epilogue step: table ALU, block2d
+stores with parsed addresses, and the housekeeping classes.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
