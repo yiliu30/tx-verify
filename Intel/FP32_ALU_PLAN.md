@@ -220,6 +220,7 @@ Done:
   explicit Lipschitz contract.
 - `Intel/Fp32RowOutput.lean`: the end-to-end attention row output bound.
 - `Intel/Fp32QKRow.lean`: the QK-fed attention row bound.
+- `Intel/Fp32SignedSum.lean`: the signed weighted-sum error for PV.
 
 Remaining:
 

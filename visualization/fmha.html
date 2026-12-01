@@ -384,7 +384,8 @@
     <tr><td>Score-to-exp propagation: exp error <code>expErr + L*dsig</code> under an explicit Lipschitz contract</td><td><code>mufu_exp_error</code>, <code>mufu_exp_termwise</code>, <code>fp32_score_exp_summary</code></td></tr>
     <tr><td>Row output bound: score → exp → weight budgets → weighted-sum output error</td><td><code>mufu_row_weight_termwise</code>, <code>mufu_row_output_error</code>, <code>fp32_row_output_summary</code></td></tr>
     <tr><td>QK-fed row bound: per-key budgets from summed product half-ulps feed the row output error</td><td><code>qk_score_termwise</code>, <code>mufu_row_output_of_qk</code>, <code>fp32_qk_row_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4420 theorems, 2340 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Signed weighted-sum error: per-term magnitude budgets sum into a signed PV output budget</td><td><code>rat_mul_le_abs_mul_abs</code>, <code>ratQuad_error</code>, <code>fp32_signed_sum_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4423 theorems, 2343 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
