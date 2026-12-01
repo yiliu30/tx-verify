@@ -148,4 +148,3 @@ theorem lseHornerChain_value (st st' : TlaState)
   simpa using hval
 
 end IntelGpu
-

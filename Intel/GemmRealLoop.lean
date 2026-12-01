@@ -340,7 +340,3 @@ theorem realGemm_output (s : RealState) (aPtr bPtr cPtr : Addr)
 end
 
 end IntelGpu
-
-
-
-

@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 515: completing the text-check cleanup
+
+Five more files carried extra final newlines flagged by
+`Tools/check_lean_text.py` (`IeeeFp16FmaDirected.lean`,
+`GemmRealLoop.lean`, `FmhaLseHorner.lean`,
+`FmhaEpilogueOrderAll.lean`, `DwordCoalesce.lean`). This stage cleans
+them; the whole tree now passes the text checker. No Lean declarations
+change.
+
+Gates: `lake build Intel`; audit **4509 theorems, 2412 documented
+exceptions, 0 native-certificate theorems** (unchanged).
+
 ## Stage 514: whitespace maintenance for the text checks
 
 `Tools/check_lean_text.py` flagged pre-existing trailing whitespace and

@@ -1587,4 +1587,3 @@ theorem fmaDirected_up_ne_split :
   exact ⟨hfused, hsplit, by rw [hfused, hsplit]; decide⟩
 
 end IntelGpu
-
