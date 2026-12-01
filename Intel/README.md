@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 508: the PV phase instantiation
+
+`Intel/Fp32DpasPhaseSum.lean` instantiates the multi-block chain on the
+whole PV phase: the sixteen accumulator blocks (74 to 194), 32 atoms in
+program order, each block at its initial value plus the ordered slabs of
+its own atoms. The block coverage, pair separation, block separation and
+disjointness censuses are decided.
+
+Gates: `lake build Intel`; audit **4496 theorems, 2400 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 507: the QK phase instantiation
 
 `Intel/Fp32DpasPhaseSum.lean` instantiates the multi-block chain on the

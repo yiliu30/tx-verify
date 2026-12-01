@@ -512,6 +512,8 @@ separation censuses.
 
 Stage 507 instantiates the chain on the whole QK^T phase.
 
+Stage 508 instantiates the chain on the whole PV phase.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

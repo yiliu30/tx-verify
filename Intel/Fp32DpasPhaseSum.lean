@@ -260,4 +260,56 @@ theorem qkPhase_sums (rf : RegFile) (a : Nat)
         have hd' := (List.all_eq_true.mp h) d hd
         simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
 
+/-- The sixteen PV accumulator blocks, in program order of first use. -/
+def pvBlocks : List Nat :=
+  [74, 82, 90, 98, 106, 114, 122, 130, 138, 146, 154, 162, 170, 178, 186, 194]
+
+set_option maxRecDepth 1000000 in
+theorem pvDpas_blocks : pvDpas.all (fun d => pvBlocks.contains d.acc0) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem pvDpas_pair_sep : (pvDpas.all (fun e => pvDpas.all (fun w =>
+    (w.acc0 + 8 ≤ e.srcA || e.srcA + 15 < w.acc0) &&
+    (w.acc0 + 8 ≤ e.srcB || e.srcB + 7 < w.acc0)))) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem pvBlocks_sep : (pvBlocks.all (fun a => pvDpas.all (fun e =>
+    (a + 8 ≤ e.srcA || e.srcA + 15 < a) &&
+    (a + 8 ≤ e.srcB || e.srcB + 7 < a)))) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+theorem pvBlocks_disjoint : (pvBlocks.all (fun a => pvDpas.all (fun d =>
+    decide (d.acc0 = a) || decide (a + 8 ≤ d.acc0) ||
+      decide (d.acc0 + 8 ≤ a)))) = true := by
+  decide
+
+/-- The whole PV phase, in program order: each block is its initial value
+plus the ordered slabs of its own atoms. -/
+theorem pvPhase_sums (rf : RegFile) (a : Nat) (ha : a ∈ pvBlocks)
+    (m n : Nat) (hm : m < 8) (hn : n < 8) :
+    readTileC (runFmhaDpas rf pvDpas) a m n =
+      readTileC rf a m n +
+        ((pvDpas.filter (fun d => decide (d.acc0 = a))).map
+          fun d => fmhaBf16Slab rf d m n).sum := by
+  refine runFmhaDpas_multiBlock rf pvDpas a ?_ ?_ m n hm hn
+  · intro d hd hne
+    have h := (List.all_eq_true.mp pvBlocks_disjoint) a ha
+    have hd' := (List.all_eq_true.mp h) d hd
+    simp only [Bool.or_eq_true, decide_eq_true_eq] at hd'
+    omega
+  · intro e he w hw
+    rcases List.mem_cons.mp hw with hwa | hw'
+    · rw [hwa]
+      have h := (List.all_eq_true.mp pvBlocks_sep) a ha
+      have he' := (List.all_eq_true.mp h) e he
+      simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using he'
+    · obtain ⟨d, hd, hdw⟩ := List.mem_map.mp hw'
+      subst hdw
+      have h := (List.all_eq_true.mp pvDpas_pair_sep) e he
+      have hd' := (List.all_eq_true.mp h) d hd
+      simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
+
 end IntelGpu
