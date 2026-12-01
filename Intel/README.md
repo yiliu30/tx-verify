@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 503: the FMHA DPAS phase chain
+
+`Intel/Fp32DpasPhase.lean` runs the 64 prefill DPAS atoms in program
+order: `runFmhaDpas`, the phase frame theorem for registers outside
+every accumulator block, and the accumulator census (20 blocks; 4 QK^T,
+16 PV). The slab-value chain follows in a later stage.
+
+`Fp32DpasPhaseSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4470 theorems, 2381 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 502: epilogue reciprocal gluing
 
 `Intel/Fp32EpilogueGlue.lean` glues the epilogue reciprocal to the PV

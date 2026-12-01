@@ -237,6 +237,8 @@ Done:
 - `Intel/FP32_MODEL_STATUS.md`: the FP32 model status report.
 - `Intel/Fp32EpilogueGlue.lean`: the epilogue reciprocal glued to the
   PV row bound.
+- `Intel/Fp32DpasPhase.lean`: the DPAS phase runner, frame, and
+  accumulator census.
 
 Remaining:
 
