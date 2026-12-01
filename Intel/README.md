@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 478: flags of the subnormal multiply
+
+`Intel/Fp32SubnormalFlags.lean` adds the inexact and underflow predicates.
+The rounding is exact exactly on grid multiples, and an exact model result
+reproduces the exact product value with zero error.
+
+`Fp32SubnormalFlagSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4354 theorems, 2275 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 477: the FTZ flush layer
 
 `Intel/Fp32Flush.lean` adds `f32IsSubnormal` and `f32FlushSub`: flushing
