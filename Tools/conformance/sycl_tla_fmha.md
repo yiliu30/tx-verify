@@ -416,6 +416,9 @@ power-of-two operand values, and an exact subnormal product example.
 Stage 472 adds the variable-shift round-to-nearest-even core for subnormal
 result rounding.
 
+Stage 473 proves the rounding is exact on quantum multiples and brackets it
+between `p / 2^s` and `p / 2^s + 1`.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

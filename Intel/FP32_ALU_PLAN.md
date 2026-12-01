@@ -191,6 +191,8 @@ Done:
 - `Intel/Fp32Subnormal.lean`: the subnormal value function and an exact
   subnormal product example.
 - `Intel/Fp32SubnormalRound.lean`: variable-shift round-to-nearest-even.
+- `Intel/Fp32SubnormalBounds.lean`: exactness and bracketing of the
+  subnormal rounding.
 
 Remaining:
 

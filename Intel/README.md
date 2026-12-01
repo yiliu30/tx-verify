@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 473: exactness and bracketing for the subnormal rounding
+
+`Intel/Fp32SubnormalBounds.lean` proves `roundShiftEven` is exact on
+multiples of the shift quantum and always lies in
+`[p / 2^s, p / 2^s + 1]` — the bracketing needed for the subnormal
+result-value bounds.
+
+`Fp32SubnormalBoundsSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4320 theorems, 2256 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 472: variable-shift round-to-nearest-even
 
 `Intel/Fp32SubnormalRound.lean` adds `roundShiftEven`, the variable-shift
