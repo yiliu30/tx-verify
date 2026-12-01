@@ -205,6 +205,8 @@ Done:
 - `Intel/Fp32DAZ.lean`: DAZ operand composition over the class multiply.
 - `Intel/Fp32SubnormalFTZ.lean`: the FTZ-flushed subnormal multiply
   result.
+- `Intel/Fp32SumError.lean`: rational sum error accumulation for the QK
+  and PV dot products.
 
 Remaining:
 

@@ -440,6 +440,9 @@ pairs are untouched, and flushed subnormal operands yield signed zero.
 Stage 480 flushes the subnormal multiply model word: the result is the
 signed zero of the product sign with zero value.
 
+Stage 481 adds the rational sum error accumulation: termwise budgets
+sum into a budget for the whole dot product.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

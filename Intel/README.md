@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 481: rational sum error accumulation
+
+`Intel/Fp32SumError.lean` adds `ratSum` and the termwise budget predicate
+`RatTermwise`: if every approximate term is within its budget of the exact
+term, the approximate sum is within the summed budgets of the exact sum.
+This is the reusable composition step for the QK and PV dot products.
+
+`Fp32SumErrorSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4368 theorems, 2288 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 480: the FTZ-flushed subnormal multiply result
 
 `Intel/Fp32SubnormalFTZ.lean` applies the flush to the stage-475 model

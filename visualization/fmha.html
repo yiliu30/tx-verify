@@ -374,7 +374,8 @@
     <tr><td>Subnormal flags: inexact off-grid test; exact result has zero value error; underflow predicate</td><td><code>f32SubMulInexact_iff</code>, <code>f32SubValue_f32SubMulWord_exact</code>, <code>fp32_subnormal_flag_summary</code></td></tr>
     <tr><td>DAZ operand composition: flush transparent on normals; flushed subnormal operands yield signed zero</td><td><code>fp32MulFull_flush_normal</code>, <code>fp32MulFull_flush_left_subnormal</code>, <code>fp32_daz_summary</code></td></tr>
     <tr><td>FTZ-flushed subnormal multiply result: signed zero of the product sign, zero value</td><td><code>f32SubMulWordFTZ_eq</code>, <code>decodeF32_f32SubMulWordFTZ</code>, <code>fp32_subnormal_ftz_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4364 theorems, 2284 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Sum error accumulation: termwise budgets sum into a bound for the whole dot product</td><td><code>ratSum_error</code>, <code>RatTermwise</code>, <code>fp32_sum_error_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4368 theorems, 2288 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
