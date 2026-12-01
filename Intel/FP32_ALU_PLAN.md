@@ -210,6 +210,7 @@ Done:
 - `Intel/Fp32Dot.lean`: the QK-style dot-product half-ulp bound.
 - `Intel/Fp32ClassValue.lean`: the class-aware value with zero readings
   for zeros, infinities and NaNs.
+- `Intel/Fp32PV.lean`: the PV dot-product bound with FTZ weights.
 
 Remaining:
 

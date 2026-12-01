@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 484: PV dot-product bound with FTZ weights
+
+`Intel/Fp32PV.lean` composes the PV product with the class value: normal
+weights use the signed half-ulp product budget, FTZ subnormal weights
+contribute exact zero terms, and the PV dot-product sum is within the
+summed budgets of the exact sum.
+
+`Fp32PVSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4387 theorems, 2307 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 483: the class-aware FP32 value
 
 `Intel/Fp32ClassValue.lean` adds `f32ClassValue`: normal words read as the
