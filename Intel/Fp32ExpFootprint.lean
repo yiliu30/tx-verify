@@ -63,5 +63,13 @@ theorem pvDpas_srcA14_accs :
       [98, 82, 114, 130, 146, 162, 178, 194] := by
   decide
 
+set_option maxRecDepth 1000000 in
+/-- The four recorded exp -> add -> repack chain moves are actual prefill
+repack moves. -/
+theorem prefillMoves_chains :
+    ([⟨17, 7⟩, ⟨14, 30⟩, ⟨21, 14⟩, ⟨25, 18⟩] : List PWordMove).all
+      (fun m => prefillPWordMoveList.contains m) = true := by
+  decide
+
 
 end IntelGpu

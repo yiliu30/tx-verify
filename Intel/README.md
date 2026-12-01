@@ -2846,6 +2846,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 513: the exp-chain moves are prefill repack moves
+
+`Intel/Fp32ExpFootprint.lean` checks that the four recorded
+exp -> add -> repack chain moves (`⟨17,7⟩`, `⟨14,30⟩`, `⟨21,14⟩`,
+`⟨25,18⟩`) are actual moves of the prefill word-repack list.
+
+Gates: `lake build Intel`; audit **4509 theorems, 2412 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 512: the `r14` exp-chain readers among the PV atoms
 
 `Intel/Fp32ExpFootprint.lean` records that eight PV atoms read the `r14`

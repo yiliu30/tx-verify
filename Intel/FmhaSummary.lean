@@ -4662,6 +4662,8 @@ structure Fp32ExpFootprintSummary where
   srcA14Count : (pvDpas.filter (fun d => decide (d.srcA = 14))).length = 8
   srcA14Accs : (pvDpas.filter (fun d => decide (d.srcA = 14))).map
       (fun d => d.acc0) = [98, 82, 114, 130, 146, 162, 178, 194]
+  movesChains : ([⟨17, 7⟩, ⟨14, 30⟩, ⟨21, 14⟩, ⟨25, 18⟩] : List PWordMove).all
+    (fun m => prefillPWordMoveList.contains m) = true
 
 theorem fp32_exp_footprint_summary : Fp32ExpFootprintSummary :=
   { expsLength := fmhaExps_length
@@ -4669,7 +4671,8 @@ theorem fp32_exp_footprint_summary : Fp32ExpFootprintSummary :=
     coverQk42 := expDsts_cover_qk42
     noQk58 := expDsts_no_qk58
     srcA14Count := pvDpas_srcA14_count
-    srcA14Accs := pvDpas_srcA14_accs }
+    srcA14Accs := pvDpas_srcA14_accs
+    movesChains := prefillMoves_chains }
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where
