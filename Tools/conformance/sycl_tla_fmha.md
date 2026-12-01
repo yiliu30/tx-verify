@@ -528,6 +528,8 @@ destination.
 Stage 513 checks the recorded chain moves against the prefill repack
 list.
 
+Stage 516 lifts the half-ulp law to the first epilogue window.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

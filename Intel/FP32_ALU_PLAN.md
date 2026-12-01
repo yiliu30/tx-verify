@@ -258,6 +258,8 @@ Done:
   the `r14` exp-chain destination.
 - `Intel/Fp32ExpFootprint.lean` also checks the four recorded chain moves
   against the prefill repack list.
+- `Intel/FmhaEpilogueFirstWindowError.lean`: the first epilogue window's
+  per-lane value error.
 
 Remaining:
 
