@@ -207,6 +207,7 @@ Done:
   result.
 - `Intel/Fp32SumError.lean`: rational sum error accumulation for the QK
   and PV dot products.
+- `Intel/Fp32Dot.lean`: the QK-style dot-product half-ulp bound.
 
 Remaining:
 

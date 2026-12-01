@@ -443,6 +443,9 @@ signed zero of the product sign with zero value.
 Stage 481 adds the rational sum error accumulation: termwise budgets
 sum into a budget for the whole dot product.
 
+Stage 482 instantiates it on the product model: the signal dot-product
+sum is within the summed half-ulps of the exact sum.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
