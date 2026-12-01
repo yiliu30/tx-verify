@@ -211,6 +211,8 @@ Done:
 - `Intel/Fp32ClassValue.lean`: the class-aware value with zero readings
   for zeros, infinities and NaNs.
 - `Intel/Fp32PV.lean`: the PV dot-product bound with FTZ weights.
+- `Intel/RatAbs.lean`: rational triangle inequality and the
+  product-of-approximations error lemma.
 
 Remaining:
 

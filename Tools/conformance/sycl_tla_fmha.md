@@ -452,6 +452,9 @@ FTZ subnormal operands contribute zero to a product.
 Stage 484 bounds the PV dot product: normal weights carry half-ulp
 budgets and FTZ subnormal weights carry exact zeros.
 
+Stage 485 adds the rational absolute-value bounds, including the
+product-of-approximations error composition for the softmax normalization.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

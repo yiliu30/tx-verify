@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 485: rational absolute-value bounds
+
+`Intel/RatAbs.lean` adds the triangle inequality, `|x*y| = |x|*|y|`, and
+the product-of-approximations error lemma
+`|a*b - a0*b0| <= |a-a0|*|b0| + |a|*|b-b0|` with its bounded form
+`da*B + A*db` — the error composition needed by the softmax
+normalization.
+
+`RatAbsSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4397 theorems, 2317 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 484: PV dot-product bound with FTZ weights
 
 `Intel/Fp32PV.lean` composes the PV product with the class value: normal
