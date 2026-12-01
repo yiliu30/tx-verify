@@ -219,6 +219,7 @@ Done:
 - `Intel/Fp32ScoreExp.lean`: score-to-exp error propagation under an
   explicit Lipschitz contract.
 - `Intel/Fp32RowOutput.lean`: the end-to-end attention row output bound.
+- `Intel/Fp32QKRow.lean`: the QK-fed attention row bound.
 
 Remaining:
 

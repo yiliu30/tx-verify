@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 490: QK-fed attention row bound
+
+`Intel/Fp32QKRow.lean` feeds the concrete QK dot-product budgets into the
+row assembly: each key's score word is the modelled dot-product sum, the
+per-key budget is the summed half-ulps of its operand pairs, and the row
+output bound follows with those budgets.
+
+`Fp32QKRowSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4420 theorems, 2340 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 489: end-to-end attention row output bound
 
 `Intel/Fp32RowOutput.lean` assembles the chain: the termwise bridge to
