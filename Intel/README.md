@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 506: phase-interleaved DPAS sums
+
+`Intel/Fp32DpasPhaseSum.lean` proves the general multi-block chain:
+running a phase in program order, each block is its initial value plus
+the ordered slabs of its own atoms, given block disjointness and per-atom
+source separation. The QK^T separation censuses (pair, block, disjoint
+blocks, block coverage) are decided. The phase instantiation follows.
+
+`Fp32DpasPhaseSumSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4482 theorems, 2385 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 505: the phase runner meets the general DPAS chain
 
 The general above-or-below slab chain already exists as

@@ -242,6 +242,8 @@ Done:
 - `Intel/Fp32DpasSum.lean`: the FMHA DPAS slab-value chain.
 - `Intel/Fp32DpasSum.lean` also bridges the phase runner to
   `fmhaAtomRun` and exposes the general above-or-below chain.
+- `Intel/Fp32DpasPhaseSum.lean`: the phase-interleaved multi-block
+  chain and the QK^T separation censuses.
 
 Remaining:
 
