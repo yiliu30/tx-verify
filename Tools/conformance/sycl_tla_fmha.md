@@ -477,6 +477,9 @@ product budget, combined by the triangle inequality.
 
 Stage 493 lifts the PV term bound to the whole row.
 
+Stage 494 adds the mixed subnormal-times-normal product on the `2^-149`
+grid.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 494: the mixed subnormal-times-normal product
+
+`Intel/Fp32SubnormalMixed.lean` adds the remaining subnormal product
+shape: a subnormal fraction times a normal significand on the `2^-149`
+grid. The scaled fraction stays within `2^149` of the exact product, and
+the encoded word carries the fraction over `2^149`.
+
+`Fp32SubnormalMixedSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4433 theorems, 2349 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 493: end-to-end PV row bound
 
 `Intel/Fp32PVRow.lean` lifts the PV term bound to a row: each term
