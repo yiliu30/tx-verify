@@ -200,6 +200,8 @@ Done:
 - `Intel/Fp32SubnormalValue.lean`: the subnormal half-ulp value bound and
   the exact `2^-64 * 2^-64 = 2^-128` regression check.
 - `Intel/Fp32Flush.lean`: the FTZ flush layer for subnormal words.
+- `Intel/Fp32SubnormalFlags.lean`: the inexact and underflow predicates of
+  the subnormal multiply, with the exact-result zero-error law.
 
 Remaining:
 

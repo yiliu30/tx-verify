@@ -431,6 +431,9 @@ is within `2^-150` of the exact product, and the exact
 Stage 477 adds the FTZ flush layer: subnormal words flush to signed zero,
 idempotently, and the subnormal multiply word flushes to its signed zero.
 
+Stage 478 adds the subnormal flag vocabulary: the inexact flag is set
+exactly off the grid, and an exact result has zero value error.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
