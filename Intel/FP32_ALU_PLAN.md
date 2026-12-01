@@ -227,6 +227,8 @@ Done:
   product.
 - `Intel/Fp32SubnormalMixedValue.lean`: the mixed product value scaling
   identities.
+- `Intel/Fp32SubnormalMixedHalf.lean`: the mixed product half-ulp value
+  bound.
 
 Remaining:
 
