@@ -2092,6 +2092,9 @@ KNOWN = {
     # Stage 492: end-to-end PV term bound.
     "IntelGpu.pv_term_total": {"Classical.choice"},
     "IntelGpu.fp32_pv_total_summary": {"Classical.choice"},
+    # Stage 493: end-to-end PV row bound.
+    "IntelGpu.pvRow_bound": {"Classical.choice"},
+    "IntelGpu.fp32_pv_row_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -6436,6 +6439,8 @@ THEOREMS = [
     ("Intel.FmhaSummary", "IntelGpu.fp32_signed_sum_summary"),
     ("Intel.Fp32PVTotal", "IntelGpu.pv_term_total"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_pv_total_summary"),
+    ("Intel.Fp32PVRow", "IntelGpu.pvRow_bound"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_pv_row_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

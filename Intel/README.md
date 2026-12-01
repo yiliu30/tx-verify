@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 493: end-to-end PV row bound
+
+`Intel/Fp32PVRow.lean` lifts the PV term bound to a row: each term
+carries its exp input, exact score, score budget and PV word pair, and
+the per-term bounds sum into the row budget for the signed PV output.
+
+`Fp32PVRowSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4427 theorems, 2347 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 492: end-to-end PV term bound
 
 `Intel/Fp32PVTotal.lean` bounds one PV term from the score to the signed

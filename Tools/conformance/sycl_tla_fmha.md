@@ -475,6 +475,8 @@ a magnitude-weighted budget for the signed weighted sums.
 Stage 492 bounds one PV term end to end: chain weight budget plus PV
 product budget, combined by the triangle inequality.
 
+Stage 493 lifts the PV term bound to the whole row.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
