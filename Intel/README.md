@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 497: normal multiply flags
+
+`Intel/Fp32MulFlags.lean` completes the multiply flag vocabulary: the
+normal-multiply inexact flag is set exactly off the rounding grid, and an
+overflowed product reads as zero in the class-aware value domain.
+
+`Fp32MulFlagSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4447 theorems, 2360 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 496: the mixed product half-ulp value bound
 
 `Intel/Fp32SubnormalMixedHalf.lean` divides the scaled-double grid bound

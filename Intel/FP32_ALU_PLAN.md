@@ -229,6 +229,8 @@ Done:
   identities.
 - `Intel/Fp32SubnormalMixedHalf.lean`: the mixed product half-ulp value
   bound.
+- `Intel/Fp32MulFlags.lean`: the normal multiply inexact flag and the
+  overflow value reading.
 
 Remaining:
 
