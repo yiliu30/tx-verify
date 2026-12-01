@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 498: the subnormal-times-subnormal product
+
+`Intel/Fp32SubnormalSub.lean` adds the last subnormal shape: two
+subnormal fractions multiply on the `2^-149` grid with the constant shift
+150. The scaled fraction is within `2^149` of `2 * f32Frac a * f32Frac b`,
+and the subnormal value scaled by `2^299` reads the fraction over `2^150`.
+
+`Fp32SubnormalSubSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4451 theorems, 2363 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 497: normal multiply flags
 
 `Intel/Fp32MulFlags.lean` completes the multiply flag vocabulary: the

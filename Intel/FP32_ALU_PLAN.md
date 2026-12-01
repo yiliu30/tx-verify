@@ -231,6 +231,7 @@ Done:
   bound.
 - `Intel/Fp32MulFlags.lean`: the normal multiply inexact flag and the
   overflow value reading.
+- `Intel/Fp32SubnormalSub.lean`: the subnormal-times-subnormal product.
 
 Remaining:
 
