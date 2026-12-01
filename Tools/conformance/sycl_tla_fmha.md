@@ -488,6 +488,9 @@ within `2^-150` of the exact product.
 Stage 497 completes the multiply flag vocabulary: the normal inexact flag
 and the overflow class value.
 
+Stage 498 adds the subnormal-times-subnormal product on the `2^-149`
+grid.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

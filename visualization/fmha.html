@@ -391,7 +391,8 @@
     <tr><td>Mixed value scaling: <code>2^300</code>-scaled exact product and the subnormal value identities</td><td><code>rat_mixed_scaled_mul</code>, <code>f32SubValue_mul_f32Value_mul_two_pow_300</code>, <code>fp32_subnormal_mixed_value_summary</code></td></tr>
     <tr><td>Mixed half-ulp value bound: encoded result within <code>2^-150</code> of the exact product</td><td><code>f32SubValue_f32SubMulMixedWord_halfUlp</code>, <code>fp32_subnormal_mixed_half_summary</code></td></tr>
     <tr><td>Normal multiply flags: inexact off-grid test; overflow reads zero in the class value</td><td><code>fp32MulInexact_iff</code>, <code>f32ClassValue_fp32MulFull_overflow</code>, <code>fp32_mul_flag_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4447 theorems, 2360 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Subnormal×subnormal product: scaled fraction within <code>2^149</code> of <code>2*fa*fb</code></td><td><code>f32SubMulSubFrac_scaled_half</code>, <code>fp32_subnormal_sub_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4451 theorems, 2363 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
