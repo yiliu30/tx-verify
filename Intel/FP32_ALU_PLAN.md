@@ -199,6 +199,7 @@ Done:
   `2^-149` grid, with the scaled half-unit bound.
 - `Intel/Fp32SubnormalValue.lean`: the subnormal half-ulp value bound and
   the exact `2^-64 * 2^-64 = 2^-128` regression check.
+- `Intel/Fp32Flush.lean`: the FTZ flush layer for subnormal words.
 
 Remaining:
 

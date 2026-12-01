@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 477: the FTZ flush layer
+
+`Intel/Fp32Flush.lean` adds `f32IsSubnormal` and `f32FlushSub`: flushing
+replaces a subnormal word with signed zero. The layer is idempotent,
+transparent on normals and zeros, zero-valued on subnormals, and flushes
+the subnormal multiply word to the signed zero of its sign.
+
+`Fp32FlushSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4349 theorems, 2273 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 476: the subnormal multiply value bound
 
 `Intel/Fp32SubnormalValue.lean` divides the stage-475 grid bound back into
