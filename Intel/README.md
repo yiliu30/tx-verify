@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 492: end-to-end PV term bound
+
+`Intel/Fp32PVTotal.lean` bounds one PV term from the score to the signed
+product: the stored weight word represents the model weight, the weight
+error carries the chain budget `(expErr + L*dsig)*B + A*invErr`, the PV
+product carries its own budget, and the total term error is the sum of
+the two.
+
+`Fp32PVTotalSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4425 theorems, 2345 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 491: signed weighted-sum error
 
 `Intel/Fp32SignedSum.lean` handles signed PV values:

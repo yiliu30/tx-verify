@@ -472,6 +472,9 @@ Stage 490 feeds the concrete QK dot-product budgets into the row bound.
 Stage 491 handles signed PV values: per-term magnitude budgets sum into
 a magnitude-weighted budget for the signed weighted sums.
 
+Stage 492 bounds one PV term end to end: chain weight budget plus PV
+product budget, combined by the triangle inequality.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
