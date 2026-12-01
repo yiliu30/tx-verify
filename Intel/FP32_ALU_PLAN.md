@@ -239,6 +239,7 @@ Done:
   PV row bound.
 - `Intel/Fp32DpasPhase.lean`: the DPAS phase runner, frame, and
   accumulator census.
+- `Intel/Fp32DpasSum.lean`: the FMHA DPAS slab-value chain.
 
 Remaining:
 

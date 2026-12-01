@@ -502,6 +502,8 @@ Stage 502 glues the epilogue reciprocal to the PV row bound.
 Stage 503 runs the 64 DPAS atoms in program order with a phase frame
 theorem and the accumulator census.
 
+Stage 504 proves the per-accumulator slab-value chain for the FMHA atoms.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
