@@ -4614,11 +4614,18 @@ structure Fp32DpasPhaseSumSummary where
       readTileC rf a m n +
         ((qkDpas.filter (fun d => decide (d.acc0 = a))).map
           fun d => fmhaBf16Slab rf d m n).sum
+  pvPhaseSums : ∀ (rf : RegFile) (a : Nat), a ∈ pvBlocks →
+    ∀ (m n : Nat), m < 8 → n < 8 →
+    readTileC (runFmhaDpas rf pvDpas) a m n =
+      readTileC rf a m n +
+        ((pvDpas.filter (fun d => decide (d.acc0 = a))).map
+          fun d => fmhaBf16Slab rf d m n).sum
 
 theorem fp32_dpas_phase_sum_summary : Fp32DpasPhaseSumSummary :=
   { slabStepGen := fmhaBf16Slab_step_gen
     multiBlock := runFmhaDpas_multiBlock
-    qkPhaseSums := qkPhase_sums }
+    qkPhaseSums := qkPhase_sums
+    pvPhaseSums := pvPhase_sums }
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where

@@ -246,6 +246,8 @@ Done:
   chain and the QK^T separation censuses.
 - `Intel/Fp32DpasPhaseSum.lean` also instantiates the chain on the QK^T
   phase (all four blocks).
+- `Intel/Fp32DpasPhaseSum.lean` also instantiates the chain on the PV
+  phase (all sixteen blocks).
 
 Remaining:
 
