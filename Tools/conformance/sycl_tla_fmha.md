@@ -507,6 +507,9 @@ Stage 504 proves the per-accumulator slab-value chain for the FMHA atoms.
 Stage 505 bridges the phase runner to `fmhaAtomRun` and exposes the
 general disjunctive chain.
 
+Stage 506 proves the phase-interleaved multi-block chain and the QK^T
+separation censuses.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
