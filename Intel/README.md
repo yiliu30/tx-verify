@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 474: half-quantum error of the subnormal rounding
+
+`Intel/Fp32SubnormalHalf.lean` proves `roundShiftEven` stays within half a
+shift quantum of the exact quotient, the nearest-even property needed to
+bound the subnormal result value.
+
+`Fp32SubnormalHalfSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4324 theorems, 2256 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 473: exactness and bracketing for the subnormal rounding
 
 `Intel/Fp32SubnormalBounds.lean` proves `roundShiftEven` is exact on
