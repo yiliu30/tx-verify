@@ -419,6 +419,8 @@ result rounding.
 Stage 473 proves the rounding is exact on quantum multiples and brackets it
 between `p / 2^s` and `p / 2^s + 1`.
 
+Stage 474 bounds the rounding error by half a shift quantum.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

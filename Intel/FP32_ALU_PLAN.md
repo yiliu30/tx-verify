@@ -193,6 +193,8 @@ Done:
 - `Intel/Fp32SubnormalRound.lean`: variable-shift round-to-nearest-even.
 - `Intel/Fp32SubnormalBounds.lean`: exactness and bracketing of the
   subnormal rounding.
+- `Intel/Fp32SubnormalHalf.lean`: the half-quantum error of the subnormal
+  rounding.
 
 Remaining:
 
