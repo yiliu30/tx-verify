@@ -195,6 +195,8 @@ Done:
   subnormal rounding.
 - `Intel/Fp32SubnormalHalf.lean`: the half-quantum error of the subnormal
   rounding.
+- `Intel/Fp32SubnormalMul.lean`: the subnormal multiply result on the
+  `2^-149` grid, with the scaled half-unit bound.
 
 Remaining:
 
