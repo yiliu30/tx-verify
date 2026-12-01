@@ -366,7 +366,8 @@
     <tr><td>Run existence: every window's true prefix executes from any machine (piece censuses + store insertion)</td><td><code>fmhaStepTotalB</code>, <code>runPcs_totalB</code>, <code>*TrueRunExists</code>, <code>fmha_epilogue_run_exists_summary</code></td></tr>
     <tr><td>Subnormal-value arithmetic: <code>f32SubValue</code>, power-of-two operand values, and the exact subnormal product <code>2^-64 * 2^-64 = 2^-128</code></td><td><code>f32SubValue_encode</code>, <code>f32Value_two_pow</code>, <code>subnormalProductExample</code>, <code>fp32_subnormal_summary</code></td></tr>
     <tr><td>Variable-shift RNE: <code>roundShiftEven</code> with zero, exact-multiple and both tie laws</td><td><code>roundShiftEven_shift</code>, <code>roundShiftEven_tie_even</code>, <code>roundShiftEven_tie_odd</code>, <code>fp32_subnormal_round_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4315 theorems, 2256 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Subnormal rounding exactness/bracketing: exact on quantum multiples, in <code>[p/2^s, p/2^s+1]</code></td><td><code>roundShiftEven_exact</code>, <code>roundShiftEven_bounds</code>, <code>fp32_subnormal_bounds_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4320 theorems, 2256 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
