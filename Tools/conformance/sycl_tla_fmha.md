@@ -519,6 +519,9 @@ Stage 509 records the schedule-gap censuses between the phases.
 Stage 510 adds `Intel/FMHA_PREFILL_STATUS.md`, the prefill verification
 status report.
 
+Stage 511 records the exp block's destination footprint: it covers the
+whole `r42` block in place and leaves `r58` untouched.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

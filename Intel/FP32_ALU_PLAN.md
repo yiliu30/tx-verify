@@ -252,6 +252,8 @@ Done:
   between the QK^T and PV phases.
 - `Intel/FMHA_PREFILL_STATUS.md`: the FMHA prefill verification status
   report.
+- `Intel/Fp32ExpFootprint.lean`: the exp block's destination-register
+  footprint and its coverage of the `r42` block.
 
 Remaining:
 

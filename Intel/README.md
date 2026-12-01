@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 511: the exp block's register footprint
+
+`Intel/Fp32ExpFootprint.lean` parses the 33 `math.exp` instructions and
+their 32 distinct destination registers. The 16-lane windows cover the
+whole `r42` QK^T block in place, while `r58` is untouched — so the PV
+atoms overlapping `r42` are fed by the exp block and those overlapping
+`r58` by operand loads.
+
+Gates: `lake build Intel`; audit **4506 theorems, 2410 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 510: FMHA prefill verification status report
 
 `Intel/FMHA_PREFILL_STATUS.md` documents the prefill pipeline (QK^T
