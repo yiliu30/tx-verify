@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 489: end-to-end attention row output bound
+
+`Intel/Fp32RowOutput.lean` assembles the chain: the termwise bridge to
+the weighted predicate, the row weight budgets
+`(expErr + L*dsig)*B + A*invErr`, and the final row output theorem — the
+model and exp-exact weighted sums differ by at most the budget-weighted
+sum.
+
+`Fp32RowOutputSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4414 theorems, 2334 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 488: score-to-exp error propagation
 
 `Intel/Fp32ScoreExp.lean` propagates the QK score budgets through the

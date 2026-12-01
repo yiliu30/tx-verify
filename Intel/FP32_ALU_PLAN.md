@@ -218,6 +218,7 @@ Done:
 - `Intel/Fp32WeightedSum.lean`: the weighted-sum error composition.
 - `Intel/Fp32ScoreExp.lean`: score-to-exp error propagation under an
   explicit Lipschitz contract.
+- `Intel/Fp32RowOutput.lean`: the end-to-end attention row output bound.
 
 Remaining:
 
