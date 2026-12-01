@@ -234,6 +234,7 @@ Done:
 - `Intel/Fp32SubnormalSub.lean`: the subnormal-times-subnormal product.
 - `Intel/Fp32SubnormalSub.lean` also carries the `2^299` value scaling
   identities and the sub-subnormal half-ulp value bound.
+- `Intel/FP32_MODEL_STATUS.md`: the FP32 model status report.
 
 Remaining:
 

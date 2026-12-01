@@ -494,6 +494,9 @@ grid.
 Stage 499 adds its value scaling identities, and stage 500 completes the
 half-ulp value bound.
 
+Stage 501 adds `Intel/FP32_MODEL_STATUS.md`, the FP32 model status
+report.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
