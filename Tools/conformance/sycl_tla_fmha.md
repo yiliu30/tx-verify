@@ -428,6 +428,9 @@ Stage 476 divides that bound back into values: the encoded subnormal word
 is within `2^-150` of the exact product, and the exact
 `2^-64 * 2^-64 = 2^-128` case is recovered through the model.
 
+Stage 477 adds the FTZ flush layer: subnormal words flush to signed zero,
+idempotently, and the subnormal multiply word flushes to its signed zero.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
