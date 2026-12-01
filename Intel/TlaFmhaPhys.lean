@@ -253,7 +253,7 @@ theorem readA16_writeWindow_sub (rf : RegFile) (baseA b : Nat) (e : Exec) (f : N
   have hreg : (⟨b, 4⟩ : TlaWindow).laneReg (r * 8 + k / 2) = baseA + m := by
     unfold TlaWindow.laneReg
     rw [hdiv, hm]
-    exact hb' 
+    exact hb'
   have helm : (⟨b, 4⟩ : TlaWindow).laneElem (r * 8 + k / 2) = k / 2 := by
     unfold TlaWindow.laneElem; rw [hmod]
   rw [hreg, helm] at hidx

@@ -109,4 +109,3 @@ theorem f32Exp_encodeF32Normal (sign : Bool) (e f : Nat)
       rw [Nat.zero_add, Nat.mod_eq_of_lt (by omega)]]
 
 end IntelGpu
-

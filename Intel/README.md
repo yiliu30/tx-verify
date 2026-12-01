@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 514: whitespace maintenance for the text checks
+
+`Tools/check_lean_text.py` flagged pre-existing trailing whitespace and
+extra final newlines in five files (`TlaFmhaPhys.lean`,
+`TlaOperandWindow.lean`, `TlaPExpChain.lean`, `Fp32Encode.lean`,
+`Fp32Value.lean`). This stage cleans them; the checker and the build
+are green. No Lean declarations change.
+
+Gates: `lake build Intel`; audit **4509 theorems, 2412 documented
+exceptions, 0 native-certificate theorems** (unchanged).
+
 ## Stage 513: the exp-chain moves are prefill repack moves
 
 `Intel/Fp32ExpFootprint.lean` checks that the four recorded
