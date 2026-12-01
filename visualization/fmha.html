@@ -395,7 +395,8 @@
     <tr><td>Sub-subnormal value scaling: <code>2^299</code> split, inverse collapse, scaled exact product, slack rate</td><td><code>f32SubValue_mul_f32SubValue_mul_two_pow_299</code>, <code>rat_two_pow_149_div_299</code>, <code>fp32_subnormal_sub_value_summary</code></td></tr>
     <tr><td>Sub-subnormal half-ulp value bound: encoded result within <code>2^-150</code> of the exact product</td><td><code>f32SubValue_f32SubMulSubWord_halfUlp</code>, <code>fp32_subnormal_sub_half_summary</code></td></tr>
     <tr><td>Epilogue gluing: reciprocal budget plus PV row budget compose the epilogue output error</td><td><code>pvRow_epilogue_error</code>, <code>fp32_epilogue_glue_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4464 theorems, 2376 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>DPAS phase chain: 64 atoms in program order, phase frame, 20 accumulator blocks (4 QK + 16 PV)</td><td><code>runFmhaDpas_frame</code>, <code>fmhaDpas_acc0_count</code>, <code>fp32_dpas_phase_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4470 theorems, 2381 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
