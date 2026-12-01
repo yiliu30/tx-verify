@@ -4574,10 +4574,21 @@ structure Fp32DpasSumSummary where
     (∀ d ∈ ds, a + 8 ≤ d.srcB) → ∀ m n, m < 8 → n < 8 →
     readTileC (runFmhaDpas rf ds) a m n =
       readTileC rf a m n + (ds.map fun d => fmhaBf16Slab rf d m n).sum
+  runEqFold : ∀ (rf : RegFile) (ds : List FmhaDpas),
+    runFmhaDpas rf ds = fmhaAtomRun ds rf
+  acc0SumGeneral : ∀ (rf : RegFile) (ds : List FmhaDpas) (a : Nat),
+    (∀ d ∈ ds, d.acc0 = a) →
+    (∀ d ∈ ds, a + 8 ≤ d.srcA ∨ d.srcA + 8 ≤ a) →
+    (∀ d ∈ ds, a + 8 ≤ d.srcB ∨ d.srcB + 8 ≤ a) →
+    ∀ m n, m < 8 → n < 8 →
+    readTileC (runFmhaDpas rf ds) a m n =
+      readTileC rf a m n + (ds.map fun d => fmhaBf16Slab rf d m n).sum
 
 theorem fp32_dpas_sum_summary : Fp32DpasSumSummary :=
   { slabStep := fmhaBf16Slab_step
-    acc0Sum := runFmhaDpas_acc0_sum }
+    acc0Sum := runFmhaDpas_acc0_sum
+    runEqFold := runFmhaDpas_eq_fmhaAtomRun
+    acc0SumGeneral := runFmhaDpas_acc0_sum_general }
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where

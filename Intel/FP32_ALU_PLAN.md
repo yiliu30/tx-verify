@@ -240,6 +240,8 @@ Done:
 - `Intel/Fp32DpasPhase.lean`: the DPAS phase runner, frame, and
   accumulator census.
 - `Intel/Fp32DpasSum.lean`: the FMHA DPAS slab-value chain.
+- `Intel/Fp32DpasSum.lean` also bridges the phase runner to
+  `fmhaAtomRun` and exposes the general above-or-below chain.
 
 Remaining:
 

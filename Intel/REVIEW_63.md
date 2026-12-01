@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (415 jobs) and `Tools/check_axioms.py --all`
-  (4473 theorems, 2381 documented exceptions and **0 native-certificate**
-  theorems at stage 504; the audit fails on any new native certificate).
+  (4475 theorems, 2381 documented exceptions and **0 native-certificate**
+  theorems at stage 505; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -528,6 +528,7 @@ from `Classical.choose` in the racing-store model.
 | 502 | #509 | epilogue reciprocal gluing |
 | 503 | #510 | the FMHA DPAS phase chain |
 | 504 | #511 | the FMHA DPAS slab-value chain |
+| 505 | #512 | the phase runner meets the general DPAS chain |
 
-The stack is intentionally one PR per stage (#64-#511), as requested. The
+The stack is intentionally one PR per stage (#64-#512), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

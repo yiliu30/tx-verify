@@ -397,7 +397,8 @@
     <tr><td>Epilogue gluing: reciprocal budget plus PV row budget compose the epilogue output error</td><td><code>pvRow_epilogue_error</code>, <code>fp32_epilogue_glue_summary</code></td></tr>
     <tr><td>DPAS phase chain: 64 atoms in program order, phase frame, 20 accumulator blocks (4 QK + 16 PV)</td><td><code>runFmhaDpas_frame</code>, <code>fmhaDpas_acc0_count</code>, <code>fp32_dpas_phase_summary</code></td></tr>
     <tr><td>DPAS slab-value chain: per-accumulator final tile = initial + ordered BF16 slab sum</td><td><code>fmhaBf16Slab_step</code>, <code>runFmhaDpas_acc0_sum</code>, <code>fp32_dpas_sum_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4473 theorems, 2381 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Runner/chain bridge: <code>runFmhaDpas</code> equals <code>fmhaAtomRun</code>; general above-or-below chain</td><td><code>runFmhaDpas_eq_fmhaAtomRun</code>, <code>runFmhaDpas_acc0_sum_general</code></td></tr>
+    <tr><td>Audit reads every report: 4475 theorems, 2381 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
