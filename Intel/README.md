@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 496: the mixed product half-ulp value bound
+
+`Intel/Fp32SubnormalMixedHalf.lean` divides the scaled-double grid bound
+back into values: the encoded mixed product is within `2^-150` of the
+exact subnormal-times-normal product.
+
+`Fp32SubnormalMixedHalfSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4443 theorems, 2358 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 495: mixed product value scaling identities
 
 `Intel/Fp32SubnormalMixedValue.lean` adds the scaled identities for the

@@ -482,6 +482,9 @@ grid.
 
 Stage 495 adds the scaled identities for the mixed product value bound.
 
+Stage 496 completes the mixed product value bound: the encoded result is
+within `2^-150` of the exact product.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
