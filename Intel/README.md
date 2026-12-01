@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 516: the first epilogue window's value error
+
+`Intel/FmhaEpilogueFirstWindowError.lean` lifts the per-entry half-ulp
+law to the first normalization window: under per-lane product side
+conditions, all eight destination registers' lanes are within half an
+ulp of the exact products.
+
+Gates: `lake build Intel`; audit **4512 theorems, 2415 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 515: completing the text-check cleanup
 
 Five more files carried extra final newlines flagged by
