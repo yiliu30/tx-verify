@@ -467,6 +467,8 @@ explicit Lipschitz constant.
 Stage 489 assembles the row: score budgets to exp budgets to weight
 budgets to the weighted-sum output bound.
 
+Stage 490 feeds the concrete QK dot-product budgets into the row bound.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
