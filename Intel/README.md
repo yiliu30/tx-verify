@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 488: score-to-exp error propagation
+
+`Intel/Fp32ScoreExp.lean` propagates the QK score budgets through the
+MUFU exp: a score within `dsig` of the exact score produces an exp within
+`expErr + L*dsig`, with `L` an explicit Lipschitz constant supplied by
+the caller.
+
+`Fp32ScoreExpSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4410 theorems, 2330 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 487: weighted-sum error composition
 
 `Intel/Fp32WeightedSum.lean` multiplies the per-term weight budgets by

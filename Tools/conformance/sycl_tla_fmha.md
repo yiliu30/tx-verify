@@ -461,6 +461,9 @@ budgets compose, and the row sum carries `n` copies of the weight budget.
 Stage 487 multiplies the weight budgets by the value magnitudes, bridging
 the softmax row bound and the PV dot-product bound.
 
+Stage 488 propagates the QK score budgets through the MUFU exp with an
+explicit Lipschitz constant.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
