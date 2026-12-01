@@ -2199,6 +2199,9 @@ KNOWN = {
     "IntelGpu.firstNormLane_error": {"Classical.choice"},
     "IntelGpu.firstNormRun_error": {"Classical.choice"},
     "IntelGpu.fmha_epilogue_first_window_error_summary": {"Classical.choice"},
+    # Stage 517: the second epilogue window's value error.
+    "IntelGpu.secondNormRun_error": {"Classical.choice"},
+    "IntelGpu.fmha_epilogue_second_window_error_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -6630,6 +6633,8 @@ THEOREMS = [
     ("Intel.FmhaEpilogueFirstWindowError", "IntelGpu.firstNormLane_error"),
     ("Intel.FmhaEpilogueFirstWindowError", "IntelGpu.firstNormRun_error"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_epilogue_first_window_error_summary"),
+    ("Intel.FmhaEpilogueFirstWindowError", "IntelGpu.secondNormRun_error"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_epilogue_second_window_error_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

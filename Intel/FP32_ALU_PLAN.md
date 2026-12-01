@@ -260,6 +260,8 @@ Done:
   against the prefill repack list.
 - `Intel/FmhaEpilogueFirstWindowError.lean`: the first epilogue window's
   per-lane value error.
+- `Intel/FmhaEpilogueFirstWindowError.lean` also covers the second
+  epilogue window.
 
 Remaining:
 

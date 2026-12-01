@@ -406,7 +406,8 @@
     <tr><td>R14 exp-chain readers: eight PV atoms (98, 82, 114, 130, 146, 162, 178, 194) read the recorded chain destination</td><td><code>pvDpas_srcA14_count</code>, <code>pvDpas_srcA14_accs</code></td></tr>
     <tr><td>Chain moves checked: the four recorded exp→add→repack moves are actual prefill repack moves</td><td><code>prefillMoves_chains</code></td></tr>
     <tr><td>First epilogue window error: all eight destination registers' lanes within half an ulp</td><td><code>firstNormLane_error</code>, <code>firstNormRun_error</code>, <code>fmha_epilogue_first_window_error_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4512 theorems, 2415 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Second epilogue window error: <code>r210..r217</code> lanes within half an ulp</td><td><code>secondNormRun_error</code>, <code>fmha_epilogue_second_window_error_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4514 theorems, 2417 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
