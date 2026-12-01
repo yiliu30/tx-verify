@@ -49,5 +49,19 @@ theorem expDsts_no_qk58 :
       !(expDsts.any (fun d => decide (d ≤ r) && decide (r ≤ d + 1))))) = true := by
   decide
 
+set_option maxRecDepth 1000000 in
+/-- Four PV atoms read the `r14` repack window, the destination of the
+recorded exp -> add -> repack chain (`exp1318_add1388_mov1394`). -/
+theorem pvDpas_srcA14_count :
+    (pvDpas.filter (fun d => decide (d.srcA = 14))).length = 8 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- The four `r14` readers, in program order. -/
+theorem pvDpas_srcA14_accs :
+    (pvDpas.filter (fun d => decide (d.srcA = 14))).map (fun d => d.acc0) =
+      [98, 82, 114, 130, 146, 162, 178, 194] := by
+  decide
+
 
 end IntelGpu

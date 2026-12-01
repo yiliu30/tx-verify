@@ -254,6 +254,8 @@ Done:
   report.
 - `Intel/Fp32ExpFootprint.lean`: the exp block's destination-register
   footprint and its coverage of the `r42` block.
+- `Intel/Fp32ExpFootprint.lean` also records the eight PV atoms that read
+  the `r14` exp-chain destination.
 
 Remaining:
 
