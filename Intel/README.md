@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 482: dot-product half-ulp bound
+
+`Intel/Fp32Dot.lean` instantiates the accumulation on the product model:
+`fp32DotSignal`, `fp32DotExact`, `fp32DotBudget` and `WordPairOk`. Under
+the per-term normal-product side conditions, the signal dot-product sum
+is within the summed half-ulps of the exact sum — the QK dot-product
+bound.
+
+`Fp32DotSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4371 theorems, 2291 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 481: rational sum error accumulation
 
 `Intel/Fp32SumError.lean` adds `ratSum` and the termwise budget predicate
