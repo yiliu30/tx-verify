@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 510: FMHA prefill verification status report
+
+`Intel/FMHA_PREFILL_STATUS.md` documents the prefill pipeline (QK^T
+DPAS, the exp block, PV DPAS, `inv`, epilogue), the covering theorem
+families, and the precise open items (load/exp composition,
+schedule-local reloads, epilogue gluing, hardware conformance, MUFU
+budgets). No Lean declarations change.
+
+Gates: `lake build Intel`; audit **4501 theorems, 2405 documented
+exceptions, 0 native-certificate theorems** (unchanged).
+
 ## Stage 509: schedule-gap censuses between the QK^T and PV phases
 
 `Intel/Fp32DpasPhaseSum.lean` records the inter-phase register facts:

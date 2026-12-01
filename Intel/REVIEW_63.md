@@ -533,6 +533,7 @@ from `Classical.choose` in the racing-store model.
 | 507 | #514 | the QK phase instantiation |
 | 508 | #515 | the PV phase instantiation |
 | 509 | #516 | schedule-gap censuses between the QK^T and PV phases |
+| 510 | #517 | FMHA prefill verification status report |
 
-The stack is intentionally one PR per stage (#64-#516), as requested. The
+The stack is intentionally one PR per stage (#64-#517), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
