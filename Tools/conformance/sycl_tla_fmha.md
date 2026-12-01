@@ -449,6 +449,9 @@ sum is within the summed half-ulps of the exact sum.
 Stage 483 adds the class-aware value: structural zeros read as zero, and
 FTZ subnormal operands contribute zero to a product.
 
+Stage 484 bounds the PV dot product: normal weights carry half-ulp
+budgets and FTZ subnormal weights carry exact zeros.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
