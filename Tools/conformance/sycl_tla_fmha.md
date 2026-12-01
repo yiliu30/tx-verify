@@ -421,6 +421,9 @@ between `p / 2^s` and `p / 2^s + 1`.
 
 Stage 474 bounds the rounding error by half a shift quantum.
 
+Stage 475 places the significand product on the `2^-149` subnormal grid
+and bounds the scaled fraction within `2^150` of the exact product.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

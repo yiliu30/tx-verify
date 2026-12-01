@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 475: the subnormal multiply result on the 2^-149 grid
+
+`Intel/Fp32SubnormalMul.lean` defines the subnormal result model:
+`f32SubMulShift`, `f32SubMulFrac` (the `roundShiftEven` grid rounding) and
+`f32SubMulWord`. The scaled fraction times `2^151` stays within `2^150` of
+the exact significand product, and the encoded word carries the fraction
+over `2^149`.
+
+`Fp32SubnormalMulSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4330 theorems, 2258 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 474: half-quantum error of the subnormal rounding
 
 `Intel/Fp32SubnormalHalf.lean` proves `roundShiftEven` stays within half a
