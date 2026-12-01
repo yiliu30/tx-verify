@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 500: the sub-subnormal product half-ulp value bound
+
+`Intel/Fp32SubnormalSub.lean` completes the subnormal-times-subnormal
+value bound: the word and exact product are compared on the `2^299` grid
+through the fraction identity, and the encoded result is within `2^-150`
+of the exact product. This closes the subnormal product family.
+
+`Fp32SubnormalSubHalfSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4462 theorems, 2374 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 499: sub-subnormal product value scaling identities
 
 `Intel/Fp32SubnormalSub.lean` gains the value scaling identities for the

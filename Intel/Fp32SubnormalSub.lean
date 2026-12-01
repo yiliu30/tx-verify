@@ -110,4 +110,96 @@ theorem rat_two_pow_149_div_299 :
   rw [h]
 
 
+theorem rat_frac_div149_mul_299 (f : Nat) :
+    (f : Rat) / (2 : Rat) ^ 149 * (2 : Rat) ^ 299 =
+      ((f * 2 ^ 150 : Nat) : Rat) := by
+  rw [Rat.div_def, Rat.mul_assoc]
+  rw [← Rat.zpow_natCast (2 : Rat) 149, ← Rat.zpow_neg,
+    ← Rat.zpow_natCast (2 : Rat) 299]
+  rw [← Rat.zpow_add (by decide : (2 : Rat) ≠ 0)]
+  have h : (-(↑(149 : Nat) : Int)) + (↑(299 : Nat) : Int) =
+      (↑(150 : Nat) : Int) := by decide
+  rw [h]
+  rw [Rat.zpow_natCast, Rat.natCast_mul, Rat.natCast_pow, ← rat_two_eq_natCast]
+
+theorem f32SubMulSubWord_scaled (a b : Word) (s : Bool)
+    (hf : f32SubMulSubFrac a b < 2 ^ 23) :
+    f32SubValue (f32SubMulSubWord s a b) * (2 : Rat) ^ 299 =
+      ((f32SubMulSubFrac a b * 2 ^ 150 : Nat) : Rat) := by
+  rw [f32SubValue_f32SubMulSubWord a b s hf]
+  exact rat_frac_div149_mul_299 (f32SubMulSubFrac a b)
+
+theorem f32SubMulSubWord_inv (a b : Word) (s : Bool)
+    (hf : f32SubMulSubFrac a b < 2 ^ 23) :
+    ((f32SubMulSubFrac a b * 2 ^ 150 : Nat) : Rat) * ((2 : Rat) ^ 299)⁻¹ =
+      f32SubValue (f32SubMulSubWord s a b) := by
+  rw [← f32SubMulSubWord_scaled a b s hf, Rat.mul_assoc,
+    Rat.mul_inv_cancel ((2 : Rat) ^ 299)
+      (Rat.ne_of_gt (Rat.pow_pos (by decide))), Rat.mul_one]
+
+theorem f32SubValue_mul_f32SubValue_inv (a b : Word) :
+    ((2 * f32Frac a * f32Frac b : Nat) : Rat) * ((2 : Rat) ^ 299)⁻¹ =
+      f32SubValue a * f32SubValue b := by
+  rw [← f32SubValue_mul_f32SubValue_mul_two_pow_299 a b, Rat.mul_assoc,
+    Rat.mul_inv_cancel ((2 : Rat) ^ 299)
+      (Rat.ne_of_gt (Rat.pow_pos (by decide))), Rat.mul_one]
+
+/-- The encoded sub-subnormal product is within half a subnormal ulp of
+the exact product value. -/
+theorem f32SubValue_f32SubMulSubWord_halfUlp (a b : Word) (s : Bool)
+    (hf : f32SubMulSubFrac a b < 2 ^ 23) :
+    f32SubValue (f32SubMulSubWord s a b) - f32SubValue a * f32SubValue b ≤
+        (2 : Rat) ^ (-150 : Int) ∧
+      f32SubValue a * f32SubValue b - f32SubValue (f32SubMulSubWord s a b) ≤
+        (2 : Rat) ^ (-150 : Int) := by
+  have hDpos : (0 : Rat) < (2 : Rat) ^ 299 := Rat.pow_pos (by decide)
+  have hDinv_nonneg : (0 : Rat) ≤ ((2 : Rat) ^ 299)⁻¹ :=
+    Rat.le_of_lt (Rat.inv_pos.mpr hDpos)
+  have hint := f32SubMulSubFrac_scaled_half a b
+  constructor
+  · have hle1 : ((f32SubMulSubFrac a b * 2 ^ 150 : Nat) : Rat) ≤
+        ((2 * f32Frac a * f32Frac b : Nat) : Rat) + ((2 ^ 149 : Nat) : Rat) := by
+      have h := Rat.natCast_le_natCast.mpr hint.1
+      rwa [Rat.natCast_add] at h
+    have h1' : f32SubValue (f32SubMulSubWord s a b) ≤
+        f32SubValue a * f32SubValue b +
+          ((2 ^ 149 : Nat) : Rat) / (2 : Rat) ^ 299 := by
+      calc
+        f32SubValue (f32SubMulSubWord s a b) =
+            ((f32SubMulSubFrac a b * 2 ^ 150 : Nat) : Rat) *
+              ((2 : Rat) ^ 299)⁻¹ :=
+          (f32SubMulSubWord_inv a b s hf).symm
+        _ ≤ (((2 * f32Frac a * f32Frac b : Nat) : Rat) +
+            ((2 ^ 149 : Nat) : Rat)) * ((2 : Rat) ^ 299)⁻¹ :=
+          Rat.mul_le_mul_of_nonneg_right hle1 hDinv_nonneg
+        _ = f32SubValue a * f32SubValue b +
+            ((2 ^ 149 : Nat) : Rat) / (2 : Rat) ^ 299 := by
+          rw [Rat.add_mul, f32SubValue_mul_f32SubValue_inv]
+          rfl
+    rw [rat_two_pow_149_div_299] at h1'
+    rw [Rat.add_comm] at h1'
+    exact Rat.le_add_iff_sub_le.mp h1'
+  · have hle2 : ((2 * f32Frac a * f32Frac b : Nat) : Rat) ≤
+        ((f32SubMulSubFrac a b * 2 ^ 150 : Nat) : Rat) + ((2 ^ 149 : Nat) : Rat) := by
+      have h := Rat.natCast_le_natCast.mpr hint.2
+      rwa [Rat.natCast_add] at h
+    have h2' : f32SubValue a * f32SubValue b ≤
+        f32SubValue (f32SubMulSubWord s a b) +
+          ((2 ^ 149 : Nat) : Rat) / (2 : Rat) ^ 299 := by
+      calc
+        f32SubValue a * f32SubValue b =
+            ((2 * f32Frac a * f32Frac b : Nat) : Rat) *
+              ((2 : Rat) ^ 299)⁻¹ :=
+          (f32SubValue_mul_f32SubValue_inv a b).symm
+        _ ≤ (((f32SubMulSubFrac a b * 2 ^ 150 : Nat) : Rat) +
+            ((2 ^ 149 : Nat) : Rat)) * ((2 : Rat) ^ 299)⁻¹ :=
+          Rat.mul_le_mul_of_nonneg_right hle2 hDinv_nonneg
+        _ = f32SubValue (f32SubMulSubWord s a b) +
+            ((2 ^ 149 : Nat) : Rat) / (2 : Rat) ^ 299 := by
+          rw [Rat.add_mul, f32SubMulSubWord_inv a b s hf]
+          rfl
+    rw [rat_two_pow_149_div_299] at h2'
+    rw [Rat.add_comm] at h2'
+    exact Rat.le_add_iff_sub_le.mp h2'
+
 end IntelGpu

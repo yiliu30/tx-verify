@@ -233,8 +233,7 @@ Done:
   overflow value reading.
 - `Intel/Fp32SubnormalSub.lean`: the subnormal-times-subnormal product.
 - `Intel/Fp32SubnormalSub.lean` also carries the `2^299` value scaling
-  identities; the final sub-subnormal half-ulp assembly is deferred
-  (elaborator budget at the scaled unification).
+  identities and the sub-subnormal half-ulp value bound.
 
 Remaining:
 
