@@ -469,6 +469,9 @@ budgets to the weighted-sum output bound.
 
 Stage 490 feeds the concrete QK dot-product budgets into the row bound.
 
+Stage 491 handles signed PV values: per-term magnitude budgets sum into
+a magnitude-weighted budget for the signed weighted sums.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

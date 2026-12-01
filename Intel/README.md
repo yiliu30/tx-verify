@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 491: signed weighted-sum error
+
+`Intel/Fp32SignedSum.lean` handles signed PV values:
+`rat_mul_le_abs_mul_abs` gives the per-term magnitude bound, and the
+quadruple termwise budgets sum into a magnitude-weighted budget for the
+signed weighted sums.
+
+`Fp32SignedSumSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4423 theorems, 2343 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 490: QK-fed attention row bound
 
 `Intel/Fp32QKRow.lean` feeds the concrete QK dot-product budgets into the
