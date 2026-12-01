@@ -369,7 +369,8 @@
     <tr><td>Subnormal rounding exactness/bracketing: exact on quantum multiples, in <code>[p/2^s, p/2^s+1]</code></td><td><code>roundShiftEven_exact</code>, <code>roundShiftEven_bounds</code>, <code>fp32_subnormal_bounds_summary</code></td></tr>
     <tr><td>Subnormal rounding half-quantum error: <code>roundShiftEven p s * 2^s</code> within <code>2^(s-1)</code> of <code>p</code></td><td><code>roundShiftEven_half_le</code>, <code>roundShiftEven_half_ge</code>, <code>fp32_subnormal_half_summary</code></td></tr>
     <tr><td>Subnormal multiply result: fraction on the <code>2^-149</code> grid, scaled within <code>2^150</code> of the exact product</td><td><code>f32SubMulFrac_scaled_half</code>, <code>f32SubValue_f32SubMulWord</code>, <code>fp32_subnormal_mul_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4330 theorems, 2258 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Subnormal multiply value bound: encoded word within <code>2^-150</code> of the exact product; exact <code>2^-64 * 2^-64 = 2^-128</code> recovered</td><td><code>f32SubValue_f32SubMulWord_halfUlp</code>, <code>f32SubValue_f32SubMulWord_two_pow_neg_64</code>, <code>fp32_subnormal_value_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4338 theorems, 2266 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

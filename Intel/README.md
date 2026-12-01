@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 476: the subnormal multiply value bound
+
+`Intel/Fp32SubnormalValue.lean` divides the stage-475 grid bound back into
+the value domain: the encoded subnormal word is within half a subnormal ulp
+(`2^-150`) of the exact product. The model also recovers the stage-471
+exact product `2^-64 * 2^-64 = 2^-128` as a concrete check.
+
+`Fp32SubnormalValueSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4338 theorems, 2266 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 475: the subnormal multiply result on the 2^-149 grid
 
 `Intel/Fp32SubnormalMul.lean` defines the subnormal result model:

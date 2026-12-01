@@ -197,6 +197,8 @@ Done:
   rounding.
 - `Intel/Fp32SubnormalMul.lean`: the subnormal multiply result on the
   `2^-149` grid, with the scaled half-unit bound.
+- `Intel/Fp32SubnormalValue.lean`: the subnormal half-ulp value bound and
+  the exact `2^-64 * 2^-64 = 2^-128` regression check.
 
 Remaining:
 
