@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 479: DAZ operand composition
+
+`Intel/Fp32DAZ.lean` composes the flush layer with the class multiply:
+flushing is transparent on normal operand pairs, and a flushed subnormal
+operand makes `fp32MulFull` return signed zero with the xor sign.
+
+`Fp32DAZSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4360 theorems, 2280 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 478: flags of the subnormal multiply
 
 `Intel/Fp32SubnormalFlags.lean` adds the inexact and underflow predicates.

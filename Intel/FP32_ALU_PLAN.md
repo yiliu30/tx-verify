@@ -202,6 +202,7 @@ Done:
 - `Intel/Fp32Flush.lean`: the FTZ flush layer for subnormal words.
 - `Intel/Fp32SubnormalFlags.lean`: the inexact and underflow predicates of
   the subnormal multiply, with the exact-result zero-error law.
+- `Intel/Fp32DAZ.lean`: DAZ operand composition over the class multiply.
 
 Remaining:
 

@@ -434,6 +434,9 @@ idempotently, and the subnormal multiply word flushes to its signed zero.
 Stage 478 adds the subnormal flag vocabulary: the inexact flag is set
 exactly off the grid, and an exact result has zero value error.
 
+Stage 479 composes the flush layer with the class multiply: normal operand
+pairs are untouched, and flushed subnormal operands yield signed zero.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
