@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 495: mixed product value scaling identities
+
+`Intel/Fp32SubnormalMixedValue.lean` adds the scaled identities for the
+mixed product: the subnormal value times `2^149`, the `2^150/2^149`
+ratio, the AC swap, and the `2^300`-scaled exact product
+`f32Frac a * f32Scaled b * 2`.
+
+`Fp32SubnormalMixedValueSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4439 theorems, 2355 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 494: the mixed subnormal-times-normal product
 
 `Intel/Fp32SubnormalMixed.lean` adds the remaining subnormal product
