@@ -446,6 +446,9 @@ sum into a budget for the whole dot product.
 Stage 482 instantiates it on the product model: the signal dot-product
 sum is within the summed half-ulps of the exact sum.
 
+Stage 483 adds the class-aware value: structural zeros read as zero, and
+FTZ subnormal operands contribute zero to a product.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

@@ -376,7 +376,8 @@
     <tr><td>FTZ-flushed subnormal multiply result: signed zero of the product sign, zero value</td><td><code>f32SubMulWordFTZ_eq</code>, <code>decodeF32_f32SubMulWordFTZ</code>, <code>fp32_subnormal_ftz_summary</code></td></tr>
     <tr><td>Sum error accumulation: termwise budgets sum into a bound for the whole dot product</td><td><code>ratSum_error</code>, <code>RatTermwise</code>, <code>fp32_sum_error_summary</code></td></tr>
     <tr><td>QK dot-product bound: signal sum within the summed half-ulps of the exact sum</td><td><code>fp32Dot_termwise</code>, <code>fp32Dot_sum_halfUlp</code>, <code>fp32_dot_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4371 theorems, 2291 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Class-aware value: normal/subnormal readings, zeros/inf/NaN read zero; FTZ subnormal operands give zero product value</td><td><code>f32ClassValue_normal</code>, <code>f32ClassValue_zero</code>, <code>f32ClassValue_fp32MulFull_flush_left_subnormal</code>, <code>fp32_class_value_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4382 theorems, 2302 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
