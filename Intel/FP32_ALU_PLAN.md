@@ -223,6 +223,8 @@ Done:
 - `Intel/Fp32SignedSum.lean`: the signed weighted-sum error for PV.
 - `Intel/Fp32PVTotal.lean`: the end-to-end PV term bound.
 - `Intel/Fp32PVRow.lean`: the end-to-end PV row bound.
+- `Intel/Fp32SubnormalMixed.lean`: the mixed subnormal-times-normal
+  product.
 
 Remaining:
 
