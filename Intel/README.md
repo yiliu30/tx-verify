@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 483: the class-aware FP32 value
+
+`Intel/Fp32ClassValue.lean` adds `f32ClassValue`: normal words read as the
+signed value, subnormals as the signed subnormal value, and zeros,
+infinities and NaNs as zero. Under FTZ a flushed subnormal operand makes a
+product's class value zero.
+
+`Fp32ClassValueSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4382 theorems, 2302 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 482: dot-product half-ulp bound
 
 `Intel/Fp32Dot.lean` instantiates the accumulation on the product model:

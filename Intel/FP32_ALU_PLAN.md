@@ -208,6 +208,8 @@ Done:
 - `Intel/Fp32SumError.lean`: rational sum error accumulation for the QK
   and PV dot products.
 - `Intel/Fp32Dot.lean`: the QK-style dot-product half-ulp bound.
+- `Intel/Fp32ClassValue.lean`: the class-aware value with zero readings
+  for zeros, infinities and NaNs.
 
 Remaining:
 
