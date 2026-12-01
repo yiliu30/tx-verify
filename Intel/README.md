@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 501: FP32 model status report
+
+`Intel/FP32_MODEL_STATUS.md` documents the completed FP32 model: the
+proved theorem families, the trusted base (Classical.choice only, with
+the `MufuModel` contract and the `ExpLip` constant as documented
+hypotheses), and the remaining gaps (hardware conformance reference run,
+concrete MUFU budgets, epilogue gluing). No Lean declarations change in
+this stage.
+
+Gates: `lake build Intel`; audit **4462 theorems, 2374 documented exceptions, 0 native-certificate theorems** (unchanged).
+
 ## Stage 500: the sub-subnormal product half-ulp value bound
 
 `Intel/Fp32SubnormalSub.lean` completes the subnormal-times-subnormal

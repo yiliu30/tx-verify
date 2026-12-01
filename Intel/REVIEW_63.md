@@ -524,6 +524,7 @@ from `Classical.choose` in the racing-store model.
 | 498 | #505 | the subnormal-times-subnormal product |
 | 499 | #506 | sub-subnormal product value scaling identities |
 | 500 | #507 | the sub-subnormal product half-ulp value bound |
+| 501 | #508 | FP32 model status report |
 
-The stack is intentionally one PR per stage (#64-#507), as requested. The
+The stack is intentionally one PR per stage (#64-#508), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
