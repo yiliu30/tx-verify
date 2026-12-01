@@ -458,6 +458,9 @@ product-of-approximations error composition for the softmax normalization.
 Stage 486 instantiates it on the softmax weight and row: exp and reciprocal
 budgets compose, and the row sum carries `n` copies of the weight budget.
 
+Stage 487 multiplies the weight budgets by the value magnitudes, bridging
+the softmax row bound and the PV dot-product bound.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

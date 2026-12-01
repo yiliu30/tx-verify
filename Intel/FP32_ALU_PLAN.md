@@ -215,6 +215,7 @@ Done:
   product-of-approximations error lemma.
 - `Intel/Fp32Softmax.lean`: the softmax normalization weight and row
   bounds under the MUFU contract.
+- `Intel/Fp32WeightedSum.lean`: the weighted-sum error composition.
 
 Remaining:
 

@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 487: weighted-sum error composition
+
+`Intel/Fp32WeightedSum.lean` multiplies the per-term weight budgets by
+nonnegative value magnitudes: the weighted sums with the model and exact
+weights differ by at most the budget-weighted sum — the bridge between
+the softmax row bound and the PV dot-product bound.
+
+`Fp32WeightedSumSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4405 theorems, 2325 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 486: softmax normalization bound
 
 `Intel/Fp32Softmax.lean` instantiates the product-error lemma on the
