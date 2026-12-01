@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 486: softmax normalization bound
+
+`Intel/Fp32Softmax.lean` instantiates the product-error lemma on the
+softmax weight: under the `MufuModel` contract the weight error is
+`expErr * |r| + |p| * invErr`, and a row of `n` weights sums the budgets
+into `n * (expErr * B + A * invErr)`.
+
+`Fp32SoftmaxSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4402 theorems, 2322 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 485: rational absolute-value bounds
 
 `Intel/RatAbs.lean` adds the triangle inequality, `|x*y| = |x|*|y|`, and

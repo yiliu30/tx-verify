@@ -455,6 +455,9 @@ budgets and FTZ subnormal weights carry exact zeros.
 Stage 485 adds the rational absolute-value bounds, including the
 product-of-approximations error composition for the softmax normalization.
 
+Stage 486 instantiates it on the softmax weight and row: exp and reciprocal
+budgets compose, and the row sum carries `n` copies of the weight budget.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

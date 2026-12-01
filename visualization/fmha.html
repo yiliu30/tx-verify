@@ -379,7 +379,8 @@
     <tr><td>Class-aware value: normal/subnormal readings, zeros/inf/NaN read zero; FTZ subnormal operands give zero product value</td><td><code>f32ClassValue_normal</code>, <code>f32ClassValue_zero</code>, <code>f32ClassValue_fp32MulFull_flush_left_subnormal</code>, <code>fp32_class_value_summary</code></td></tr>
     <tr><td>PV bound: normal weights carry half-ulp budgets, FTZ subnormal weights exact zeros; summed budget bounds the PV sum</td><td><code>fp32PV_term</code>, <code>fp32PV_sum_budget</code>, <code>fp32_pv_summary</code></td></tr>
     <tr><td>Rational abs bounds: triangle inequality, <code>|x*y|=|x|*|y|</code>, product-of-approximations error <code>da*B + A*db</code></td><td><code>rat_abs_add_le</code>, <code>rat_abs_mul</code>, <code>rat_abs_mul_error</code>, <code>rat_abs_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4397 theorems, 2317 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Softmax bound: MUFU weight error <code>expErr*B + A*invErr</code>; row budget <code>n*(expErr*B + A*invErr)</code></td><td><code>mufu_weight_error</code>, <code>mufu_softmax_row_error</code>, <code>fp32_softmax_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4402 theorems, 2322 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
