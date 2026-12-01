@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 504: the FMHA DPAS slab-value chain
+
+`Intel/Fp32DpasSum.lean` proves the slab-value chain for FMHA atoms
+writing one accumulator block: the final tile is the initial tile plus
+the ordered BF16 slab sum, with the source-framing hypotheses. This
+mirrors `tlaBf16Run_acc0_sum` for the parsed FMHA atoms.
+
+`Fp32DpasSumSummary` is wired into `Fp32ModelSummary` and the headline.
+Gates: `lake build Intel`; audit **4473 theorems, 2381 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 503: the FMHA DPAS phase chain
 
 `Intel/Fp32DpasPhase.lean` runs the 64 prefill DPAS atoms in program
