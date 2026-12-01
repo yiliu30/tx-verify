@@ -514,6 +514,8 @@ Stage 507 instantiates the chain on the whole QK^T phase.
 
 Stage 508 instantiates the chain on the whole PV phase.
 
+Stage 509 records the schedule-gap censuses between the phases.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

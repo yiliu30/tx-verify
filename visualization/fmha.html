@@ -401,7 +401,8 @@
     <tr><td>Phase-interleaved sums: each block = initial + its ordered slabs; QK separation censuses decided</td><td><code>runFmhaDpas_multiBlock</code>, <code>qkDpas_pair_sep</code>, <code>fp32_dpas_phase_sum_summary</code></td></tr>
     <tr><td>QK phase instantiation: all four accumulator blocks through the interleaved phase</td><td><code>qkPhase_sums</code>, <code>qk42_sep</code>…<code>qk66_disj</code></td></tr>
     <tr><td>PV phase instantiation: all sixteen accumulator blocks through the interleaved phase</td><td><code>pvPhase_sums</code>, <code>pvBlocks_sep</code>, <code>pvBlocks_disjoint</code></td></tr>
-    <tr><td>Audit reads every report: 4496 theorems, 2400 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Schedule gaps: QK reads avoid PV blocks; PV reads overlap r42/r58 (16/8 atoms) — the exp block rewrites them in place</td><td><code>qkDpas_vs_pvBlocks_sep</code>, <code>pvDpas_overlap_qk42_count</code>, <code>pvDpas_vs_qk66_sep</code></td></tr>
+    <tr><td>Audit reads every report: 4501 theorems, 2405 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

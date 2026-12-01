@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 509: schedule-gap censuses between the QK^T and PV phases
+
+`Intel/Fp32DpasPhaseSum.lean` records the inter-phase register facts:
+QK^T reads never touch the PV accumulator blocks, PV reads are separated
+from `r66`, and 16, 8 and 0 PV atoms read registers overlapping `r42`,
+`r58` and `r66` respectively — the exp block rewrites those registers in
+place, so composing the phases must go through the exp runner.
+
+Gates: `lake build Intel`; audit **4501 theorems, 2405 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 508: the PV phase instantiation
 
 `Intel/Fp32DpasPhaseSum.lean` instantiates the multi-block chain on the

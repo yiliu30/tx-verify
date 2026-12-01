@@ -4620,12 +4620,35 @@ structure Fp32DpasPhaseSumSummary where
       readTileC rf a m n +
         ((pvDpas.filter (fun d => decide (d.acc0 = a))).map
           fun d => fmhaBf16Slab rf d m n).sum
+  qkVsPvSep : (pvBlocks.all (fun w => qkDpas.all (fun e =>
+      (w + 8 ≤ e.srcA ∨ e.srcA + 15 < w) ∧
+        (w + 8 ≤ e.srcB ∨ e.srcB + 7 < w)))) = true
+  pvVsQk66 : (pvDpas.all (fun e =>
+      (66 + 8 ≤ e.srcA ∨ e.srcA + 15 < 66) ∧
+        (66 + 8 ≤ e.srcB ∨ e.srcB + 7 < 66))) = true
+  pvOverlapQk42 :
+    (pvDpas.filter (fun e =>
+      !((42 + 8 ≤ e.srcA ∨ e.srcA + 15 < 42) ∧
+        (42 + 8 ≤ e.srcB ∨ e.srcB + 7 < 42)))).length = 16
+  pvOverlapQk58 :
+    (pvDpas.filter (fun e =>
+      !((58 + 8 ≤ e.srcA ∨ e.srcA + 15 < 58) ∧
+        (58 + 8 ≤ e.srcB ∨ e.srcB + 7 < 58)))).length = 8
+  pvOverlapQk66 :
+    (pvDpas.filter (fun e =>
+      !((66 + 8 ≤ e.srcA ∨ e.srcA + 15 < 66) ∧
+        (66 + 8 ≤ e.srcB ∨ e.srcB + 7 < 66)))).length = 0
 
 theorem fp32_dpas_phase_sum_summary : Fp32DpasPhaseSumSummary :=
   { slabStepGen := fmhaBf16Slab_step_gen
     multiBlock := runFmhaDpas_multiBlock
     qkPhaseSums := qkPhase_sums
-    pvPhaseSums := pvPhase_sums }
+    pvPhaseSums := pvPhase_sums
+    qkVsPvSep := qkDpas_vs_pvBlocks_sep
+    pvVsQk66 := pvDpas_vs_qk66_sep
+    pvOverlapQk42 := pvDpas_overlap_qk42_count
+    pvOverlapQk58 := pvDpas_overlap_qk58_count
+    pvOverlapQk66 := pvDpas_overlap_qk66_count }
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where
