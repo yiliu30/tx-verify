@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 499: sub-subnormal product value scaling identities
+
+`Intel/Fp32SubnormalSub.lean` gains the value scaling identities for the
+subnormal-times-subnormal product: the `2^299` split, the inverse-pair
+collapse, the scaled exact product, and the slack rate. The final
+half-ulp assembly is deferred (the `2^299`-scaled unification exceeds
+the elaborator budget); the identity set is complete for it.
+
+`Fp32SubnormalSubValueSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4456 theorems, 2368 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 498: the subnormal-times-subnormal product
 
 `Intel/Fp32SubnormalSub.lean` adds the last subnormal shape: two

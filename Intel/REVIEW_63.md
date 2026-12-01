@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (412 jobs) and `Tools/check_axioms.py --all`
-  (4451 theorems, 2363 documented exceptions and **0 native-certificate**
-  theorems at stage 498; the audit fails on any new native certificate).
+  (4456 theorems, 2368 documented exceptions and **0 native-certificate**
+  theorems at stage 499; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -522,6 +522,7 @@ from `Classical.choose` in the racing-store model.
 | 496 | #503 | the mixed product half-ulp value bound |
 | 497 | #504 | normal multiply flags |
 | 498 | #505 | the subnormal-times-subnormal product |
+| 499 | #506 | sub-subnormal product value scaling identities |
 
-The stack is intentionally one PR per stage (#64-#505), as requested. The
+The stack is intentionally one PR per stage (#64-#506), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
