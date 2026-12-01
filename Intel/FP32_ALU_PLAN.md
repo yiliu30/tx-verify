@@ -222,6 +222,7 @@ Done:
 - `Intel/Fp32QKRow.lean`: the QK-fed attention row bound.
 - `Intel/Fp32SignedSum.lean`: the signed weighted-sum error for PV.
 - `Intel/Fp32PVTotal.lean`: the end-to-end PV term bound.
+- `Intel/Fp32PVRow.lean`: the end-to-end PV row bound.
 
 Remaining:
 
