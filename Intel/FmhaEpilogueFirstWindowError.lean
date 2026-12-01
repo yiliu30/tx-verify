@@ -2,6 +2,7 @@
 module
 
 public import Intel.FmhaEpilogueFirstWindow
+public import Intel.FmhaEpilogueSecondWindow
 public import Intel.Fp32SignedValue
 
 @[expose] public section
@@ -90,5 +91,65 @@ theorem firstNormRun_error (st : TlaState)
     exact firstNormLane_error st st' 81 225 7 k hk (h225 k hk)
       (hok 81 7 (by simp) k hk)
 
+
+set_option maxHeartbeats 4000000 in
+/-- The second window's lanes are each within half an ulp of the exact
+product. -/
+theorem secondNormRun_error (st : TlaState)
+    (hok : ∀ (r j : Nat),
+      (r, j) ∈ ([(82, 8), (83, 9), (84, 10), (85, 11), (86, 12), (87, 13), (88, 14), (89, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) :
+    ∃ st', runLseOps st secondNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 210 k) -
+          f32SignedValue (st.regs 82 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 82 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 211 k) -
+          f32SignedValue (st.regs 83 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 83 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 212 k) -
+          f32SignedValue (st.regs 84 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 84 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 213 k) -
+          f32SignedValue (st.regs 85 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 85 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 214 k) -
+          f32SignedValue (st.regs 86 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 86 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 215 k) -
+          f32SignedValue (st.regs 87 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 87 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 216 k) -
+          f32SignedValue (st.regs 88 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 88 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 217 k) -
+          f32SignedValue (st.regs 89 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 89 k) (st.regs 4 15))) := by
+  obtain ⟨st', hrun, h210, h211, h212, h213, h214, h215, h216, h217⟩ :=
+    secondNormRun st
+  refine ⟨st', hrun, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k hk
+    exact firstNormLane_error st st' 82 210 8 k hk (h210 k hk)
+      (hok 82 8 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 83 211 9 k hk (h211 k hk)
+      (hok 83 9 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 84 212 10 k hk (h212 k hk)
+      (hok 84 10 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 85 213 11 k hk (h213 k hk)
+      (hok 85 11 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 86 214 12 k hk (h214 k hk)
+      (hok 86 12 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 87 215 13 k hk (h215 k hk)
+      (hok 87 13 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 88 216 14 k hk (h216 k hk)
+      (hok 88 14 (by simp) k hk)
+  · intro k hk
+    exact firstNormLane_error st st' 89 217 15 k hk (h217 k hk)
+      (hok 89 15 (by simp) k hk)
 
 end IntelGpu
