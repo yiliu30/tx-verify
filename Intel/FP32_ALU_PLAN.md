@@ -213,6 +213,8 @@ Done:
 - `Intel/Fp32PV.lean`: the PV dot-product bound with FTZ weights.
 - `Intel/RatAbs.lean`: rational triangle inequality and the
   product-of-approximations error lemma.
+- `Intel/Fp32Softmax.lean`: the softmax normalization weight and row
+  bounds under the MUFU contract.
 
 Remaining:
 
