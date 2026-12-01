@@ -497,6 +497,8 @@ half-ulp value bound.
 Stage 501 adds `Intel/FP32_MODEL_STATUS.md`, the FP32 model status
 report.
 
+Stage 502 glues the epilogue reciprocal to the PV row bound.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

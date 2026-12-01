@@ -2137,6 +2137,9 @@ KNOWN = {
     "IntelGpu.f32SubValue_mul_f32SubValue_inv": {"Classical.choice"},
     "IntelGpu.f32SubValue_f32SubMulSubWord_halfUlp": {"Classical.choice"},
     "IntelGpu.fp32_subnormal_sub_half_summary": {"Classical.choice"},
+    # Stage 502: epilogue reciprocal gluing.
+    "IntelGpu.pvRow_epilogue_error": {"Classical.choice"},
+    "IntelGpu.fp32_epilogue_glue_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -6518,6 +6521,8 @@ THEOREMS = [
     ("Intel.Fp32SubnormalSub", "IntelGpu.f32SubValue_mul_f32SubValue_inv"),
     ("Intel.Fp32SubnormalSub", "IntelGpu.f32SubValue_f32SubMulSubWord_halfUlp"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_subnormal_sub_half_summary"),
+    ("Intel.Fp32EpilogueGlue", "IntelGpu.pvRow_epilogue_error"),
+    ("Intel.FmhaSummary", "IntelGpu.fp32_epilogue_glue_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

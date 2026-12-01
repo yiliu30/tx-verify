@@ -81,6 +81,8 @@ axioms:
 - **Concrete MUFU budgets**: `L` and the numeric error budgets for the
   actual IGC `exp`/`inv` implementation still need to be measured and
   plugged into `ExpLip`/`MufuModel`.
-- **Epilogue gluing**: the 128 normalization muls and 16 store windows
-  are verified structurally (`Intel/FmhaEpilogue*.lean`); gluing them
-  to the row-level value chain is future work.
+- **Epilogue gluing**: the reciprocal scaling is glued to the PV row
+  bound (`Intel/Fp32EpilogueGlue.lean`, `pvRow_epilogue_error`). The
+  128-multiplication normalization chain and the 16 store windows are
+  verified structurally (`Intel/FmhaEpilogue*.lean`); gluing the full
+  chain to the row-level value bounds remains future work.

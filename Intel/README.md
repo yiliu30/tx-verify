@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 502: epilogue reciprocal gluing
+
+`Intel/Fp32EpilogueGlue.lean` glues the epilogue reciprocal to the PV
+row bound: one MUFU reciprocal budget plus the PV row budget compose
+into the epilogue output error via the product-of-approximations lemma.
+
+`Fp32EpilogueGlueSummary` is wired into `Fp32ModelSummary` and the
+headline. Gates: `lake build Intel`; audit **4464 theorems, 2376 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 501: FP32 model status report
 
 `Intel/FP32_MODEL_STATUS.md` documents the completed FP32 model: the
