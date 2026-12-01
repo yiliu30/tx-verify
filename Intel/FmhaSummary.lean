@@ -4659,12 +4659,17 @@ structure Fp32ExpFootprintSummary where
     expDsts.any (fun d => decide (d ≤ r) && decide (r ≤ d + 1)))) = true
   noQk58 : ([58, 59, 60, 61, 62, 63, 64, 65].all (fun r =>
     !(expDsts.any (fun d => decide (d ≤ r) && decide (r ≤ d + 1))))) = true
+  srcA14Count : (pvDpas.filter (fun d => decide (d.srcA = 14))).length = 8
+  srcA14Accs : (pvDpas.filter (fun d => decide (d.srcA = 14))).map
+      (fun d => d.acc0) = [98, 82, 114, 130, 146, 162, 178, 194]
 
 theorem fp32_exp_footprint_summary : Fp32ExpFootprintSummary :=
   { expsLength := fmhaExps_length
     dstsLength := expDsts_length
     coverQk42 := expDsts_cover_qk42
-    noQk58 := expDsts_no_qk58 }
+    noQk58 := expDsts_no_qk58
+    srcA14Count := pvDpas_srcA14_count
+    srcA14Accs := pvDpas_srcA14_accs }
 
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where

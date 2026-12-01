@@ -522,6 +522,9 @@ status report.
 Stage 511 records the exp block's destination footprint: it covers the
 whole `r42` block in place and leaves `r58` untouched.
 
+Stage 512 records the eight PV atoms that read the `r14` exp-chain
+destination.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

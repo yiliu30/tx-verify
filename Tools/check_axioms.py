@@ -2189,6 +2189,9 @@ KNOWN = {
     "IntelGpu.expDsts_length": {"Classical.choice"},
     "IntelGpu.expDsts_cover_qk42": {"Classical.choice"},
     "IntelGpu.expDsts_no_qk58": {"Classical.choice"},
+    # Stage 512: the r14 exp-chain readers among the PV atoms.
+    "IntelGpu.pvDpas_srcA14_count": {"Classical.choice"},
+    "IntelGpu.pvDpas_srcA14_accs": {"Classical.choice"},
     "IntelGpu.fp32_exp_footprint_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
@@ -6614,6 +6617,8 @@ THEOREMS = [
     ("Intel.Fp32ExpFootprint", "IntelGpu.expDsts_length"),
     ("Intel.Fp32ExpFootprint", "IntelGpu.expDsts_cover_qk42"),
     ("Intel.Fp32ExpFootprint", "IntelGpu.expDsts_no_qk58"),
+    ("Intel.Fp32ExpFootprint", "IntelGpu.pvDpas_srcA14_count"),
+    ("Intel.Fp32ExpFootprint", "IntelGpu.pvDpas_srcA14_accs"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_exp_footprint_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),

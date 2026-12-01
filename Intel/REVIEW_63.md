@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (417 jobs) and `Tools/check_axioms.py --all`
-  (4506 theorems, 2410 documented exceptions and **0 native-certificate**
-  theorems at stage 511; the audit fails on any new native certificate).
+  (4508 theorems, 2412 documented exceptions and **0 native-certificate**
+  theorems at stage 512; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -535,6 +535,7 @@ from `Classical.choose` in the racing-store model.
 | 509 | #516 | schedule-gap censuses between the QK^T and PV phases |
 | 510 | #517 | FMHA prefill verification status report |
 | 511 | #518 | the exp block's register footprint |
+| 512 | #519 | the `r14` exp-chain readers among the PV atoms |
 
-The stack is intentionally one PR per stage (#64-#518), as requested. The
+The stack is intentionally one PR per stage (#64-#519), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

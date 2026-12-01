@@ -2846,6 +2846,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 512: the `r14` exp-chain readers among the PV atoms
+
+`Intel/Fp32ExpFootprint.lean` records that eight PV atoms read the `r14`
+repack window — the destination of the recorded exp -> add -> repack
+chain (`exp1318_add1388_mov1394`) — and lists them in program order.
+
+Gates: `lake build Intel`; audit **4508 theorems, 2412 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 511: the exp block's register footprint
 
 `Intel/Fp32ExpFootprint.lean` parses the 33 `math.exp` instructions and
