@@ -464,4 +464,3 @@ theorem coalesced_all_select_counterexample :
 end
 
 end IntelGpu
-
