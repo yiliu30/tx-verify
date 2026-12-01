@@ -143,7 +143,3 @@ theorem f32Frac_mul_three_three : f32Frac (fp32Mul f32Three f32Three) = 2 ^ 20 :
   decide
 
 end IntelGpu
-
-
-
-

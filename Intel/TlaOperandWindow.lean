@@ -30,7 +30,7 @@ def flat (rf : RegFile) : RegFile :=
 theorem readTileB_flat (rf : RegFile) (base k n : Nat) :
     readTileB (flat rf) base 0 k n = rf (base + n + k / 8) (k % 8) := by
   unfold readTileB flat
-  simp 
+  simp
 
 theorem readTileA_flat (rf : RegFile) (base m k : Nat) (hm : m < 8) :
     readTileA (flat rf) base m k = readTileA rf base m k := by

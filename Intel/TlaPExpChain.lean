@@ -103,4 +103,3 @@ theorem exp1375_add1378_mov1381_bf16 (model : MufuModel) (rf : RegFile) (l : Nat
   exact shift16_truncate (model.expFun (rf (7 + l / 8) (l % 8)) + 0x8000)
 
 end IntelGpu
-

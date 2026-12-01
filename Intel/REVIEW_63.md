@@ -537,6 +537,7 @@ from `Classical.choose` in the racing-store model.
 | 511 | #518 | the exp block's register footprint |
 | 512 | #519 | the `r14` exp-chain readers among the PV atoms |
 | 513 | #520 | the exp-chain moves are prefill repack moves |
+| 514 | #521 | whitespace maintenance for the text checks |
 
-The stack is intentionally one PR per stage (#64-#520), as requested. The
+The stack is intentionally one PR per stage (#64-#521), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
