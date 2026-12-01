@@ -152,4 +152,112 @@ theorem qkDpas_accs :
   decide
 
 
+set_option maxRecDepth 1000000 in
+theorem qk42_sep : (qkDpas.all (fun e =>
+    (42 + 8 ≤ e.srcA || e.srcA + 15 < 42) &&
+    (42 + 8 ≤ e.srcB || e.srcB + 7 < 42))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk50_sep : (qkDpas.all (fun e =>
+    (50 + 8 ≤ e.srcA || e.srcA + 15 < 50) &&
+    (50 + 8 ≤ e.srcB || e.srcB + 7 < 50))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk58_sep : (qkDpas.all (fun e =>
+    (58 + 8 ≤ e.srcA || e.srcA + 15 < 58) &&
+    (58 + 8 ≤ e.srcB || e.srcB + 7 < 58))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk66_sep : (qkDpas.all (fun e =>
+    (66 + 8 ≤ e.srcA || e.srcA + 15 < 66) &&
+    (66 + 8 ≤ e.srcB || e.srcB + 7 < 66))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk42_disj : (qkDpas.all (fun d => decide (d.acc0 = 42) ||
+    decide (42 + 8 ≤ d.acc0) || decide (d.acc0 + 8 ≤ 42))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk50_disj : (qkDpas.all (fun d => decide (d.acc0 = 50) ||
+    decide (50 + 8 ≤ d.acc0) || decide (d.acc0 + 8 ≤ 50))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk58_disj : (qkDpas.all (fun d => decide (d.acc0 = 58) ||
+    decide (58 + 8 ≤ d.acc0) || decide (d.acc0 + 8 ≤ 58))) = true := by decide
+
+set_option maxRecDepth 1000000 in
+theorem qk66_disj : (qkDpas.all (fun d => decide (d.acc0 = 66) ||
+    decide (66 + 8 ≤ d.acc0) || decide (d.acc0 + 8 ≤ 66))) = true := by decide
+
+/-- The whole QK^T phase, in program order: each block is its initial
+value plus the ordered slabs of its own atoms. -/
+theorem qkPhase_sums (rf : RegFile) (a : Nat)
+    (ha : a ∈ ([42, 50, 58, 66] : List Nat))
+    (m n : Nat) (hm : m < 8) (hn : n < 8) :
+    readTileC (runFmhaDpas rf qkDpas) a m n =
+      readTileC rf a m n +
+        ((qkDpas.filter (fun d => decide (d.acc0 = a))).map
+          fun d => fmhaBf16Slab rf d m n).sum := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl
+  · refine runFmhaDpas_multiBlock rf qkDpas 42 ?_ ?_ m n hm hn
+    · intro d hd hne
+      have hd' := (List.all_eq_true.mp qk42_disj) d hd
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at hd'
+      omega
+    · intro e he w hw
+      rcases List.mem_cons.mp hw with hwa | hw'
+      · subst hwa
+        have h := (List.all_eq_true.mp qk42_sep) e he
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using h
+      · obtain ⟨d, hd, hdw⟩ := List.mem_map.mp hw'
+        subst hdw
+        have h := (List.all_eq_true.mp qkDpas_pair_sep) e he
+        have hd' := (List.all_eq_true.mp h) d hd
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
+  · refine runFmhaDpas_multiBlock rf qkDpas 50 ?_ ?_ m n hm hn
+    · intro d hd hne
+      have hd' := (List.all_eq_true.mp qk50_disj) d hd
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at hd'
+      omega
+    · intro e he w hw
+      rcases List.mem_cons.mp hw with hwa | hw'
+      · subst hwa
+        have h := (List.all_eq_true.mp qk50_sep) e he
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using h
+      · obtain ⟨d, hd, hdw⟩ := List.mem_map.mp hw'
+        subst hdw
+        have h := (List.all_eq_true.mp qkDpas_pair_sep) e he
+        have hd' := (List.all_eq_true.mp h) d hd
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
+  · refine runFmhaDpas_multiBlock rf qkDpas 58 ?_ ?_ m n hm hn
+    · intro d hd hne
+      have hd' := (List.all_eq_true.mp qk58_disj) d hd
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at hd'
+      omega
+    · intro e he w hw
+      rcases List.mem_cons.mp hw with hwa | hw'
+      · subst hwa
+        have h := (List.all_eq_true.mp qk58_sep) e he
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using h
+      · obtain ⟨d, hd, hdw⟩ := List.mem_map.mp hw'
+        subst hdw
+        have h := (List.all_eq_true.mp qkDpas_pair_sep) e he
+        have hd' := (List.all_eq_true.mp h) d hd
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
+  · refine runFmhaDpas_multiBlock rf qkDpas 66 ?_ ?_ m n hm hn
+    · intro d hd hne
+      have hd' := (List.all_eq_true.mp qk66_disj) d hd
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at hd'
+      omega
+    · intro e he w hw
+      rcases List.mem_cons.mp hw with hwa | hw'
+      · subst hwa
+        have h := (List.all_eq_true.mp qk66_sep) e he
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using h
+      · obtain ⟨d, hd, hdw⟩ := List.mem_map.mp hw'
+        subst hdw
+        have h := (List.all_eq_true.mp qkDpas_pair_sep) e he
+        have hd' := (List.all_eq_true.mp h) d hd
+        simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
+
 end IntelGpu
