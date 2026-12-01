@@ -33,9 +33,9 @@ fork.
 - Reproducible hardware/model comparison and negative tests:
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
-  `lake build Intel` (394 jobs) and `Tools/check_axioms.py --all`
-  (4364 theorems, 2284 documented exceptions and **0 native-certificate**
-  theorems at stage 480; the audit fails on any new native certificate).
+  `lake build Intel` (395 jobs) and `Tools/check_axioms.py --all`
+  (4368 theorems, 2288 documented exceptions and **0 native-certificate**
+  theorems at stage 481; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -504,6 +504,7 @@ from `Classical.choose` in the racing-store model.
 | 478 | #485 | flags of the subnormal multiply |
 | 479 | #486 | DAZ operand composition |
 | 480 | #487 | the FTZ-flushed subnormal multiply result |
+| 481 | #488 | rational sum error accumulation |
 
-The stack is intentionally one PR per stage (#64-#487), as requested. The
+The stack is intentionally one PR per stage (#64-#488), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
