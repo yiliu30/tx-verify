@@ -3,6 +3,7 @@ module
 
 public import Intel.Fp32DpasPhase
 public import Intel.TlaDpasBf16
+public import Intel.TlaFmhaPv
 
 @[expose] public section
 
@@ -16,6 +17,26 @@ atoms.
 -/
 
 namespace IntelGpu
+
+/-- The right-fold runner equals the left-fold chain. -/
+theorem runFmhaDpas_eq_fmhaAtomRun (rf : RegFile) (ds : List FmhaDpas) :
+    runFmhaDpas rf ds = fmhaAtomRun ds rf := by
+  induction ds generalizing rf with
+  | nil => rfl
+  | cons d ds ih =>
+    simp only [runFmhaDpas, fmhaAtomRun, List.foldl_cons]
+    exact ih (fmhaAtomStep rf d)
+
+/-- The general above-or-below slab-value chain for the phase runner. -/
+theorem runFmhaDpas_acc0_sum_general (rf : RegFile) (ds : List FmhaDpas)
+    (a : Nat) (hacc : ∀ d ∈ ds, d.acc0 = a)
+    (hA : ∀ d ∈ ds, a + 8 ≤ d.srcA ∨ d.srcA + 8 ≤ a)
+    (hB : ∀ d ∈ ds, a + 8 ≤ d.srcB ∨ d.srcB + 8 ≤ a) :
+    ∀ m n, m < 8 → n < 8 →
+      readTileC (runFmhaDpas rf ds) a m n =
+        readTileC rf a m n + (ds.map fun d => fmhaBf16Slab rf d m n).sum := by
+  rw [runFmhaDpas_eq_fmhaAtomRun]
+  exact fmhaAtomRun_fixed_acc ds rf a hacc hA hB
 
 /-- A slab read above the accumulator block is unchanged by a step. -/
 theorem fmhaBf16Slab_step (rf : RegFile) (d e : FmhaDpas)

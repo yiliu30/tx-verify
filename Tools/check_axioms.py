@@ -2151,6 +2151,9 @@ KNOWN = {
     "IntelGpu.fmhaBf16Slab_step": {"Classical.choice"},
     "IntelGpu.runFmhaDpas_acc0_sum": {"Classical.choice"},
     "IntelGpu.fp32_dpas_sum_summary": {"Classical.choice"},
+    # Stage 505: runner/chain bridge and the general disjunctive chain.
+    "IntelGpu.runFmhaDpas_eq_fmhaAtomRun": {"Classical.choice"},
+    "IntelGpu.runFmhaDpas_acc0_sum_general": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -6543,6 +6546,8 @@ THEOREMS = [
     ("Intel.Fp32DpasSum", "IntelGpu.fmhaBf16Slab_step"),
     ("Intel.Fp32DpasSum", "IntelGpu.runFmhaDpas_acc0_sum"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_dpas_sum_summary"),
+    ("Intel.Fp32DpasSum", "IntelGpu.runFmhaDpas_eq_fmhaAtomRun"),
+    ("Intel.Fp32DpasSum", "IntelGpu.runFmhaDpas_acc0_sum_general"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

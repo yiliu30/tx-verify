@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 505: the phase runner meets the general DPAS chain
+
+The general above-or-below slab chain already exists as
+`fmhaAtomRun_fixed_acc` (`Intel/TlaFmhaPv.lean`). `Intel/Fp32DpasSum.lean`
+bridges the stage-503 runner to it (`runFmhaDpas_eq_fmhaAtomRun`) and
+re-exposes the disjunctive chain as `runFmhaDpas_acc0_sum_general`. The
+DPAS-only caveat from `TlaFmhaPv` stands: composing the chains with the
+load schedule is still open.
+
+Gates: `lake build Intel`; audit **4475 theorems, 2381 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 504: the FMHA DPAS slab-value chain
 
 `Intel/Fp32DpasSum.lean` proves the slab-value chain for FMHA atoms
