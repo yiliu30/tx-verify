@@ -525,6 +525,9 @@ whole `r42` block in place and leaves `r58` untouched.
 Stage 512 records the eight PV atoms that read the `r14` exp-chain
 destination.
 
+Stage 513 checks the recorded chain moves against the prefill repack
+list.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

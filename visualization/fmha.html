@@ -404,7 +404,8 @@
     <tr><td>Schedule gaps: QK reads avoid PV blocks; PV reads overlap r42/r58 (16/8 atoms) — the exp block rewrites them in place</td><td><code>qkDpas_vs_pvBlocks_sep</code>, <code>pvDpas_overlap_qk42_count</code>, <code>pvDpas_vs_qk66_sep</code></td></tr>
     <tr><td>Exp footprint: 33 exp ops / 32 dst registers cover the whole r42 block in place; r58 untouched</td><td><code>expDsts_cover_qk42</code>, <code>expDsts_no_qk58</code>, <code>fp32_exp_footprint_summary</code></td></tr>
     <tr><td>R14 exp-chain readers: eight PV atoms (98, 82, 114, 130, 146, 162, 178, 194) read the recorded chain destination</td><td><code>pvDpas_srcA14_count</code>, <code>pvDpas_srcA14_accs</code></td></tr>
-    <tr><td>Audit reads every report: 4508 theorems, 2412 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Chain moves checked: the four recorded exp→add→repack moves are actual prefill repack moves</td><td><code>prefillMoves_chains</code></td></tr>
+    <tr><td>Audit reads every report: 4509 theorems, 2412 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

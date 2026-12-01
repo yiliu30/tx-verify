@@ -2192,6 +2192,8 @@ KNOWN = {
     # Stage 512: the r14 exp-chain readers among the PV atoms.
     "IntelGpu.pvDpas_srcA14_count": {"Classical.choice"},
     "IntelGpu.pvDpas_srcA14_accs": {"Classical.choice"},
+    # Stage 513: the recorded exp-chain moves are prefill repack moves.
+    "IntelGpu.prefillMoves_chains": {"Classical.choice"},
     "IntelGpu.fp32_exp_footprint_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
@@ -6619,6 +6621,7 @@ THEOREMS = [
     ("Intel.Fp32ExpFootprint", "IntelGpu.expDsts_no_qk58"),
     ("Intel.Fp32ExpFootprint", "IntelGpu.pvDpas_srcA14_count"),
     ("Intel.Fp32ExpFootprint", "IntelGpu.pvDpas_srcA14_accs"),
+    ("Intel.Fp32ExpFootprint", "IntelGpu.prefillMoves_chains"),
     ("Intel.FmhaSummary", "IntelGpu.fp32_exp_footprint_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),

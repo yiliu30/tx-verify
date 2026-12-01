@@ -256,6 +256,8 @@ Done:
   footprint and its coverage of the `r42` block.
 - `Intel/Fp32ExpFootprint.lean` also records the eight PV atoms that read
   the `r14` exp-chain destination.
+- `Intel/Fp32ExpFootprint.lean` also checks the four recorded chain moves
+  against the prefill repack list.
 
 Remaining:
 
