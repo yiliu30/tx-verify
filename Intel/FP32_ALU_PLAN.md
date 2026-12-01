@@ -248,6 +248,8 @@ Done:
   phase (all four blocks).
 - `Intel/Fp32DpasPhaseSum.lean` also instantiates the chain on the PV
   phase (all sixteen blocks).
+- `Intel/Fp32DpasPhaseSum.lean` also records the schedule-gap censuses
+  between the QK^T and PV phases.
 
 Remaining:
 

@@ -312,4 +312,44 @@ theorem pvPhase_sums (rf : RegFile) (a : Nat) (ha : a ∈ pvBlocks)
       have hd' := (List.all_eq_true.mp h) d hd
       simpa only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using hd'
 
+set_option maxRecDepth 1000000 in
+/-- QK^T reads never touch the PV accumulator blocks. -/
+theorem qkDpas_vs_pvBlocks_sep :
+    (pvBlocks.all (fun w => qkDpas.all (fun e =>
+      (w + 8 ≤ e.srcA || e.srcA + 15 < w) &&
+      (w + 8 ≤ e.srcB || e.srcB + 7 < w)))) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- PV reads are separated from the last QK^T block. -/
+theorem pvDpas_vs_qk66_sep :
+    (pvDpas.all (fun e =>
+      (66 + 8 ≤ e.srcA || e.srcA + 15 < 66) &&
+      (66 + 8 ≤ e.srcB || e.srcB + 7 < 66))) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- Sixteen PV atoms read registers overlapping the first QK^T block. -/
+theorem pvDpas_overlap_qk42_count :
+    (pvDpas.filter (fun e =>
+      !((42 + 8 ≤ e.srcA || e.srcA + 15 < 42) &&
+        (42 + 8 ≤ e.srcB || e.srcB + 7 < 42)))).length = 16 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- Eight PV atoms read registers overlapping the `r58` block. -/
+theorem pvDpas_overlap_qk58_count :
+    (pvDpas.filter (fun e =>
+      !((58 + 8 ≤ e.srcA || e.srcA + 15 < 58) &&
+        (58 + 8 ≤ e.srcB || e.srcB + 7 < 58)))).length = 8 := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- No PV atom overlaps the `r66` block. -/
+theorem pvDpas_overlap_qk66_count :
+    (pvDpas.filter (fun e =>
+      !((66 + 8 ≤ e.srcA || e.srcA + 15 < 66) &&
+        (66 + 8 ≤ e.srcB || e.srcB + 7 < 66)))).length = 0 := by
+  decide
+
 end IntelGpu
