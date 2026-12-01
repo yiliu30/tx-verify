@@ -437,6 +437,9 @@ exactly off the grid, and an exact result has zero value error.
 Stage 479 composes the flush layer with the class multiply: normal operand
 pairs are untouched, and flushed subnormal operands yield signed zero.
 
+Stage 480 flushes the subnormal multiply model word: the result is the
+signed zero of the product sign with zero value.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
