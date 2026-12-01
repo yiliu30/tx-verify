@@ -510,6 +510,8 @@ general disjunctive chain.
 Stage 506 proves the phase-interleaved multi-block chain and the QK^T
 separation censuses.
 
+Stage 507 instantiates the chain on the whole QK^T phase.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 

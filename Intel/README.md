@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 507: the QK phase instantiation
+
+`Intel/Fp32DpasPhaseSum.lean` instantiates the multi-block chain on the
+whole QK^T phase: for each of the four accumulator blocks, running all
+32 atoms in program order leaves the block at its initial value plus the
+ordered slabs of its own eight atoms. The eight per-block separation
+and disjointness censuses are decided.
+
+Gates: `lake build Intel`; audit **4491 theorems, 2395 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 506: phase-interleaved DPAS sums
 
 `Intel/Fp32DpasPhaseSum.lean` proves the general multi-block chain:

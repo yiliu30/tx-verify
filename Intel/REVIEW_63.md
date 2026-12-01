@@ -34,8 +34,8 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (416 jobs) and `Tools/check_axioms.py --all`
-  (4482 theorems, 2385 documented exceptions and **0 native-certificate**
-  theorems at stage 506; the audit fails on any new native certificate).
+  (4491 theorems, 2395 documented exceptions and **0 native-certificate**
+  theorems at stage 507; the audit fails on any new native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -530,6 +530,7 @@ from `Classical.choose` in the racing-store model.
 | 504 | #511 | the FMHA DPAS slab-value chain |
 | 505 | #512 | the phase runner meets the general DPAS chain |
 | 506 | #513 | phase-interleaved DPAS sums |
+| 507 | #514 | the QK phase instantiation |
 
-The stack is intentionally one PR per stage (#64-#513), as requested. The
+The stack is intentionally one PR per stage (#64-#514), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.

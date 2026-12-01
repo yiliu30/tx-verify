@@ -244,6 +244,8 @@ Done:
   `fmhaAtomRun` and exposes the general above-or-below chain.
 - `Intel/Fp32DpasPhaseSum.lean`: the phase-interleaved multi-block
   chain and the QK^T separation censuses.
+- `Intel/Fp32DpasPhaseSum.lean` also instantiates the chain on the QK^T
+  phase (all four blocks).
 
 Remaining:
 
