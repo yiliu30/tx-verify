@@ -250,6 +250,8 @@ Done:
   phase (all sixteen blocks).
 - `Intel/Fp32DpasPhaseSum.lean` also records the schedule-gap censuses
   between the QK^T and PV phases.
+- `Intel/FMHA_PREFILL_STATUS.md`: the FMHA prefill verification status
+  report.
 
 Remaining:
 

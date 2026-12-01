@@ -516,6 +516,9 @@ Stage 508 instantiates the chain on the whole PV phase.
 
 Stage 509 records the schedule-gap censuses between the phases.
 
+Stage 510 adds `Intel/FMHA_PREFILL_STATUS.md`, the prefill verification
+status report.
+
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
 
