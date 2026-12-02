@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 551: the block-106 PV schedule instance
+
+`Intel/FmhaPvBlock106.lean` instantiates the rolling-error law at the
+recorded block-106 schedule — rescale at PC 1502 (`r106 *= r7.0`), then
+the atoms at 1579 (`B46/A26`) and 1585 (`B30/A18`). The run is
+`((x * r7.0) + slab1) * 1 + slab2`, the spec steps are `(s, d1)` and
+`(1, d2)`, and the error budget evaluates to `e0 * |s| + (b1 + b2)`.
+
+Gates: `lake build Intel`; audit **4766 theorems, 2611 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 550: per-register coverage of the PV rescales
 
 `Intel/FmhaPvRescaleCover.lean` proves the 96 rescale destinations cover

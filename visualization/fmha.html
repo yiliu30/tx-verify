@@ -439,7 +439,8 @@
     <tr><td>Base-22 B tile covered by <code>r30:8</code> and <code>r22:8</code>; base-30 boundary <code>r38</code> recorded as a coverage gap</td><td><code>qkB22_tiled_low</code>, <code>qkB22_tiled_high</code>, <code>qkNoCover38</code>, <code>fmha_qk_b22_tile_summary</code></td></tr>
     <tr><td>Base-30 B tile: single <code>r30:8</code> load covers the eight-deep read</td><td><code>qkB30_low_lane</code>, <code>qkB30_tiled_8</code>, <code>fmha_qk_b30_tile_summary</code></td></tr>
     <tr><td>Per-register rescale coverage: <code>r106..r201</code> scaled, low blocks framed</td><td><code>pvRescaleMuls_cover</code>, <code>pvRescale_reg</code>, <code>pvRescale_reg_low</code>, <code>fmha_pv_rescale_cover_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4759 theorems, 2606 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Block-106 PV schedule instance: rescale 1502, atoms 1579/1585, evaluated error budget</td><td><code>pvBlock106_recorded</code>, <code>pvBlock106_bound</code>, <code>fmha_pv_block106_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4766 theorems, 2611 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

@@ -324,6 +324,8 @@ Done:
 - `Intel/FmhaQkB30Tile.lean`: the base-30 tile for the eight-deep read.
 - `Intel/FmhaPvRescaleCover.lean`: per-register rescale coverage and the
   framed low blocks.
+- `Intel/FmhaPvBlock106.lean`: the block-106 schedule instance of the
+  rolling-error law.
 
 Remaining:
 
