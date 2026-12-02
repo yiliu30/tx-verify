@@ -266,6 +266,8 @@ Done:
   the bound to the full `fmhaNormMulOps` run.
 - `Intel/FmhaPvInterleave.lean`: the PV interleaving census — stable P
   window, six V-tile reloads, no other operand writes between atoms.
+- `Intel/FmhaQkInterleave.lean`: the QK interleaving census — recorded
+  Q/K reloads, DPAS-only accumulators and stable high operands.
 
 Remaining:
 
