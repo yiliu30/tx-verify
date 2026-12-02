@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 549: the base-30 B tile for the eight-deep read
+
+`Intel/FmhaQkB30Tile.lean` pins the base-30 B tile for the eight-deep
+BF16 read (`k < 8`): a single `r30:8` load (PC 1026) covers it, since
+`n + k/8 = n < 8` throughout. The coverage gap recorded at stage 548
+therefore concerns only the sixteen-deep flat read (`k >= 8`).
+
+Gates: `lake build Intel`; audit **4755 theorems, 2602 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 548: the base-22 B tile and the base-30 gap
 
 `Intel/FmhaQkB22Tile.lean` covers the base-22 BF16 B tile with the
