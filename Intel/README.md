@@ -2846,6 +2846,14 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 526: the exp block's operand index
+
+`Intel/FmhaExpBlock.lean` pins all 33 exponentials of the kernel as
+`(pc, dst, src)` triples, identifies the eleven that write the P window
+`r13..r29`, and carries the exp value law at the parsed entries.
+
+Gates: `lake build Intel`; audit **4582 theorems, 2482 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 525: the PV rescale run
 
 `Intel/FmhaPvRescaleRun.lean` executes the 96 recorded rescale muls in

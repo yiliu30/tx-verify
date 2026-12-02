@@ -276,6 +276,8 @@ Done:
   scales over `r106..r201`, one per register.
 - `Intel/FmhaPvRescaleRun.lean`: the PV rescale run — all 96 scales
   execute with the value law and frame.
+- `Intel/FmhaExpBlock.lean`: the exp block's operand index — 33 entries,
+  the eleven P-window exps and the value law.
 
 Remaining:
 

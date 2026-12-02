@@ -415,7 +415,8 @@
     <tr><td>P window provenance: 26 source registers, all written in the transition, last writers recorded</td><td><code>pvSource_covered</code>, <code>pvSource_lastWriters</code>, <code>pvSource_highTile</code>, <code>fmha_pv_provenance_summary</code></td></tr>
     <tr><td>PV rescale table: 96 in-place <code>r7</code> scales over <code>r106..r201</code>, one per register</td><td><code>pvRescaleMuls_eq</code>, <code>pvRescaleMuls_nodup</code>, <code>pvRescaleMuls_elem</code>, <code>fmha_pv_rescale_summary</code></td></tr>
     <tr><td>PV rescale run: all 96 scales execute in order with value and frame laws</td><td><code>pvRescaleStep</code>, <code>pvRescaleRun</code>, <code>fmha_pv_rescale_run_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4575 theorems, 2475 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Exp block index: 33 <code>(pc, dst, src)</code> entries, eleven P-window exps</td><td><code>expForms_eq</code>, <code>expPWindow_eq</code>, <code>expForms_value</code>, <code>fmha_exp_block_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4582 theorems, 2482 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
