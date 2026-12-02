@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 538: the flat view of the split encoding
+
+`Intel/FmhaLayoutView.lean` completes the layout bridge at the lane level.
+`flatView` reads a split register file as 16-element registers (elements
+`0..7` of `r`, then elements `0..7` of `r + 1`); under it the split lane
+laws for the exp, add and mul steps coincide with the flat
+`writeTlaMasked` lane law, and `split_flat_agree` shows both encodings
+compute the same word on every lane. The epilogue chain and the
+exp/repack chain therefore describe the same lanes.
+
+Gates: `lake build Intel`; audit **4669 theorems, 2542 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 537: the error-bounded rolling accumulator
 
 `Intel/ScAccError.lean` lifts the closed form to the machine steps. The

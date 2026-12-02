@@ -301,6 +301,8 @@ Done:
   laws.
 - `Intel/ScAccError.lean`: the error-bounded rolling accumulator — the
   per-step law and the closed-form error budget.
+- `Intel/FmhaLayoutView.lean`: the flat view of the split encoding —
+  lane laws coincide across the two encodings.
 
 Remaining:
 
