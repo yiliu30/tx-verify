@@ -315,6 +315,8 @@ Done:
   and the per-chain flat value law.
 - `Intel/FmhaLoadWindowGen.lean`: count-generic load windows and the QK
   reload instances.
+- `Intel/FmhaQkTile.lean`: the QK A-window tiling — four loads fill the
+  base-10 tile with the offset lanes.
 
 Remaining:
 
