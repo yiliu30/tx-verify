@@ -582,6 +582,8 @@ the base-10 A tile. Stage 547 covers the base-10 B tile with the r18:4
 and r10:8 loads (interior and boundary). Stage 548 covers the base-22
 tile and records the base-30 boundary gap (r38). Stage 549 pins the
 base-30 tile for the eight-deep read, where the gap does not arise.
+Stage 550 gives the per-register rescale coverage and the framed low
+blocks.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

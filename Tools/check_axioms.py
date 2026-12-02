@@ -2271,6 +2271,11 @@ KNOWN = {
     "IntelGpu.pvRescaleRunAux": {"Classical.choice"},
     "IntelGpu.pvRescaleRun": {"Classical.choice"},
     "IntelGpu.fmha_pv_rescale_run_summary": {"Classical.choice"},
+    # Stage 550: per-register coverage of the PV rescales.
+    "IntelGpu.pvRescaleMuls_cover": {"Classical.choice"},
+    "IntelGpu.pvRescale_reg": {"Classical.choice"},
+    "IntelGpu.pvRescale_reg_low": {"Classical.choice"},
+    "IntelGpu.fmha_pv_rescale_cover_summary": {"Classical.choice"},
     # Stage 526: the exp block's operand index.
     "IntelGpu.expForms_length": {"Classical.choice"},
     "IntelGpu.expForms_eq": {"Classical.choice"},
@@ -6968,6 +6973,10 @@ THEOREMS = [
     ("Intel.FmhaPvRescaleRun", "IntelGpu.pvRescaleRunAux"),
     ("Intel.FmhaPvRescaleRun", "IntelGpu.pvRescaleRun"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_pv_rescale_run_summary"),
+    ("Intel.FmhaPvRescaleCover", "IntelGpu.pvRescaleMuls_cover"),
+    ("Intel.FmhaPvRescaleCover", "IntelGpu.pvRescale_reg"),
+    ("Intel.FmhaPvRescaleCover", "IntelGpu.pvRescale_reg_low"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_pv_rescale_cover_summary"),
     ("Intel.FmhaExpBlock", "IntelGpu.expForms_length"),
     ("Intel.FmhaExpBlock", "IntelGpu.expForms_eq"),
     ("Intel.FmhaExpBlock", "IntelGpu.expPWindow_eq"),
