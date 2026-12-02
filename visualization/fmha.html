@@ -433,7 +433,8 @@
     <tr><td>Per-block atom PCs: two per PV block, eight per QK block; QK eight-slab law</td><td><code>pvBlockAtomPcs_eq</code>, <code>qkBlockAtomPcs_eq</code>, <code>qkPhase_eight_slabs</code>, <code>fmha_block_pcs_summary</code></td></tr>
     <tr><td>P chain in the flat view: moved words are the high halves of the flat lanes</td><td><code>gWordAt_pMoveReg_flatView</code>, <code>pChain_flatView</code>, <code>fmha_p_chain_view_summary</code></td></tr>
     <tr><td>P chains with registers: sixteen chains, in order, covering <code>r14..r29</code>, with the per-chain flat value law</td><td><code>pChainsFull_eq</code>, <code>pChainsFull_value</code>, <code>fmha_p_chains_full_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4713 theorems, 2576 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Count-generic load windows: any <code>⟨base, c⟩</code>, with QK reload instances at PCs 1024 and 1010</td><td><code>readTileA_window_c</code>, <code>readTileB_window_c</code>, <code>qkLoad1024_feeds_bf16B</code>, <code>fmha_load_window_gen_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4725 theorems, 2584 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
