@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 539: the remaining V-tile reloads
+
+`Intel/FmhaVReload.lean` extends the load-to-BF16 bridge from PC 1543 to
+the other five V reloads: PCs 1545, 1606 and 1636 feed the `r30` BF16 B
+tile, and PCs 1609 and 1624 feed `r46`. Each load is parsed
+(`parseLoad…`), its lanes are shown active, and `load…_feeds_bf16B`
+identifies the loaded window with the memory tile at the effective
+address. All six recorded V reloads now have load semantics.
+
+Gates: `lake build Intel`; audit **4690 theorems, 2553 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 538: the flat view of the split encoding
 
 `Intel/FmhaLayoutView.lean` completes the layout bridge at the lane level.
