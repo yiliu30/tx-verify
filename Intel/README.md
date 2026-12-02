@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 543: the P chain in the flat view
+
+`Intel/FmhaPChainView.lean` transports the P chain through `flatView`:
+the moved word is the high half of the flat source lane
+(`gWordAt_pMoveReg_flatView`), so the chain law becomes a flat-lane
+statement — the high half of the added exponential's flat lane is the
+half-up BF16 rounding (`pChain_flatView`).
+
+Gates: `lake build Intel`; audit **4707 theorems, 2570 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 542: the per-block atom program counters
 
 `Intel/FmhaBlockPcs.lean` unifies the PV atom PC lists

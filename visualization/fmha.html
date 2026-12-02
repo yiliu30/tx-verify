@@ -431,7 +431,8 @@
     <tr><td>All six V-tile reloads bridged to the BF16 B reads</td><td><code>load1545_feeds_bf16B</code> … <code>load1636_feeds_bf16B</code>, <code>fmha_v_reload_summary</code></td></tr>
     <tr><td>Per-block slab structure: two slabs per PV block, eight per QK block</td><td><code>pvBlocks_two</code>, <code>qkBlocks_eight</code>, <code>pvPhase_two_slabs</code>, <code>fmha_block_sums_summary</code></td></tr>
     <tr><td>Per-block atom PCs: two per PV block, eight per QK block; QK eight-slab law</td><td><code>pvBlockAtomPcs_eq</code>, <code>qkBlockAtomPcs_eq</code>, <code>qkPhase_eight_slabs</code>, <code>fmha_block_pcs_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4704 theorems, 2567 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>P chain in the flat view: moved words are the high halves of the flat lanes</td><td><code>gWordAt_pMoveReg_flatView</code>, <code>pChain_flatView</code>, <code>fmha_p_chain_view_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4707 theorems, 2570 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
