@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 548: the base-22 B tile and the base-30 gap
+
+`Intel/FmhaQkB22Tile.lean` covers the base-22 BF16 B tile with the
+`r30:8` load (PC 1026) and the `r22:8` load (PC 1027) — interior and
+boundary — and records an explicit coverage gap for the base-30 tile:
+its boundary register `r38` lies outside every recorded QK load window.
+
+Gates: `lake build Intel`; audit **4752 theorems, 2600 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 547: the QK B-window tiling
 
 `Intel/FmhaQkB10Tile.lean` covers the base-10 BF16 B tile: after the

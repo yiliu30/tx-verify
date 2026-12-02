@@ -436,7 +436,8 @@
     <tr><td>Count-generic load windows: any <code>⟨base, c⟩</code>, with QK reload instances at PCs 1024 and 1010</td><td><code>readTileA_window_c</code>, <code>readTileB_window_c</code>, <code>qkLoad1024_feeds_bf16B</code>, <code>fmha_load_window_gen_summary</code></td></tr>
     <tr><td>QK A-window tiling: four Q-side loads fill the base-10 tile with offset lanes</td><td><code>qkA10_tiled_0</code> … <code>qkA10_tiled_3</code>, <code>fmha_qk_tile_summary</code></td></tr>
     <tr><td>QK B-window tiling: interior <code>r10:8</code> tile and boundary <code>r18:4</code> tile cover the base-10 B window</td><td><code>qkB10_tiled_low</code>, <code>qkB10_tiled_high</code>, <code>fmha_qk_b10_tile_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4743 theorems, 2595 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>Base-22 B tile covered by <code>r30:8</code> and <code>r22:8</code>; base-30 boundary <code>r38</code> recorded as a coverage gap</td><td><code>qkB22_tiled_low</code>, <code>qkB22_tiled_high</code>, <code>qkNoCover38</code>, <code>fmha_qk_b22_tile_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4752 theorems, 2600 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
