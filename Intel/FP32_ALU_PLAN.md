@@ -317,6 +317,8 @@ Done:
   reload instances.
 - `Intel/FmhaQkTile.lean`: the QK A-window tiling — four loads fill the
   base-10 tile with the offset lanes.
+- `Intel/FmhaQkB10Tile.lean`: the B-window tiling for the base-10 tile
+  (interior and boundary loads).
 
 Remaining:
 

@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 547: the QK B-window tiling
+
+`Intel/FmhaQkB10Tile.lean` covers the base-10 BF16 B tile: after the
+`r18:4` load (PC 1023) and the `r10:8` load (PC 1024), every depth
+`k < 16` and column `n < 8` reads a memory tile — the `r10:8` tile while
+`n + k/8 < 8` and the `r18:4` tile at the boundary `n + k/8 = 8`.
+
+Gates: `lake build Intel`; audit **4743 theorems, 2595 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 546: the QK A-window tiling
 
 `Intel/FmhaQkTile.lean` proves how the four Q-side four-register loads
