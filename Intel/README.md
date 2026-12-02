@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 550: per-register coverage of the PV rescales
+
+`Intel/FmhaPvRescaleCover.lean` proves the 96 rescale destinations cover
+`r106..r201` exactly: every register in the range is scaled by its
+recorded `r7` element (`pvRescale_reg`), and every register below `r106`
+— in particular the first four accumulator blocks `r74..r98` — is framed
+by the rescale run (`pvRescale_reg_low`).
+
+Gates: `lake build Intel`; audit **4759 theorems, 2606 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 549: the base-30 B tile for the eight-deep read
 
 `Intel/FmhaQkB30Tile.lean` pins the base-30 B tile for the eight-deep
