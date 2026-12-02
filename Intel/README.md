@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 542: the per-block atom program counters
+
+`Intel/FmhaBlockPcs.lean` unifies the PV atom PC lists
+(`pvDpasPcs = pvInterleavePcs`), pins the atom PCs of every block (two
+per PV block, eight per QK^T block), and rewrites the QK^T phase sum per
+block as its initial value plus an eight-element slab sum.
+
+Gates: `lake build Intel`; audit **4704 theorems, 2567 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 541: the per-block slab structure
 
 `Intel/FmhaBlockSums.lean` pins the slab counts: every PV accumulator
