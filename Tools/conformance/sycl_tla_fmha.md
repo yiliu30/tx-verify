@@ -563,7 +563,9 @@ generalizes the law to any window `(d, s)`, covering all sixteen.
 Stage 534 corrects the split scale to `r4.j` (the epilogue reciprocal)
 and proves the flat/split agreement on the stored low half. Stage 535
 proves the interleaved PV rescales never disturb a DPAS slab, so the
-block slab sums are the pre-run sums.
+block slab sums are the pre-run sums. Stage 536 gives the rolling
+accumulator's closed form `init * Πs + Σ d_i * Π_{j>i} s_j` with the
+append laws.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
