@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 524: the PV rescale table
+
+`Intel/FmhaPvRescale.lean` records the interleaved accumulator rescales of
+the PV phase: all 96 plain multiplies are in-place scales of `r106..r201`
+by a broadcast scalar from `r7`, with register `r` scaled by
+`r7.((r + 6) % 16)`. The table is complete (every PV multiply is one of
+the rescales) and each register is scaled exactly once.
+
+Gates: `lake build Intel`; audit **4571 theorems, 2471 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 523: the P window's source provenance
 
 `Intel/FmhaPvProvenance.lean` tracks the 272-word repack trace back to its

@@ -272,6 +272,8 @@ Done:
   P-window writes and the repack final-write law.
 - `Intel/FmhaPvProvenance.lean`: the P window's source provenance — 26
   source registers, all written in the transition, last writers recorded.
+- `Intel/FmhaPvRescale.lean`: the PV rescale table — 96 in-place `r7`
+  scales over `r106..r201`, one per register.
 
 Remaining:
 

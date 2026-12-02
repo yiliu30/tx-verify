@@ -541,7 +541,9 @@ transition: the P window's writes are exactly the selects, exponent
 offsets, exponentials, half-up adds and the sixteen repack moves, and the
 PV phase never writes it again. Stage 523 tracks the P words to their 26
 source registers and records each one's last transition writer; no P
-input word is stale.
+input word is stale. Stage 524 records the PV rescale table: all 96 PV
+multiplies are in-place `r7` scales of `r106..r201`, register `r` scaled
+by `r7.((r + 6) % 16)`.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
