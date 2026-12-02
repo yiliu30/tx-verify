@@ -547,7 +547,8 @@ by `r7.((r + 6) % 16)`. Stage 525 runs the 96 rescales in program order:
 every register `r106..r201` becomes its pre-run value times its `r7`
 element, and the rest of the register file is framed. Stage 526 pins the
 exp block's `(pc, dst, src)` table: 33 exps, eleven of which write the P
-window `r13..r29`.
+window `r13..r29`. Stage 527 pins the 32 half-up adds (`rD = rS +
+0x8000`), their 23 dataflow edges and the lane value and rounding laws.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

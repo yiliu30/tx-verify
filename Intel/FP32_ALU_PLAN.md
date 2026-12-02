@@ -278,6 +278,8 @@ Done:
   execute with the value law and frame.
 - `Intel/FmhaExpBlock.lean`: the exp block's operand index — 33 entries,
   the eleven P-window exps and the value law.
+- `Intel/FmhaHalfUpBlock.lean`: the half-up add block — 32 adds, the
+  dataflow edges and the value/rounding laws.
 
 Remaining:
 

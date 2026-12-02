@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 527: the half-up add block
+
+`Intel/FmhaHalfUpBlock.lean` pins the 32 `rD = rS + 0x8000` half-up adds
+of the transition: the exact `(pc, dst, src)` table, distinct
+destinations, the 23 add-to-add dataflow edges (including the in-place
+adds), and the lane value and half-up BF16 rounding law at every entry.
+
+Gates: `lake build Intel`; audit **4589 theorems, 2489 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 526: the exp block's operand index
 
 `Intel/FmhaExpBlock.lean` pins all 33 exponentials of the kernel as
