@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 541: the per-block slab structure
+
+`Intel/FmhaBlockSums.lean` pins the slab counts: every PV accumulator
+block is its initial value plus exactly two recorded slabs, and every
+QK^T block plus exactly eight. The PV phase sum is rewritten per block as
+`init + s1 + s2`.
+
+Gates: `lake build Intel`; audit **4696 theorems, 2559 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 540: verification status refresh
 
 `Intel/FMHA_PREFILL_STATUS.md` and `Intel/FP32_MODEL_STATUS.md` are

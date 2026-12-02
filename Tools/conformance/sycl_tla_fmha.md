@@ -570,6 +570,8 @@ law and the closed-form error budget `e0 * Π|s| + Σ b_i Π_{j>i}|s_j|`.
 Stage 538 gives the flat view of the split encoding and proves the two
 lane laws coincide on every lane. Stage 539 extends the load-to-BF16
 bridge to the other five V reloads, so all six have load semantics.
+Stage 541 pins the per-block slab counts (two per PV block, eight per
+QK block) and the PV two-slab value law.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
