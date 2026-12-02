@@ -292,6 +292,9 @@ Done:
   epilogue window; the stored tile is the scaled low halves.
 - `Intel/FmhaLayoutWindows.lean`: the general split-window law covering
   all sixteen epilogue windows.
+- `Intel/FmhaLayoutFlat.lean`: the flat end of the bridge — flat and
+  split steps agree on the stored low half; split scale corrected to
+  `r4.j`.
 
 Remaining:
 
