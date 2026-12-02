@@ -572,7 +572,9 @@ lane laws coincide on every lane. Stage 539 extends the load-to-BF16
 bridge to the other five V reloads, so all six have load semantics.
 Stage 541 pins the per-block slab counts (two per PV block, eight per
 QK block) and the PV two-slab value law. Stage 542 pins the per-block
-atom PCs and the QK eight-slab value law.
+atom PCs and the QK eight-slab value law. Stage 543 transports the P
+chain through `flatView`: the moved words are the high halves of the
+flat lanes.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

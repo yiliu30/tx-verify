@@ -309,6 +309,8 @@ Done:
   two-slab value law.
 - `Intel/FmhaBlockPcs.lean`: the per-block atom PCs and the QK
   eight-slab value law.
+- `Intel/FmhaPChainView.lean`: the P chain in the flat view — moved
+  words are the high halves of the flat lanes.
 
 Remaining:
 
