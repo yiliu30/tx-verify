@@ -274,6 +274,8 @@ Done:
   source registers, all written in the transition, last writers recorded.
 - `Intel/FmhaPvRescale.lean`: the PV rescale table — 96 in-place `r7`
   scales over `r106..r201`, one per register.
+- `Intel/FmhaPvRescaleRun.lean`: the PV rescale run — all 96 scales
+  execute with the value law and frame.
 
 Remaining:
 
