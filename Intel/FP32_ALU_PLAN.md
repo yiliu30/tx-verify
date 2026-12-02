@@ -264,6 +264,8 @@ Done:
   epilogue window and the remaining fourteen windows (3-16), completing
   all 16 windows and 128 muls with per-lane half-ulp bounds, and lifts
   the bound to the full `fmhaNormMulOps` run.
+- `Intel/FmhaPvInterleave.lean`: the PV interleaving census — stable P
+  window, six V-tile reloads, no other operand writes between atoms.
 
 Remaining:
 
