@@ -319,6 +319,8 @@ Done:
   base-10 tile with the offset lanes.
 - `Intel/FmhaQkB10Tile.lean`: the B-window tiling for the base-10 tile
   (interior and boundary loads).
+- `Intel/FmhaQkB22Tile.lean`: the base-22 B tiling and the recorded
+  base-30 boundary gap.
 
 Remaining:
 

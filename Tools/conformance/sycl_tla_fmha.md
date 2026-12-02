@@ -579,7 +579,8 @@ and applies the flat value law to each. Stage 545 generalizes the
 load-to-tile bridges to any window count and instantiates them on the
 QK^T reloads (PCs 1024, 1010). Stage 546 proves the four-load tiling of
 the base-10 A tile. Stage 547 covers the base-10 B tile with the r18:4
-and r10:8 loads (interior and boundary).
+and r10:8 loads (interior and boundary). Stage 548 covers the base-22
+tile and records the base-30 boundary gap (r38).
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
