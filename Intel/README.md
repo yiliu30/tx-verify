@@ -2846,6 +2846,15 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 528: the masked-score select block
+
+`Intel/FmhaSelBlock.lean` pins the 63 `sel` instructions that mask the
+QK^T scores at the start of the transition: their `(pc, dst)` table, the
+fifteen that write the P window `r13..r29`, the uniform `(16|M0)`
+execution, and the per-select value law.
+
+Gates: `lake build Intel`; audit **4597 theorems, 2497 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 527: the half-up add block
 
 `Intel/FmhaHalfUpBlock.lean` pins the 32 `rD = rS + 0x8000` half-up adds
