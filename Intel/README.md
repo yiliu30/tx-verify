@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 533: the split convention on every epilogue window
+
+`Intel/FmhaLayoutWindows.lean` generalizes the stage-532 law: for any
+window with destination base `d` and source base `s` whose spans are
+disjoint and below the scalar register, running the eight split muls
+`(d+j, s+j, j)` leaves GRF `d + k` as the source row `s + k` times
+`r7.k` on elements `0..7`. The stage-532 first-window law is re-derived
+from the general one, so all sixteen epilogue windows are covered by a
+single theorem.
+
+Gates: `lake build Intel`; audit **4636 theorems, 2518 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 532: the split convention on the epilogue window
 
 `Intel/FmhaLayoutWindow.lean` proves the hardware-convention run law of
