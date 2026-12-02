@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 519: the full normalization run's lane error
+
+`Intel/FmhaEpilogueFirstWindowError.lean` lifts `fmhaNormAllRun` to
+`fmhaNormAllRun_error`: executing all 128 normalization muls in PC order,
+every destination register's lanes are within half an ulp of the exact
+product, under per-entry lane side conditions. This closes the epilogue
+error chain end to end, from the sixteen window runs to the single
+`fmhaNormMulOps` program.
+
+Gates: `lake build Intel`; audit **4531 theorems, 2434 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 518: the remaining epilogue windows' value errors
 
 `Intel/FmhaEpilogueFirstWindowError.lean` extends the window error
