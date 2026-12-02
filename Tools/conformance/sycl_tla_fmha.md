@@ -574,7 +574,8 @@ Stage 541 pins the per-block slab counts (two per PV block, eight per
 QK block) and the PV two-slab value law. Stage 542 pins the per-block
 atom PCs and the QK eight-slab value law. Stage 543 transports the P
 chain through `flatView`: the moved words are the high halves of the
-flat lanes.
+flat lanes. Stage 544 carries all sixteen chains with their registers
+and applies the flat value law to each.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

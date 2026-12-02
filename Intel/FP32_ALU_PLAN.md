@@ -311,6 +311,8 @@ Done:
   eight-slab value law.
 - `Intel/FmhaPChainView.lean`: the P chain in the flat view — moved
   words are the high halves of the flat lanes.
+- `Intel/FmhaPChainsFull.lean`: the sixteen chains with their registers
+  and the per-chain flat value law.
 
 Remaining:
 
