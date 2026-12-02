@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 520: the PV phase's interleaved schedule
+
+`Intel/FmhaPvInterleave.lean` records the operand-write census of the 32 PV
+DPAS atoms. Between consecutive atoms the only writes into the operand
+windows are six `load_block2d` V-tile loads (`r30:16` and `r46:16`, three
+each, at PCs 1543, 1545, 1606, 1609, 1624 and 1636): the repacked P window
+`r14..r29` is stable across the whole PV phase and every V refresh is one
+of the recorded loads. All other interleaved writes stay below `r14`
+(scalar address arithmetic) or at or above `r106` (accumulator rescales).
+
+Gates: `lake build Intel`; audit **4539 theorems, 2442 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 519: the full normalization run's lane error
 
 `Intel/FmhaEpilogueFirstWindowError.lean` lifts `fmhaNormAllRun` to

@@ -409,7 +409,8 @@
     <tr><td>Second epilogue window error: <code>r210..r217</code> lanes within half an ulp</td><td><code>secondNormRun_error</code>, <code>fmha_epilogue_second_window_error_summary</code></td></tr>
     <tr><td>Remaining epilogue windows error: windows 3-16, every mul destination's lanes within half an ulp</td><td><code>thirdNormRun_error</code> through <code>sixteenthNormRun_error</code>, <code>fmha_epilogue_remaining_window_error_summary</code></td></tr>
     <tr><td>Full normalization run error: all 128 muls in PC order, every destination lane within half an ulp</td><td><code>fmhaNormAllRun_error</code>, <code>fmha_norm_all_run_error_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4531 theorems, 2434 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>PV interleaving census: P window stable, V refreshed only by six <code>load_block2d</code> loads</td><td><code>pvInterleaveWrites_eq</code>, <code>pvInterleave_pWindow_stable</code>, <code>pvInterleave_vWindow_writes</code>, <code>fmha_pv_interleave_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4539 theorems, 2442 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
