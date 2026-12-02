@@ -2340,6 +2340,9 @@ KNOWN = {
     "IntelGpu.window_run": {"Classical.choice"},
     "IntelGpu.firstWindow_split_via_general": {"Classical.choice"},
     "IntelGpu.fmha_layout_windows_summary": {"Classical.choice"},
+    # Stage 534: the flat end of the layout bridge.
+    "IntelGpu.flat_split_low": {"Classical.choice"},
+    "IntelGpu.fmha_layout_flat_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -6895,6 +6898,8 @@ THEOREMS = [
     ("Intel.FmhaLayoutWindows", "IntelGpu.window_run"),
     ("Intel.FmhaLayoutWindows", "IntelGpu.firstWindow_split_via_general"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_layout_windows_summary"),
+    ("Intel.FmhaLayoutFlat", "IntelGpu.flat_split_low"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_layout_flat_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

@@ -2846,13 +2846,27 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 534: the flat bridge and the r4 correction
+
+The split-window modules are corrected: the epilogue muls scale by the
+reciprocal in `r4` (produced by `math.inv r4` at PC 1774), not `r7`, and
+their statements now use `r4.j`. New `Intel/FmhaLayoutFlat.lean` closes
+the flat end of the bridge for the stored tile: for `k < 8` the flat
+epilogue step `writeTlaMasked` and the split step `splitMul` compute the
+same word. The upper flat lanes (`k = 8..15`) read elements `8..15` of
+the flat source register while the split upper half reads `s + 1`; that
+seam is recorded in the layout issue and does not affect the stored 8x8
+tile.
+
+Gates: `lake build Intel`; audit **4638 theorems, 2520 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 533: the split convention on every epilogue window
 
 `Intel/FmhaLayoutWindows.lean` generalizes the stage-532 law: for any
 window with destination base `d` and source base `s` whose spans are
 disjoint and below the scalar register, running the eight split muls
 `(d+j, s+j, j)` leaves GRF `d + k` as the source row `s + k` times
-`r7.k` on elements `0..7`. The stage-532 first-window law is re-derived
+`r4.k` on elements `0..7`. The stage-532 first-window law is re-derived
 from the general one, so all sixteen epilogue windows are covered by a
 single theorem.
 
@@ -2864,7 +2878,7 @@ Gates: `lake build Intel`; audit **4636 theorems, 2518 documented exceptions, 0 
 the first epilogue window. In the split encoding each `(16|M0)` mul writes
 `d` and `d + 1`, so the high half of each mul is overwritten by the next
 one: the stored tile `r218:8` is exactly the low halves — GRF `r(218+j)`
-is the source row `r(74+j)` times `r7.j` on elements `0..7`. This resolves
+is the source row `r(74+j)` times `r4.j` on elements `0..7`. This resolves
 the epilogue half of the layout issue.
 
 Gates: `lake build Intel`; audit **4627 theorems, 2514 documented exceptions, 0 native-certificate theorems**.
