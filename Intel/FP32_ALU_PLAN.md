@@ -307,6 +307,8 @@ Done:
   the BF16 B reads.
 - `Intel/FmhaBlockSums.lean`: the per-block slab counts and the PV
   two-slab value law.
+- `Intel/FmhaBlockPcs.lean`: the per-block atom PCs and the QK
+  eight-slab value law.
 
 Remaining:
 
