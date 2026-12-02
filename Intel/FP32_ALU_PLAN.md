@@ -290,6 +290,8 @@ Done:
   lane laws and frames, with the reconciliation tracked as an issue.
 - `Intel/FmhaLayoutWindow.lean`: the split-convention run of the first
   epilogue window; the stored tile is the scaled low halves.
+- `Intel/FmhaLayoutWindows.lean`: the general split-window law covering
+  all sixteen epilogue windows.
 
 Remaining:
 
