@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 532: the split convention on the epilogue window
+
+`Intel/FmhaLayoutWindow.lean` proves the hardware-convention run law of
+the first epilogue window. In the split encoding each `(16|M0)` mul writes
+`d` and `d + 1`, so the high half of each mul is overwritten by the next
+one: the stored tile `r218:8` is exactly the low halves — GRF `r(218+j)`
+is the source row `r(74+j)` times `r7.j` on elements `0..7`. This resolves
+the epilogue half of the layout issue.
+
+Gates: `lake build Intel`; audit **4627 theorems, 2514 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 531: the window views of the 16 lanes
 
 `Intel/FmhaLayout.lean` makes the relationship between the stack's two
