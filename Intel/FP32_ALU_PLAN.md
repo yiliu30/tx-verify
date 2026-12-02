@@ -280,6 +280,8 @@ Done:
   the eleven P-window exps and the value law.
 - `Intel/FmhaHalfUpBlock.lean`: the half-up add block — 32 adds, the
   dataflow edges and the value/rounding laws.
+- `Intel/FmhaSelBlock.lean`: the masked-score select block — 63 sels, the
+  fifteen P-window entries and the value law.
 
 Remaining:
 
