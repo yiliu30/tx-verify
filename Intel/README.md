@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 545: count-generic load windows
+
+`Intel/FmhaLoadWindowGen.lean` generalizes the load-to-tile bridges from
+the fixed 16- and 31-register windows to an arbitrary window
+`⟨base, c⟩`, with explicit side conditions that the read lane lies
+inside the window, and instantiates them on the QK^T reloads: PC 1024
+(the eight-register `r10:8` B load) and PC 1010 (the four-register
+`r22:4` A load).
+
+Gates: `lake build Intel`; audit **4725 theorems, 2584 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 544: the P chains with their registers
 
 `Intel/FmhaPChainsFull.lean` carries the sixteen recorded chains with

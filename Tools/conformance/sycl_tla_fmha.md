@@ -575,7 +575,9 @@ QK block) and the PV two-slab value law. Stage 542 pins the per-block
 atom PCs and the QK eight-slab value law. Stage 543 transports the P
 chain through `flatView`: the moved words are the high halves of the
 flat lanes. Stage 544 carries all sixteen chains with their registers
-and applies the flat value law to each.
+and applies the flat value law to each. Stage 545 generalizes the
+load-to-tile bridges to any window count and instantiates them on the
+QK^T reloads (PCs 1024, 1010).
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

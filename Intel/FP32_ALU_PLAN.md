@@ -313,6 +313,8 @@ Done:
   words are the high halves of the flat lanes.
 - `Intel/FmhaPChainsFull.lean`: the sixteen chains with their registers
   and the per-chain flat value law.
+- `Intel/FmhaLoadWindowGen.lean`: count-generic load windows and the QK
+  reload instances.
 
 Remaining:
 
