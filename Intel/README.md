@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 525: the PV rescale run
+
+`Intel/FmhaPvRescaleRun.lean` executes the 96 recorded rescale muls in
+program order. Each register `r106..r201` ends up multiplied by its
+broadcast `r7` element taken from the pre-run state, and every register
+outside the range is framed. This is the schedule half of the PV
+scaled-accumulation model.
+
+Gates: `lake build Intel`; audit **4575 theorems, 2475 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 524: the PV rescale table
 
 `Intel/FmhaPvRescale.lean` records the interleaved accumulator rescales of
