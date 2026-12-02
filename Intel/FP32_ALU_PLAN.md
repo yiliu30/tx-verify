@@ -262,7 +262,8 @@ Done:
   per-lane value error.
 - `Intel/FmhaEpilogueFirstWindowError.lean` also covers the second
   epilogue window and the remaining fourteen windows (3-16), completing
-  all 16 windows and 128 muls with per-lane half-ulp bounds.
+  all 16 windows and 128 muls with per-lane half-ulp bounds, and lifts
+  the bound to the full `fmhaNormMulOps` run.
 
 Remaining:
 

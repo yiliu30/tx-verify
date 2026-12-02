@@ -2218,6 +2218,9 @@ KNOWN = {
     "IntelGpu.fifteenthNormRun_error": {"Classical.choice"},
     "IntelGpu.sixteenthNormRun_error": {"Classical.choice"},
     "IntelGpu.fmha_epilogue_remaining_window_error_summary": {"Classical.choice"},
+    # Stage 519: the full 128-mul normalization run's lane error.
+    "IntelGpu.fmhaNormAllRun_error": {"Classical.choice"},
+    "IntelGpu.fmha_norm_all_run_error_summary": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_float": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_hex_neg": {"Classical.choice"},
     "IntelGpu.parseTlaSrc_reg_still": {"Classical.choice"},
@@ -6666,6 +6669,8 @@ THEOREMS = [
     ("Intel.FmhaEpilogueFirstWindowError", "IntelGpu.fifteenthNormRun_error"),
     ("Intel.FmhaEpilogueFirstWindowError", "IntelGpu.sixteenthNormRun_error"),
     ("Intel.FmhaSummary", "IntelGpu.fmha_epilogue_remaining_window_error_summary"),
+    ("Intel.FmhaEpilogueFirstWindowError", "IntelGpu.fmhaNormAllRun_error"),
+    ("Intel.FmhaSummary", "IntelGpu.fmha_norm_all_run_error_summary"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_float"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_hex_neg"),
     ("Intel.TlaMovDecode", "IntelGpu.parseTlaSrc_reg_still"),

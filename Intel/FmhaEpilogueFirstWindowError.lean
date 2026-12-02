@@ -4,6 +4,7 @@ module
 public import Intel.FmhaEpilogueFirstWindow
 public import Intel.FmhaEpilogueSecondWindow
 public import Intel.FmhaEpilogueRemainingWindows
+public import Intel.FmhaEpilogueFullRun
 public import Intel.Fp32SignedValue
 
 @[expose] public section
@@ -1007,5 +1008,23 @@ theorem sixteenthNormRun_error (st : TlaState)
   · intro k hk
     exact firstNormLane_error st st' 201 110 15 k hk (h110 k hk)
       (hok 201 15 (by simp) k hk)
+
+set_option maxHeartbeats 4000000 in
+/-- The full normalization program: every destination lane is within half
+an ulp of the exact product, under per-entry lane side conditions. -/
+theorem fmhaNormAllRun_error (st : TlaState)
+    (hok : ∀ e ∈ fmhaNormMulEntriesAll, ∀ k < 16,
+      f32MulOk (st.regs e.src1Reg k) (st.regs 4 e.src2Sub)) :
+    ∃ st', runLseOps st fmhaNormMulOps = some st' ∧
+      ∀ e ∈ fmhaNormMulEntriesAll, ∀ k < 16,
+        (f32SignedValue (st'.regs e.dstReg k) -
+          f32SignedValue (st.regs e.src1Reg k) *
+            f32SignedValue (st.regs 4 e.src2Sub)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs e.src1Reg k) (st.regs 4 e.src2Sub)) := by
+  obtain ⟨st', hrun, hval⟩ := fmhaNormAllRun st
+  refine ⟨st', hrun, ?_⟩
+  intro e he k hk
+  exact firstNormLane_error st st' e.src1Reg e.dstReg e.src2Sub k hk
+    (hval e he k hk) (hok e he k hk)
 
 end IntelGpu
