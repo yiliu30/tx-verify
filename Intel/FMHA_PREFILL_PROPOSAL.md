@@ -358,7 +358,8 @@ Still open:
   accumulator's closed form is proved (stage 536), and its error-bounded
   machine version lands (stage 537), and the flat view closes the layout
   bridge (stage 538), and all six V reloads get load semantics (stage
-  539), and the status documents are refreshed (stage 540).
+  539), the status documents are refreshed (stage 540), and the
+  per-block slab structure is pinned (stage 541).
   Remaining: the general subnormal rounding model, the remaining flag/trap classes
   and the end-to-end FMHA composition.
 - **Out of scope**: varlen, paged KV, FP8/MXFP, GQA/MQA and decode.

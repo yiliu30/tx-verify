@@ -305,6 +305,8 @@ Done:
   lane laws coincide across the two encodings.
 - `Intel/FmhaVReload.lean`: the remaining five V-tile reloads bridged to
   the BF16 B reads.
+- `Intel/FmhaBlockSums.lean`: the per-block slab counts and the PV
+  two-slab value law.
 
 Remaining:
 
