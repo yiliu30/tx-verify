@@ -539,7 +539,9 @@ repeats the census for the QK phase: recorded Q/K reloads, DPAS-only
 accumulators and stable high operands. Stage 522 censuses the QK-to-PV
 transition: the P window's writes are exactly the selects, exponent
 offsets, exponentials, half-up adds and the sixteen repack moves, and the
-PV phase never writes it again.
+PV phase never writes it again. Stage 523 tracks the P words to their 26
+source registers and records each one's last transition writer; no P
+input word is stale.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
