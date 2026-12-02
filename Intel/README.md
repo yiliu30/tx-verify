@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 536: the scaled-accumulation closed form
+
+`Intel/ScAcc.lean` defines the rolling accumulator `acc := acc * s + d`
+and proves its closed form — `init * (s1*...*sn)` plus the scale-weighted
+slab sum — with the append laws (products multiply, terms add weighted).
+This is the numeric target of the PV rescale schedule once composed with
+the slab independence of stage 535.
+
+Gates: `lake build Intel`; audit **4650 theorems, 2529 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 535: the PV slabs survive the rescales
 
 `Intel/FmhaScaledPv.lean` proves that the interleaved PV rescale run never

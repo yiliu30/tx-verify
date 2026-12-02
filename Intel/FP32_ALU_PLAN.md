@@ -297,6 +297,8 @@ Done:
   `r4.j`.
 - `Intel/FmhaScaledPv.lean`: the PV slabs survive the interleaved
   rescales; block slab sums are the pre-run sums.
+- `Intel/ScAcc.lean`: the scaled-accumulation closed form and its append
+  laws.
 
 Remaining:
 
