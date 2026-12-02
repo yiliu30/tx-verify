@@ -286,6 +286,8 @@ Done:
   composed, with the recorded `r41 -> r29 -> r30 -> r14` instance.
 - `Intel/FmhaPChains.lean`: the sixteen recorded P chains, in program
   order, covering the P window `r14..r29`.
+- `Intel/FmhaLayout.lean`: the window views of the two 16-lane encodings —
+  lane laws and frames, with the reconciliation tracked as an issue.
 
 Remaining:
 
