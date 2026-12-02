@@ -261,7 +261,8 @@ Done:
 - `Intel/FmhaEpilogueFirstWindowError.lean`: the first epilogue window's
   per-lane value error.
 - `Intel/FmhaEpilogueFirstWindowError.lean` also covers the second
-  epilogue window.
+  epilogue window and the remaining fourteen windows (3-16), completing
+  all 16 windows and 128 muls with per-lane half-ulp bounds.
 
 Remaining:
 

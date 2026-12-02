@@ -4738,6 +4738,446 @@ theorem fmha_epilogue_second_window_error_summary :
       obtain ⟨st', hrun, h210, _⟩ := secondNormRun_error st hok
       exact ⟨st', hrun, h210⟩ }
 
+/-- The remaining epilogue windows' value errors, windows 3-16. -/
+structure FmhaEpilogueRemainingWindowErrorSummary where
+  thirdWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(90, 0), (91, 1), (92, 2), (93, 3), (94, 4), (95, 5),
+        (96, 6), (97, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st thirdNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 202 k) -
+          f32SignedValue (st.regs 90 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 90 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 203 k) -
+          f32SignedValue (st.regs 91 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 91 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 204 k) -
+          f32SignedValue (st.regs 92 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 92 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 205 k) -
+          f32SignedValue (st.regs 93 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 93 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 206 k) -
+          f32SignedValue (st.regs 94 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 94 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 207 k) -
+          f32SignedValue (st.regs 95 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 95 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 208 k) -
+          f32SignedValue (st.regs 96 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 96 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 209 k) -
+          f32SignedValue (st.regs 97 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 97 k) (st.regs 4 7)))
+  fourthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(98, 8), (99, 9), (100, 10), (101, 11), (102, 12), (103, 13),
+        (104, 14), (105, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st fourthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 7 k) -
+          f32SignedValue (st.regs 98 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 98 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 8 k) -
+          f32SignedValue (st.regs 99 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 99 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 9 k) -
+          f32SignedValue (st.regs 100 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 100 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 10 k) -
+          f32SignedValue (st.regs 101 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 101 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 11 k) -
+          f32SignedValue (st.regs 102 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 102 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 12 k) -
+          f32SignedValue (st.regs 103 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 103 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 13 k) -
+          f32SignedValue (st.regs 104 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 104 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 14 k) -
+          f32SignedValue (st.regs 105 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 105 k) (st.regs 4 15)))
+  fifthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(106, 0), (107, 1), (108, 2), (109, 3), (110, 4), (111, 5),
+        (112, 6), (113, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st fifthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 15 k) -
+          f32SignedValue (st.regs 106 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 106 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 16 k) -
+          f32SignedValue (st.regs 107 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 107 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 17 k) -
+          f32SignedValue (st.regs 108 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 108 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 18 k) -
+          f32SignedValue (st.regs 109 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 109 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 19 k) -
+          f32SignedValue (st.regs 110 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 110 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 20 k) -
+          f32SignedValue (st.regs 111 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 111 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 21 k) -
+          f32SignedValue (st.regs 112 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 112 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 22 k) -
+          f32SignedValue (st.regs 113 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 113 k) (st.regs 4 7)))
+  sixthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(114, 8), (115, 9), (116, 10), (117, 11), (118, 12), (119, 13),
+        (120, 14), (121, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st sixthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 23 k) -
+          f32SignedValue (st.regs 114 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 114 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 24 k) -
+          f32SignedValue (st.regs 115 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 115 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 25 k) -
+          f32SignedValue (st.regs 116 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 116 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 26 k) -
+          f32SignedValue (st.regs 117 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 117 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 27 k) -
+          f32SignedValue (st.regs 118 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 118 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 28 k) -
+          f32SignedValue (st.regs 119 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 119 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 29 k) -
+          f32SignedValue (st.regs 120 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 120 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 30 k) -
+          f32SignedValue (st.regs 121 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 121 k) (st.regs 4 15)))
+  seventhWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(122, 0), (123, 1), (124, 2), (125, 3), (126, 4), (127, 5),
+        (128, 6), (129, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st seventhNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 31 k) -
+          f32SignedValue (st.regs 122 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 122 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 32 k) -
+          f32SignedValue (st.regs 123 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 123 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 33 k) -
+          f32SignedValue (st.regs 124 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 124 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 34 k) -
+          f32SignedValue (st.regs 125 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 125 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 35 k) -
+          f32SignedValue (st.regs 126 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 126 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 36 k) -
+          f32SignedValue (st.regs 127 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 127 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 37 k) -
+          f32SignedValue (st.regs 128 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 128 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 38 k) -
+          f32SignedValue (st.regs 129 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 129 k) (st.regs 4 7)))
+  eighthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(130, 8), (131, 9), (132, 10), (133, 11), (134, 12), (135, 13),
+        (136, 14), (137, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st eighthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 39 k) -
+          f32SignedValue (st.regs 130 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 130 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 40 k) -
+          f32SignedValue (st.regs 131 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 131 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 41 k) -
+          f32SignedValue (st.regs 132 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 132 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 42 k) -
+          f32SignedValue (st.regs 133 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 133 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 43 k) -
+          f32SignedValue (st.regs 134 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 134 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 44 k) -
+          f32SignedValue (st.regs 135 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 135 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 45 k) -
+          f32SignedValue (st.regs 136 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 136 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 46 k) -
+          f32SignedValue (st.regs 137 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 137 k) (st.regs 4 15)))
+  ninthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(138, 0), (139, 1), (140, 2), (141, 3), (142, 4), (143, 5),
+        (144, 6), (145, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st ninthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 47 k) -
+          f32SignedValue (st.regs 138 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 138 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 48 k) -
+          f32SignedValue (st.regs 139 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 139 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 49 k) -
+          f32SignedValue (st.regs 140 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 140 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 50 k) -
+          f32SignedValue (st.regs 141 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 141 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 51 k) -
+          f32SignedValue (st.regs 142 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 142 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 52 k) -
+          f32SignedValue (st.regs 143 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 143 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 53 k) -
+          f32SignedValue (st.regs 144 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 144 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 54 k) -
+          f32SignedValue (st.regs 145 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 145 k) (st.regs 4 7)))
+  tenthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(146, 8), (147, 9), (148, 10), (149, 11), (150, 12), (151, 13),
+        (152, 14), (153, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st tenthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 55 k) -
+          f32SignedValue (st.regs 146 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 146 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 56 k) -
+          f32SignedValue (st.regs 147 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 147 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 57 k) -
+          f32SignedValue (st.regs 148 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 148 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 58 k) -
+          f32SignedValue (st.regs 149 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 149 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 59 k) -
+          f32SignedValue (st.regs 150 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 150 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 60 k) -
+          f32SignedValue (st.regs 151 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 151 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 61 k) -
+          f32SignedValue (st.regs 152 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 152 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 62 k) -
+          f32SignedValue (st.regs 153 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 153 k) (st.regs 4 15)))
+  eleventhWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(154, 0), (155, 1), (156, 2), (157, 3), (158, 4), (159, 5),
+        (160, 6), (161, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st eleventhNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 63 k) -
+          f32SignedValue (st.regs 154 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 154 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 64 k) -
+          f32SignedValue (st.regs 155 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 155 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 65 k) -
+          f32SignedValue (st.regs 156 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 156 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 66 k) -
+          f32SignedValue (st.regs 157 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 157 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 67 k) -
+          f32SignedValue (st.regs 158 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 158 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 68 k) -
+          f32SignedValue (st.regs 159 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 159 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 69 k) -
+          f32SignedValue (st.regs 160 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 160 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 70 k) -
+          f32SignedValue (st.regs 161 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 161 k) (st.regs 4 7)))
+  twelfthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(162, 8), (163, 9), (164, 10), (165, 11), (166, 12), (167, 13),
+        (168, 14), (169, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st twelfthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 71 k) -
+          f32SignedValue (st.regs 162 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 162 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 72 k) -
+          f32SignedValue (st.regs 163 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 163 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 73 k) -
+          f32SignedValue (st.regs 164 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 164 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 74 k) -
+          f32SignedValue (st.regs 165 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 165 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 75 k) -
+          f32SignedValue (st.regs 166 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 166 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 76 k) -
+          f32SignedValue (st.regs 167 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 167 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 77 k) -
+          f32SignedValue (st.regs 168 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 168 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 78 k) -
+          f32SignedValue (st.regs 169 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 169 k) (st.regs 4 15)))
+  thirteenthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(170, 0), (171, 1), (172, 2), (173, 3), (174, 4), (175, 5),
+        (176, 6), (177, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st thirteenthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 79 k) -
+          f32SignedValue (st.regs 170 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 170 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 80 k) -
+          f32SignedValue (st.regs 171 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 171 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 81 k) -
+          f32SignedValue (st.regs 172 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 172 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 82 k) -
+          f32SignedValue (st.regs 173 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 173 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 83 k) -
+          f32SignedValue (st.regs 174 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 174 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 84 k) -
+          f32SignedValue (st.regs 175 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 175 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 85 k) -
+          f32SignedValue (st.regs 176 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 176 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 86 k) -
+          f32SignedValue (st.regs 177 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 177 k) (st.regs 4 7)))
+  fourteenthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(178, 8), (179, 9), (180, 10), (181, 11), (182, 12), (183, 13),
+        (184, 14), (185, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st fourteenthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 87 k) -
+          f32SignedValue (st.regs 178 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 178 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 88 k) -
+          f32SignedValue (st.regs 179 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 179 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 89 k) -
+          f32SignedValue (st.regs 180 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 180 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 90 k) -
+          f32SignedValue (st.regs 181 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 181 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 91 k) -
+          f32SignedValue (st.regs 182 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 182 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 92 k) -
+          f32SignedValue (st.regs 183 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 183 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 93 k) -
+          f32SignedValue (st.regs 184 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 184 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 94 k) -
+          f32SignedValue (st.regs 185 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 185 k) (st.regs 4 15)))
+  fifteenthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(186, 0), (187, 1), (188, 2), (189, 3), (190, 4), (191, 5),
+        (192, 6), (193, 7)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st fifteenthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 95 k) -
+          f32SignedValue (st.regs 186 k) * f32SignedValue (st.regs 4 0)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 186 k) (st.regs 4 0))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 96 k) -
+          f32SignedValue (st.regs 187 k) * f32SignedValue (st.regs 4 1)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 187 k) (st.regs 4 1))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 97 k) -
+          f32SignedValue (st.regs 188 k) * f32SignedValue (st.regs 4 2)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 188 k) (st.regs 4 2))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 98 k) -
+          f32SignedValue (st.regs 189 k) * f32SignedValue (st.regs 4 3)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 189 k) (st.regs 4 3))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 99 k) -
+          f32SignedValue (st.regs 190 k) * f32SignedValue (st.regs 4 4)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 190 k) (st.regs 4 4))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 100 k) -
+          f32SignedValue (st.regs 191 k) * f32SignedValue (st.regs 4 5)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 191 k) (st.regs 4 5))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 101 k) -
+          f32SignedValue (st.regs 192 k) * f32SignedValue (st.regs 4 6)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 192 k) (st.regs 4 6))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 102 k) -
+          f32SignedValue (st.regs 193 k) * f32SignedValue (st.regs 4 7)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 193 k) (st.regs 4 7)))
+  sixteenthWindowError : ∀ (st : TlaState),
+    (∀ (r j : Nat),
+      (r, j) ∈ ([(194, 8), (195, 9), (196, 10), (197, 11), (198, 12), (199, 13),
+        (200, 14), (201, 15)] : List (Nat × Nat)) → ∀ k < 16,
+        f32MulOk (st.regs r k) (st.regs 4 j)) →
+    ∃ st', runLseOps st sixteenthNormOps = some st' ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 103 k) -
+          f32SignedValue (st.regs 194 k) * f32SignedValue (st.regs 4 8)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 194 k) (st.regs 4 8))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 104 k) -
+          f32SignedValue (st.regs 195 k) * f32SignedValue (st.regs 4 9)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 195 k) (st.regs 4 9))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 105 k) -
+          f32SignedValue (st.regs 196 k) * f32SignedValue (st.regs 4 10)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 196 k) (st.regs 4 10))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 106 k) -
+          f32SignedValue (st.regs 197 k) * f32SignedValue (st.regs 4 11)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 197 k) (st.regs 4 11))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 107 k) -
+          f32SignedValue (st.regs 198 k) * f32SignedValue (st.regs 4 12)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 198 k) (st.regs 4 12))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 108 k) -
+          f32SignedValue (st.regs 199 k) * f32SignedValue (st.regs 4 13)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 199 k) (st.regs 4 13))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 109 k) -
+          f32SignedValue (st.regs 200 k) * f32SignedValue (st.regs 4 14)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 200 k) (st.regs 4 14))) ∧
+      (∀ k < 16, (f32SignedValue (st'.regs 110 k) -
+          f32SignedValue (st.regs 201 k) * f32SignedValue (st.regs 4 15)).abs ≤
+        f32HalfUlp (fp32Mul (st.regs 201 k) (st.regs 4 15)))
+
+theorem fmha_epilogue_remaining_window_error_summary :
+    FmhaEpilogueRemainingWindowErrorSummary :=
+  { thirdWindowError := thirdNormRun_error
+    fourthWindowError := fourthNormRun_error
+    fifthWindowError := fifthNormRun_error
+    sixthWindowError := sixthNormRun_error
+    seventhWindowError := seventhNormRun_error
+    eighthWindowError := eighthNormRun_error
+    ninthWindowError := ninthNormRun_error
+    tenthWindowError := tenthNormRun_error
+    eleventhWindowError := eleventhNormRun_error
+    twelfthWindowError := twelfthNormRun_error
+    thirteenthWindowError := thirteenthNormRun_error
+    fourteenthWindowError := fourteenthNormRun_error
+    fifteenthWindowError := fifteenthNormRun_error
+    sixteenthWindowError := sixteenthNormRun_error }
+
 /-- The completed FP32 multiply phase. -/
 structure Fp32ModelSummary where
   decode : Fp32DecodeSummary
@@ -4845,6 +5285,7 @@ structure Fp32ModelSummary where
   expFootprint : Fp32ExpFootprintSummary
   epilogueFirstWindow : FmhaEpilogueFirstWindowErrorSummary
   epilogueSecondWindow : FmhaEpilogueSecondWindowErrorSummary
+  epilogueRemainingWindows : FmhaEpilogueRemainingWindowErrorSummary
 
 theorem fp32_model_summary : Fp32ModelSummary :=
   { decode := fp32_decode_summary
@@ -4951,7 +5392,8 @@ theorem fp32_model_summary : Fp32ModelSummary :=
     dpasPhaseSum := fp32_dpas_phase_sum_summary
     expFootprint := fp32_exp_footprint_summary
     epilogueFirstWindow := fmha_epilogue_first_window_error_summary
-    epilogueSecondWindow := fmha_epilogue_second_window_error_summary }
+    epilogueSecondWindow := fmha_epilogue_second_window_error_summary
+    epilogueRemainingWindows := fmha_epilogue_remaining_window_error_summary }
 
 /-- The headline checklist. -/
 theorem fmha_prefill_summary :
@@ -4965,7 +5407,7 @@ theorem fmha_prefill_summary :
     FmhaSchedulerSummary ∧ FmhaKvLoopSummary ∧ FmhaAWindowClosedSummary ∧
     FmhaScheduler256Summary ∧ FmhaPersistentSchedulerSummary ∧
     FmhaLaunchBridgeSummary ∧ FmhaIndividualLaunchBridgeSummary ∧
-    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaLseHornerSummary ∧ FmhaLseLog2ModelSummary ∧ Fp32DecodeSummary ∧ Fp32MulBaseSummary ∧ Fp32MulRoundSummary ∧ Fp32EncodeSummary ∧ Fp32MulResultSummary ∧ Fp32MulSummary ∧ Fp32ValueSummary ∧ Fp32ValueAlgSummary ∧ Fp32ValueErrorSummary ∧ Fp32SignedValueSummary ∧ Fp32AluModelSummary ∧ Fp32AddSummary ∧ Fp32FmaSummary ∧ Fp32AluConcreteSummary ∧ FmhaSumFloatSummary ∧ FmhaNormAllFloatSummary ∧ Fp32LseLogSummary ∧ Fp32LseStoreSummary ∧ Fp32LseHornerSummary ∧ Fp32LseHornerErrSummary ∧ Fp32LseLogPathSummary ∧ Fp32LseControlSummary ∧ Fp32LseSelectChainSummary ∧ Fp32LseChainSummary ∧ Fp32LseOutputSummary ∧ Fp32LseFullChainSummary ∧ Fp32LseInvBranchSummary ∧ Fp32LseRunComposeSummary ∧ Fp32LseFullRunSummary ∧ Fp32LseFullRunChainSummary ∧ Fp32OStoreWindowSummary ∧ Fp32OStoreCoverageSummary ∧ Fp32OStoreCoverageAllSummary ∧ Fp32OStoreNormAllValueSummary ∧ Fp32OStoreNormOrderSummary ∧ Fp32OStoreNormOpsSummary ∧ Fp32OStoreFirstWindowSummary ∧ Fp32OStoreSecondWindowSummary ∧ FmhaRemainingWindowsSummary ∧ FmhaNormAllRunSummary ∧ FmhaEpilogueStoreSummary ∧ FmhaOStorePcsSummary ∧ FmhaEpilogueCensusSummary ∧ Fp32MulClassSummary ∧ FmhaEpilogueFramesSummary ∧ FmhaEpilogueStepSummary ∧ FmhaEpilogueRunSummary ∧ FmhaEpilogueMulRunSummary ∧ FmhaEpilogueSafeSummary ∧ FmhaEpilogueProtectedSummary ∧ FmhaEpilogueStoreAsmSummary ∧ FmhaEpilogueWindowRunSummary ∧ FmhaEpilogueOrderStoreSummary ∧ FmhaEpilogueOrderAllSummary ∧ FmhaEpilogueFullRangeSummary ∧ Fp32MulClassFlagSummary ∧ Fp32MulOverflowSummary ∧ FmhaEpilogueStateOnlySummary ∧ FmhaEpilogueStateCongrSummary ∧ FmhaEpilogueEraseSummary ∧ FmhaEpiloguePiecesSummary ∧ FmhaEpilogueInsertSummary ∧ FmhaEpilogueTruePrefixSummary ∧ TlaAluTotalSummary ∧ TlaAluStepTotalSummary ∧ FmhaEpilogueStepTotalSummary ∧ FmhaEpilogueRangeTotalSummary ∧ FmhaEpilogueRunExistsSummary ∧ Fp32SubnormalSummary ∧ Fp32SubnormalRoundSummary ∧ Fp32SubnormalBoundsSummary ∧ Fp32SubnormalHalfSummary ∧ Fp32SubnormalMulSummary ∧ Fp32SubnormalValueSummary ∧ Fp32FlushSummary ∧ Fp32SubnormalFlagSummary ∧ Fp32DAZSummary ∧ Fp32SubnormalFTZSummary ∧ Fp32SumErrorSummary ∧ Fp32DotSummary ∧ Fp32ClassValueSummary ∧ Fp32PVSummary ∧ RatAbsSummary ∧ Fp32SoftmaxSummary ∧ Fp32WeightedSumSummary ∧ Fp32ScoreExpSummary ∧ Fp32RowOutputSummary ∧ Fp32QKRowSummary ∧ Fp32SignedSumSummary ∧ Fp32PVTotalSummary ∧ Fp32PVRowSummary ∧ Fp32SubnormalMixedSummary ∧ Fp32SubnormalMixedValueSummary ∧ Fp32SubnormalMixedHalfSummary ∧ Fp32MulFlagSummary ∧ Fp32SubnormalSubSummary ∧ Fp32SubnormalSubValueSummary ∧ Fp32SubnormalSubHalfSummary ∧ Fp32EpilogueGlueSummary ∧ Fp32DpasPhaseSummary ∧ Fp32DpasSumSummary ∧ Fp32DpasPhaseSumSummary ∧ Fp32ExpFootprintSummary ∧ FmhaEpilogueFirstWindowErrorSummary ∧ FmhaEpilogueSecondWindowErrorSummary ∧ FmhaCfgSummary ∧
+    FmhaLaunchFirstWritesSummary ∧ FmhaLaunchEntrySummary ∧ FmhaStartBranchSummary ∧ FmhaQGuardSummary ∧ FmhaQBlockSummary ∧ FmhaPreLoopSummary ∧ FmhaZeroFillSummary ∧ FmhaZeroFillRunSummary ∧ FmhaMaskSummary ∧ FmhaMaskApplySummary ∧ FmhaRowMaxSummary ∧ FmhaSumInvSummary ∧ FmhaEpilogueNormSummary ∧ FmhaOStoreSummary ∧ FmhaOStoreValueSummary ∧ FmhaOStoreAllSummary ∧ FmhaLseLogSummary ∧ FmhaLseStoreSummary ∧ FmhaLseInvSummary ∧ FmhaLseMadSummary ∧ FmhaLseLogPolySummary ∧ FmhaLseHornerSummary ∧ FmhaLseLog2ModelSummary ∧ Fp32DecodeSummary ∧ Fp32MulBaseSummary ∧ Fp32MulRoundSummary ∧ Fp32EncodeSummary ∧ Fp32MulResultSummary ∧ Fp32MulSummary ∧ Fp32ValueSummary ∧ Fp32ValueAlgSummary ∧ Fp32ValueErrorSummary ∧ Fp32SignedValueSummary ∧ Fp32AluModelSummary ∧ Fp32AddSummary ∧ Fp32FmaSummary ∧ Fp32AluConcreteSummary ∧ FmhaSumFloatSummary ∧ FmhaNormAllFloatSummary ∧ Fp32LseLogSummary ∧ Fp32LseStoreSummary ∧ Fp32LseHornerSummary ∧ Fp32LseHornerErrSummary ∧ Fp32LseLogPathSummary ∧ Fp32LseControlSummary ∧ Fp32LseSelectChainSummary ∧ Fp32LseChainSummary ∧ Fp32LseOutputSummary ∧ Fp32LseFullChainSummary ∧ Fp32LseInvBranchSummary ∧ Fp32LseRunComposeSummary ∧ Fp32LseFullRunSummary ∧ Fp32LseFullRunChainSummary ∧ Fp32OStoreWindowSummary ∧ Fp32OStoreCoverageSummary ∧ Fp32OStoreCoverageAllSummary ∧ Fp32OStoreNormAllValueSummary ∧ Fp32OStoreNormOrderSummary ∧ Fp32OStoreNormOpsSummary ∧ Fp32OStoreFirstWindowSummary ∧ Fp32OStoreSecondWindowSummary ∧ FmhaRemainingWindowsSummary ∧ FmhaNormAllRunSummary ∧ FmhaEpilogueStoreSummary ∧ FmhaOStorePcsSummary ∧ FmhaEpilogueCensusSummary ∧ Fp32MulClassSummary ∧ FmhaEpilogueFramesSummary ∧ FmhaEpilogueStepSummary ∧ FmhaEpilogueRunSummary ∧ FmhaEpilogueMulRunSummary ∧ FmhaEpilogueSafeSummary ∧ FmhaEpilogueProtectedSummary ∧ FmhaEpilogueStoreAsmSummary ∧ FmhaEpilogueWindowRunSummary ∧ FmhaEpilogueOrderStoreSummary ∧ FmhaEpilogueOrderAllSummary ∧ FmhaEpilogueFullRangeSummary ∧ Fp32MulClassFlagSummary ∧ Fp32MulOverflowSummary ∧ FmhaEpilogueStateOnlySummary ∧ FmhaEpilogueStateCongrSummary ∧ FmhaEpilogueEraseSummary ∧ FmhaEpiloguePiecesSummary ∧ FmhaEpilogueInsertSummary ∧ FmhaEpilogueTruePrefixSummary ∧ TlaAluTotalSummary ∧ TlaAluStepTotalSummary ∧ FmhaEpilogueStepTotalSummary ∧ FmhaEpilogueRangeTotalSummary ∧ FmhaEpilogueRunExistsSummary ∧ Fp32SubnormalSummary ∧ Fp32SubnormalRoundSummary ∧ Fp32SubnormalBoundsSummary ∧ Fp32SubnormalHalfSummary ∧ Fp32SubnormalMulSummary ∧ Fp32SubnormalValueSummary ∧ Fp32FlushSummary ∧ Fp32SubnormalFlagSummary ∧ Fp32DAZSummary ∧ Fp32SubnormalFTZSummary ∧ Fp32SumErrorSummary ∧ Fp32DotSummary ∧ Fp32ClassValueSummary ∧ Fp32PVSummary ∧ RatAbsSummary ∧ Fp32SoftmaxSummary ∧ Fp32WeightedSumSummary ∧ Fp32ScoreExpSummary ∧ Fp32RowOutputSummary ∧ Fp32QKRowSummary ∧ Fp32SignedSumSummary ∧ Fp32PVTotalSummary ∧ Fp32PVRowSummary ∧ Fp32SubnormalMixedSummary ∧ Fp32SubnormalMixedValueSummary ∧ Fp32SubnormalMixedHalfSummary ∧ Fp32MulFlagSummary ∧ Fp32SubnormalSubSummary ∧ Fp32SubnormalSubValueSummary ∧ Fp32SubnormalSubHalfSummary ∧ Fp32EpilogueGlueSummary ∧ Fp32DpasPhaseSummary ∧ Fp32DpasSumSummary ∧ Fp32DpasPhaseSumSummary ∧ Fp32ExpFootprintSummary ∧ FmhaEpilogueFirstWindowErrorSummary ∧ FmhaEpilogueSecondWindowErrorSummary ∧ FmhaEpilogueRemainingWindowErrorSummary ∧ FmhaCfgSummary ∧
     FmhaLoopSummary ∧ FmhaLoopTailSummary ∧ FmhaLoopCounterSummary ∧
     FmhaLoopInitSummary ∧ FmhaHalfUlpSummary ∧ FmhaJoinSummary ∧
     FmhaWordRepackSummary ∧ FmhaWordExecSummary ∧ FmhaWordAReadSummary ∧
@@ -4995,7 +5437,7 @@ theorem fmha_prefill_summary :
    fmha_awindowclosed_summary, fmha_scheduler256_summary,
    fmha_persistent_scheduler_summary, fmha_launchbridge_summary,
    fmha_individual_launchbridge_summary, fmha_launchfirstwrites_summary,
-   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_lse_horner_summary, fmha_lse_log2_model_summary, fp32_decode_summary, fp32_mul_base_summary, fp32_mul_round_summary, fp32_encode_summary, fp32_mul_result_summary, fp32_mul_summary, fp32_value_summary, fp32_value_alg_summary, fp32_value_error_summary, fp32_signed_value_summary, fp32_alu_model_summary, fp32_add_summary, fp32_fma_summary, fp32_alu_concrete_summary, fmha_sum_float_summary, fmha_norm_all_float_summary, fp32_lse_log_summary, fp32_lse_store_summary, fp32_lse_horner_summary, fp32_lse_horner_err_summary, fp32_lse_log_path_summary, fp32_lse_control_summary, fp32_lse_select_chain_summary, fp32_lse_chain_summary, fp32_lse_output_summary, fp32_lse_full_chain_summary, fp32_lse_inv_branch_summary, fp32_lse_run_compose_summary, fp32_lse_full_run_summary, fp32_lse_full_run_chain_summary, fp32_o_store_window_summary, fp32_o_store_coverage_summary, fp32_o_store_coverage_all_summary, fp32_o_store_norm_all_value_summary, fp32_o_store_norm_order_summary, fp32_o_store_norm_ops_summary, fp32_o_store_first_window_summary, fp32_o_store_second_window_summary, fmha_remaining_windows_summary, fmha_norm_all_run_summary, fmha_epilogue_store_summary, fmha_o_store_pcs_summary, fmha_epilogue_census_summary, fp32_mul_class_summary, fmha_epilogue_frames_summary, fmha_epilogue_step_summary, fmha_epilogue_run_summary, fmha_epilogue_mul_run_summary, fmha_epilogue_safe_summary, fmha_epilogue_protected_summary, fmha_epilogue_store_asm_summary, fmha_epilogue_window_run_summary, fmha_epilogue_order_store_summary, fmha_epilogue_order_all_summary, fmha_epilogue_full_range_summary, fp32_mul_class_flag_summary, fp32_mul_overflow_summary, fmha_epilogue_state_only_summary, fmha_epilogue_state_congr_summary, fmha_epilogue_erase_summary, fmha_epilogue_pieces_summary, fmha_epilogue_insert_summary, fmha_epilogue_true_prefix_summary, tla_alu_total_summary, tla_alu_step_total_summary, fmha_epilogue_step_total_summary, fmha_epilogue_range_total_summary, fmha_epilogue_run_exists_summary, fp32_subnormal_summary, fp32_subnormal_round_summary, fp32_subnormal_bounds_summary, fp32_subnormal_half_summary, fp32_subnormal_mul_summary, fp32_subnormal_value_summary, fp32_flush_summary, fp32_subnormal_flag_summary, fp32_daz_summary, fp32_subnormal_ftz_summary, fp32_sum_error_summary, fp32_dot_summary, fp32_class_value_summary, fp32_pv_summary, rat_abs_summary, fp32_softmax_summary, fp32_weighted_sum_summary, fp32_score_exp_summary, fp32_row_output_summary, fp32_qk_row_summary, fp32_signed_sum_summary, fp32_pv_total_summary, fp32_pv_row_summary, fp32_subnormal_mixed_summary, fp32_subnormal_mixed_value_summary, fp32_subnormal_mixed_half_summary, fp32_mul_flag_summary, fp32_subnormal_sub_summary, fp32_subnormal_sub_value_summary, fp32_subnormal_sub_half_summary, fp32_epilogue_glue_summary, fp32_dpas_phase_summary, fp32_dpas_sum_summary, fp32_dpas_phase_sum_summary, fp32_exp_footprint_summary, fmha_epilogue_first_window_error_summary, fmha_epilogue_second_window_error_summary, fmha_cfg_summary, fmha_loop_summary,
+   fmha_launch_entry_summary, fmha_start_branch_summary, fmha_q_guard_summary, fmha_q_block_summary, fmha_pre_loop_summary, fmha_zero_fill_summary, fmha_zero_fill_run_summary, fmha_mask_summary, fmha_mask_apply_summary, fmha_row_max_summary, fmha_sum_inv_summary, fmha_epilogue_norm_summary, fmha_o_store_summary, fmha_o_store_value_summary, fmha_o_store_all_summary, fmha_lse_log_summary, fmha_lse_store_summary, fmha_lse_inv_summary, fmha_lse_mad_summary, fmha_lse_log_poly_summary, fmha_lse_horner_summary, fmha_lse_log2_model_summary, fp32_decode_summary, fp32_mul_base_summary, fp32_mul_round_summary, fp32_encode_summary, fp32_mul_result_summary, fp32_mul_summary, fp32_value_summary, fp32_value_alg_summary, fp32_value_error_summary, fp32_signed_value_summary, fp32_alu_model_summary, fp32_add_summary, fp32_fma_summary, fp32_alu_concrete_summary, fmha_sum_float_summary, fmha_norm_all_float_summary, fp32_lse_log_summary, fp32_lse_store_summary, fp32_lse_horner_summary, fp32_lse_horner_err_summary, fp32_lse_log_path_summary, fp32_lse_control_summary, fp32_lse_select_chain_summary, fp32_lse_chain_summary, fp32_lse_output_summary, fp32_lse_full_chain_summary, fp32_lse_inv_branch_summary, fp32_lse_run_compose_summary, fp32_lse_full_run_summary, fp32_lse_full_run_chain_summary, fp32_o_store_window_summary, fp32_o_store_coverage_summary, fp32_o_store_coverage_all_summary, fp32_o_store_norm_all_value_summary, fp32_o_store_norm_order_summary, fp32_o_store_norm_ops_summary, fp32_o_store_first_window_summary, fp32_o_store_second_window_summary, fmha_remaining_windows_summary, fmha_norm_all_run_summary, fmha_epilogue_store_summary, fmha_o_store_pcs_summary, fmha_epilogue_census_summary, fp32_mul_class_summary, fmha_epilogue_frames_summary, fmha_epilogue_step_summary, fmha_epilogue_run_summary, fmha_epilogue_mul_run_summary, fmha_epilogue_safe_summary, fmha_epilogue_protected_summary, fmha_epilogue_store_asm_summary, fmha_epilogue_window_run_summary, fmha_epilogue_order_store_summary, fmha_epilogue_order_all_summary, fmha_epilogue_full_range_summary, fp32_mul_class_flag_summary, fp32_mul_overflow_summary, fmha_epilogue_state_only_summary, fmha_epilogue_state_congr_summary, fmha_epilogue_erase_summary, fmha_epilogue_pieces_summary, fmha_epilogue_insert_summary, fmha_epilogue_true_prefix_summary, tla_alu_total_summary, tla_alu_step_total_summary, fmha_epilogue_step_total_summary, fmha_epilogue_range_total_summary, fmha_epilogue_run_exists_summary, fp32_subnormal_summary, fp32_subnormal_round_summary, fp32_subnormal_bounds_summary, fp32_subnormal_half_summary, fp32_subnormal_mul_summary, fp32_subnormal_value_summary, fp32_flush_summary, fp32_subnormal_flag_summary, fp32_daz_summary, fp32_subnormal_ftz_summary, fp32_sum_error_summary, fp32_dot_summary, fp32_class_value_summary, fp32_pv_summary, rat_abs_summary, fp32_softmax_summary, fp32_weighted_sum_summary, fp32_score_exp_summary, fp32_row_output_summary, fp32_qk_row_summary, fp32_signed_sum_summary, fp32_pv_total_summary, fp32_pv_row_summary, fp32_subnormal_mixed_summary, fp32_subnormal_mixed_value_summary, fp32_subnormal_mixed_half_summary, fp32_mul_flag_summary, fp32_subnormal_sub_summary, fp32_subnormal_sub_value_summary, fp32_subnormal_sub_half_summary, fp32_epilogue_glue_summary, fp32_dpas_phase_summary, fp32_dpas_sum_summary, fp32_dpas_phase_sum_summary, fp32_exp_footprint_summary, fmha_epilogue_first_window_error_summary, fmha_epilogue_second_window_error_summary, fmha_epilogue_remaining_window_error_summary, fmha_cfg_summary, fmha_loop_summary,
    fmha_looptail_summary,
    fmha_loopcounter_summary, fmha_loopinit_summary, fmha_halfulp_summary,
    fmha_join_summary, fmha_wordrepack_summary, fmha_wordexec_summary,
