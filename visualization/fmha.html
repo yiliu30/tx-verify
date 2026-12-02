@@ -418,7 +418,8 @@
     <tr><td>Exp block index: 33 <code>(pc, dst, src)</code> entries, eleven P-window exps</td><td><code>expForms_eq</code>, <code>expPWindow_eq</code>, <code>expForms_value</code>, <code>fmha_exp_block_summary</code></td></tr>
     <tr><td>Half-up add block: 32 adds, 23 dataflow edges, value and rounding laws</td><td><code>halfUpForms_eq</code>, <code>halfUpEdges_eq</code>, <code>halfUpForms_high</code>, <code>fmha_half_up_block_summary</code></td></tr>
     <tr><td>Select block: 63 masked-score sels, fifteen P-window entries, value law</td><td><code>selForms_eq</code>, <code>selPWindow_eq</code>, <code>selForms_value</code>, <code>fmha_sel_block_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4597 theorems, 2497 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>P value chain: exp, half-up and move composed; recorded <code>r41 &rarr; r29 &rarr; r30 &rarr; r14</code> instance</td><td><code>pMove_add_exp_bf16</code>, <code>p14_value</code>, <code>p14_recorded</code>, <code>fmha_p_chain_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4601 theorems, 2501 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

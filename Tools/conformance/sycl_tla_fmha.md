@@ -550,7 +550,10 @@ exp block's `(pc, dst, src)` table: 33 exps, eleven of which write the P
 window `r13..r29`. Stage 527 pins the 32 half-up adds (`rD = rS +
 0x8000`), their 23 dataflow edges and the lane value and rounding laws.
 Stage 528 pins the 63 masked-score selects, the fifteen P-window entries
-and the per-select value law.
+and the per-select value law. Stage 529 composes the exp, half-up and
+move steps: the moved word is the half-up BF16 rounding of the
+exponential, instantiated at the recorded `r41 -> r29 -> r30 -> r14`
+chain.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

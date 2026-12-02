@@ -282,6 +282,8 @@ Done:
   dataflow edges and the value/rounding laws.
 - `Intel/FmhaSelBlock.lean`: the masked-score select block — 63 sels, the
   fifteen P-window entries and the value law.
+- `Intel/FmhaPChain.lean`: the P value chain — exp, half-up and move
+  composed, with the recorded `r41 -> r29 -> r30 -> r14` instance.
 
 Remaining:
 
