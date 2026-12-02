@@ -561,7 +561,9 @@ the split-convention run of the first epilogue window: the stored tile
 `r218:8` is the scaled low halves, the high halves being dead. Stage 533
 generalizes the law to any window `(d, s)`, covering all sixteen.
 Stage 534 corrects the split scale to `r4.j` (the epilogue reciprocal)
-and proves the flat/split agreement on the stored low half.
+and proves the flat/split agreement on the stored low half. Stage 535
+proves the interleaved PV rescales never disturb a DPAS slab, so the
+block slab sums are the pre-run sums.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

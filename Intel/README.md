@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 535: the PV slabs survive the rescales
+
+`Intel/FmhaScaledPv.lean` proves that the interleaved PV rescale run never
+disturbs a DPAS slab: every atom reads its A slab below `srcA + 8 ≤ 74`
+and its B slab below `srcB + 8 ≤ 74`, all under `r106` where the rescales
+live. Each slab is therefore unchanged by the run (`pvSlab_of_frame`,
+`pvRescaleRun_slab`), and so is every block's slab sum
+(`pvRescaleSlabSum`), which composes with `pvPhase_sums`.
+
+Gates: `lake build Intel`; audit **4645 theorems, 2524 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 534: the flat bridge and the r4 correction
 
 The split-window modules are corrected: the epilogue muls scale by the

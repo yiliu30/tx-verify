@@ -424,7 +424,8 @@
     <tr><td>Split convention on the first epilogue window: stored tile is the scaled low halves</td><td><code>splitMul_low</code>, <code>runSplitMuls_frame</code>, <code>firstWindow_split</code>, <code>fmha_layout_window_summary</code></td></tr>
     <tr><td>Split convention on every epilogue window: general stored-tile law `(d, s)`</td><td><code>window_run</code>, <code>firstWindow_split_via_general</code>, <code>fmha_layout_windows_summary</code></td></tr>
     <tr><td>Flat bridge: flat and split steps agree on the stored low half; split scale corrected to <code>r4.j</code></td><td><code>flat_split_low</code>, <code>fmha_layout_flat_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4638 theorems, 2520 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>PV slabs survive the rescales: slab and block slab-sum equality across the rescale run</td><td><code>pvSlab_of_frame</code>, <code>pvRescaleRun_slab</code>, <code>pvRescaleSlabSum</code>, <code>fmha_scaled_pv_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4645 theorems, 2524 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>
