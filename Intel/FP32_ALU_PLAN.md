@@ -321,6 +321,7 @@ Done:
   (interior and boundary loads).
 - `Intel/FmhaQkB22Tile.lean`: the base-22 B tiling and the recorded
   base-30 boundary gap.
+- `Intel/FmhaQkB30Tile.lean`: the base-30 tile for the eight-deep read.
 
 Remaining:
 
