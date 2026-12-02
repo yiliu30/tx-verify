@@ -428,7 +428,8 @@
     <tr><td>Scaled accumulation: rolling accumulator closed form with append laws</td><td><code>scaledAcc_closed</code>, <code>scaledAcc_append</code>, <code>prodScales_append</code>, <code>sc_acc_summary</code></td></tr>
     <tr><td>Error-bounded rolling accumulator: per-step law and closed-form error budget</td><td><code>step_error</code>, <code>runSteps_error</code>, <code>runSteps_error_closed</code>, <code>sc_acc_error_summary</code></td></tr>
     <tr><td>Flat view: split and flat lane laws coincide on every lane</td><td><code>flatView_lane</code>, <code>split_flat_agree</code>, <code>fmha_layout_view_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4669 theorems, 2542 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>All six V-tile reloads bridged to the BF16 B reads</td><td><code>load1545_feeds_bf16B</code> … <code>load1636_feeds_bf16B</code>, <code>fmha_v_reload_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4690 theorems, 2553 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

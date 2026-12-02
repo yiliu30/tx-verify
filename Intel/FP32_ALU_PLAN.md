@@ -303,6 +303,8 @@ Done:
   per-step law and the closed-form error budget.
 - `Intel/FmhaLayoutView.lean`: the flat view of the split encoding —
   lane laws coincide across the two encodings.
+- `Intel/FmhaVReload.lean`: the remaining five V-tile reloads bridged to
+  the BF16 B reads.
 
 Remaining:
 
