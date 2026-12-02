@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 529: the P value chain
+
+`Intel/FmhaPChain.lean` proves the general `exp -> add 0x8000 -> word
+move` chain law: the moved word is the half-up BF16 rounding of the
+exponential. It instantiates at the recorded `r41 -> r29 -> r30 -> r14`
+chain, whose three instructions are pinned by the exp, half-up and
+repack tables.
+
+Gates: `lake build Intel`; audit **4601 theorems, 2501 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 528: the masked-score select block
 
 `Intel/FmhaSelBlock.lean` pins the 63 `sel` instructions that mask the
