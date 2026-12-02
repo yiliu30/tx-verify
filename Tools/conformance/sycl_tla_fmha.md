@@ -534,7 +534,9 @@ Stage 517 extends it to the second epilogue window. Stage 518 covers the
 remaining fourteen windows (3-16), completing all 128 muls. Stage 519
 lifts the bound to the single `fmhaNormMulOps` program end to end. Stage
 520 censuses the PV interleaving: the P window is stable and V is
-refreshed only by the six recorded `load_block2d` loads.
+refreshed only by the six recorded `load_block2d` loads. Stage 521
+repeats the census for the QK phase: recorded Q/K reloads, DPAS-only
+accumulators and stable high operands.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

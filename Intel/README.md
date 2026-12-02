@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 521: the QK phase's interleaved schedule
+
+`Intel/FmhaQkInterleave.lean` records the QK counterpart of the PV
+interleaving census. Between the 32 QK atoms the Q/K data-window writes
+into `r14..r37` are exactly the 27 recorded loads and element writes, the
+accumulator span `r38..r73` is written only by the DPAS atoms, and the
+high operand windows `r202..r249` are never touched. The QK phase sum
+therefore lifts to the raw stream unchanged; only the PV phase rescales
+accumulators in place.
+
+Gates: `lake build Intel`; audit **4547 theorems, 2450 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 520: the PV phase's interleaved schedule
 
 `Intel/FmhaPvInterleave.lean` records the operand-write census of the 32 PV
