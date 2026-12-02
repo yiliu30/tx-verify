@@ -288,6 +288,8 @@ Done:
   order, covering the P window `r14..r29`.
 - `Intel/FmhaLayout.lean`: the window views of the two 16-lane encodings —
   lane laws and frames, with the reconciliation tracked as an issue.
+- `Intel/FmhaLayoutWindow.lean`: the split-convention run of the first
+  epilogue window; the stored tile is the scaled low halves.
 
 Remaining:
 

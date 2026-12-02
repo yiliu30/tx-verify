@@ -556,7 +556,9 @@ exponential, instantiated at the recorded `r41 -> r29 -> r30 -> r14`
 chain. Stage 530 pins all sixteen recorded chains, in program order,
 covering the P window `r14..r29`. Stage 531 makes the split and flat
 16-lane encodings explicit (`flatLane`, lane laws, two-register frames)
-and records the layout reconciliation as an open item.
+and records the layout reconciliation as an open item. Stage 532 proves
+the split-convention run of the first epilogue window: the stored tile
+`r218:8` is the scaled low halves, the high halves being dead.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
