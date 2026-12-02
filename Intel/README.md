@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 530: the recorded P chains
+
+`Intel/FmhaPChains.lean` pins the sixteen repack word moves and the
+sixteen `(exp, add, move)` chains that feed them. Every chain runs in
+program order, and the chain move destinations are exactly the P window
+`r14..r29`. Together with the general chain law this covers the whole P
+window by recorded exponentials.
+
+Gates: `lake build Intel`; audit **4608 theorems, 2508 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 529: the P value chain
 
 `Intel/FmhaPChain.lean` proves the general `exp -> add 0x8000 -> word
