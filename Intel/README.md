@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 544: the P chains with their registers
+
+`Intel/FmhaPChainsFull.lean` carries the sixteen recorded chains with
+their exp/add/move PCs and the three register fields, proves they run in
+program order and cover `r14..r29`, and applies the stage-543 flat view
+to every chain: each chain's moved word is the half-up BF16 rounding of
+its exponential on every flat lane.
+
+Gates: `lake build Intel`; audit **4713 theorems, 2576 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 543: the P chain in the flat view
 
 `Intel/FmhaPChainView.lean` transports the P chain through `flatView`:
