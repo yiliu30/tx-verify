@@ -270,6 +270,8 @@ Done:
   Q/K reloads, DPAS-only accumulators and stable high operands.
 - `Intel/FmhaTransition.lean`: the QK-to-PV transition census — exact
   P-window writes and the repack final-write law.
+- `Intel/FmhaPvProvenance.lean`: the P window's source provenance — 26
+  source registers, all written in the transition, last writers recorded.
 
 Remaining:
 
