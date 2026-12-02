@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 546: the QK A-window tiling
+
+`Intel/FmhaQkTile.lean` proves how the four Q-side four-register loads
+fill the base-10 A tile: after PCs 1011, 1012, 1023 and 1010, every
+depth `k < 16` of `r10` reads the memory tile of the covering load, with
+the offset lane (`qkA10_tiled_0` through `qkA10_tiled_3`). The window
+frame and load-step lemmas that make the composition work are part of
+the module.
+
+Gates: `lake build Intel`; audit **4739 theorems, 2592 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 545: count-generic load windows
 
 `Intel/FmhaLoadWindowGen.lean` generalizes the load-to-tile bridges from
