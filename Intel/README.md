@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 531: the window views of the 16 lanes
+
+`Intel/FmhaLayout.lean` makes the relationship between the stack's two
+16-lane encodings explicit. The split encoding of `pExpStep`/`pAddStep`
+places lane `k` at register `d + k/8`, element `k % 8`; the flat encoding
+of the epilogue muls places lane `k` in element `k` of register `d`. The
+module proves the window view `flatLane`, the exp/add lane laws and the
+two-register frames, and records that the encodings are not interchangeable
+by a register-file relabelling (tracked as the open layout issue).
+
+Gates: `lake build Intel`; audit **4613 theorems, 2511 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 530: the recorded P chains
 
 `Intel/FmhaPChains.lean` pins the sixteen repack word moves and the
