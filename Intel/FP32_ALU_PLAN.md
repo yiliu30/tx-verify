@@ -268,6 +268,8 @@ Done:
   window, six V-tile reloads, no other operand writes between atoms.
 - `Intel/FmhaQkInterleave.lean`: the QK interleaving census — recorded
   Q/K reloads, DPAS-only accumulators and stable high operands.
+- `Intel/FmhaTransition.lean`: the QK-to-PV transition census — exact
+  P-window writes and the repack final-write law.
 
 Remaining:
 

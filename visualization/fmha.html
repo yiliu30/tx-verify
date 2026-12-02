@@ -411,7 +411,8 @@
     <tr><td>Full normalization run error: all 128 muls in PC order, every destination lane within half an ulp</td><td><code>fmhaNormAllRun_error</code>, <code>fmha_norm_all_run_error_summary</code></td></tr>
     <tr><td>PV interleaving census: P window stable, V refreshed only by six <code>load_block2d</code> loads</td><td><code>pvInterleaveWrites_eq</code>, <code>pvInterleave_pWindow_stable</code>, <code>pvInterleave_vWindow_writes</code>, <code>fmha_pv_interleave_summary</code></td></tr>
     <tr><td>QK interleaving census: recorded Q/K reloads, DPAS-only accumulators <code>r38..r73</code>, stable <code>r202..r249</code></td><td><code>qkInterleaveWrites_eq</code>, <code>qkInterleave_noAccWrites</code>, <code>qkInterleave_hiStable</code>, <code>fmha_qk_interleave_summary</code></td></tr>
-    <tr><td>Audit reads every report: 4547 theorems, 2450 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
+    <tr><td>QK-to-PV transition: exact P-window writes, repack final-write law, PV-phase stability</td><td><code>transitionWrites_eq</code>, <code>pWindow_lastWrites_moves</code>, <code>pvPhase_pWindow_stable</code>, <code>fmha_transition_summary</code></td></tr>
+    <tr><td>Audit reads every report: 4556 theorems, 2459 documented exceptions, 0 native-certificate theorems</td><td><code>Tools/check_axioms.py --all</code></td></tr>
     <tr><td>Word-move and P-dword lemmas are kernel-checked (no <code>bv_decide</code>)</td><td><code>ushr16_land</code>, <code>or_shift_ushr16</code>, <code>and_or_shift_land16</code>, <code>dword_ext</code></td></tr>
     <tr><td>Initial tile counter `r1.10 = r10.0 + r9.0`</td><td><code>fmhaLoopInit_value</code></td></tr>
     <tr><td>Loop exit in terms of seq_kv: `seq_kv >> 5 &le; counter + 1`</td><td><code>fmhaLoopExit_counter</code></td></tr>

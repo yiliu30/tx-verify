@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 522: the QK-to-PV transition
+
+`Intel/FmhaTransition.lean` censuses the 293 instructions between the last
+QK atom and the first PV atom. The P-window writes are pinned exactly:
+masked-score selects, exponent offsets, the exponentials, the half-up adds
+and the sixteen repack word moves. Every P register's final transition
+write is a recorded repack move, and no instruction from the first PV atom
+through the last PV atom writes `r14..r29`, so the PV A operands are fixed
+for the whole phase.
+
+Gates: `lake build Intel`; audit **4556 theorems, 2459 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 521: the QK phase's interleaved schedule
 
 `Intel/FmhaQkInterleave.lean` records the QK counterpart of the PV
