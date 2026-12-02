@@ -536,7 +536,10 @@ lifts the bound to the single `fmhaNormMulOps` program end to end. Stage
 520 censuses the PV interleaving: the P window is stable and V is
 refreshed only by the six recorded `load_block2d` loads. Stage 521
 repeats the census for the QK phase: recorded Q/K reloads, DPAS-only
-accumulators and stable high operands.
+accumulators and stable high operands. Stage 522 censuses the QK-to-PV
+transition: the P window's writes are exactly the selects, exponent
+offsets, exponentials, half-up adds and the sixteen repack moves, and the
+PV phase never writes it again.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

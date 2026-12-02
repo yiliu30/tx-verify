@@ -4,6 +4,8 @@ module
 public import Intel.TlaPlain
 public import Intel.TlaBlock2d
 public import Intel.TlaMovDecode
+public import Intel.TlaMath
+public import Intel.TlaWordMove
 public import Intel.FmhaPrefillCoverage
 public import Intel.TlaFmhaDpas
 
@@ -60,37 +62,83 @@ def pvInterleaveGap : List (Nat × TlaInstr) :=
     (pvInterleavePcs.any (fun a => a < q.1)) &&
       (pvInterleavePcs.any (fun a => q.1 < a)) && !(pvInterleavePcs.contains q.1)
 
-/-- The register window written by one of the interleaved forms. Stores and
+/-- The destination window of an ALU form. -/
+def aluWindow (a : TlaAlu) : Option (Nat × Nat) :=
+  match a.dst with
+  | .r g => some (g.num, (a.exec.size + 7) / 8)
+  | _ => none
+
+/-- The destination window of a move form. -/
+def movWindow (m : TlaMov) : Option (Nat × Nat) :=
+  match m.dst with
+  | .reg g => some (g.num, (m.exec.size + 7) / 8)
+  | _ => none
+
+/-- The destination window of a `sel` form. A parenthesised predicate
+operand is followed by the destination; otherwise the destination is the
+first operand. -/
+def selWindow (e : String) (rest : List String) : Option (Nat × Nat) :=
+  let span := match parseTlaExec e with
+    | some ex => (ex.size + 7) / 8
+    | none => 1
+  match rest with
+  | a :: b :: _ =>
+      if listHasPrefix "(".toList a.toList then
+        match parseTlaDst b with
+        | some (.reg g) => some (g.num, span)
+        | _ => none
+      else
+        match parseTlaDst a with
+        | some (.reg g) => some (g.num, span)
+        | _ => none
+  | [a] =>
+      match parseTlaDst a with
+      | some (.reg g) => some (g.num, span)
+      | _ => none
+  | [] => none
+
+/-- The select forms of the transition block. -/
+def selWindow? : TlaInstr → Option (Nat × Nat)
+  | .plain "sel" (e :: rest) => selWindow e rest
+  | .predicated op (e :: rest) =>
+      if listHasPrefix "les".toList op.toList.reverse then
+        selWindow e rest
+      else none
+  | _ => none
+
+/-- The register window written by one of the decoded forms. Stores and
 synchronisation write no register. -/
 def TlaInstr.writeWindow? : TlaInstr → Option (Nat × Nat)
   | .dpas _ acc0 _ _ _ _ => (dpasAccNum acc0).map fun n => (n, 8)
   | ins =>
       match parseTlaAluPlain ins with
-      | some a =>
-          match a.dst with
-          | .r g => some (g.num, (a.exec.size + 7) / 8)
-          | _ => none
+      | some a => aluWindow a
       | none =>
-          match parseTlaMovPlain ins with
-          | some m =>
-              match m.dst with
-              | .reg g => some (g.num, (m.exec.size + 7) / 8)
-              | _ => none
+          match parseTlaAluInstr ins with
+          | some a => aluWindow a
           | none =>
-              match parseTlaBlock2dPlain ins with
-              | some b => if isPlainB2dOp b.opcode then b.regWindow? else none
+              match parsePWordMove ins with
+              | some m => some (m.dst, 2)
               | none =>
-                  match parseTlaBlock2dInstr ins with
-                  | some b => if b.isLoad then b.regWindow? else none
+                  match parseTlaMovPlain ins with
+                  | some m => movWindow m
                   | none =>
-                      match ins with
-                      | .predicated op (_ :: dst :: _) =>
-                          if op = "(W) mov" || op = "(W) add" then
-                            match parseTlaDst dst with
-                            | some (.reg g) => some (g.num, 1)
-                            | _ => none
-                          else none
-                      | _ => none
+                      match parseTlaMovInstr ins with
+                      | some m => movWindow m
+                      | none =>
+                          match parseTlaMath ins with
+                          | some m =>
+                              some (m.dst.num, (m.exec.size + 7) / 8)
+                          | none =>
+                              match parseTlaBlock2dPlain ins with
+                              | some b =>
+                                  if isPlainB2dOp b.opcode then b.regWindow?
+                                  else none
+                              | none =>
+                                  match parseTlaBlock2dInstr ins with
+                                  | some b =>
+                                      if b.isLoad then b.regWindow? else none
+                                  | none => selWindow? ins
 
 /-- Does the instruction write any register in `[lo, hi)`? -/
 def TlaInstr.hitsWindow (ins : TlaInstr) (lo hi : Nat) : Bool :=
