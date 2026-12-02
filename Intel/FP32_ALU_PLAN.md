@@ -299,6 +299,8 @@ Done:
   rescales; block slab sums are the pre-run sums.
 - `Intel/ScAcc.lean`: the scaled-accumulation closed form and its append
   laws.
+- `Intel/ScAccError.lean`: the error-bounded rolling accumulator — the
+  per-step law and the closed-form error budget.
 
 Remaining:
 

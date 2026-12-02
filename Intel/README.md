@@ -2846,6 +2846,17 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 537: the error-bounded rolling accumulator
+
+`Intel/ScAccError.lean` lifts the closed form to the machine steps. The
+per-step law bounds `|acc' - (a*s + d)|` by `|acc - a| * |s|` plus the
+mul/add rounding budgets, and the run law inducts to the closed-form
+budget `e0 * Π|s| + Σ b_i * Π_{j>i}|s_j|` (the stage-536 fold at the
+absolute scales). The bit-level multiply and add stay behind the
+irreducible wrappers `scMul`/`scAdd`, bridged to `fp32Mul`/`f32AddNormal`.
+
+Gates: `lake build Intel`; audit **4662 theorems, 2537 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 536: the scaled-accumulation closed form
 
 `Intel/ScAcc.lean` defines the rolling accumulator `acc := acc * s + d`

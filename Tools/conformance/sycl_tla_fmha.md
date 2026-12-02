@@ -565,7 +565,8 @@ and proves the flat/split agreement on the stored low half. Stage 535
 proves the interleaved PV rescales never disturb a DPAS slab, so the
 block slab sums are the pre-run sums. Stage 536 gives the rolling
 accumulator's closed form `init * Πs + Σ d_i * Π_{j>i} s_j` with the
-append laws.
+append laws. Stage 537 lifts it to the machine steps: the per-step error
+law and the closed-form error budget `e0 * Π|s| + Σ b_i Π_{j>i}|s_j|`.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.
