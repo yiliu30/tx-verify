@@ -2846,6 +2846,16 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 518: the remaining epilogue windows' value errors
+
+`Intel/FmhaEpilogueFirstWindowError.lean` extends the window error
+composition to the remaining fourteen normalization windows (windows 3-16,
+PCs 1796-1953): every destination register's lanes are within half an ulp
+of the exact product under per-lane side conditions, and
+`FmhaEpilogueRemainingWindowErrorSummary` gathers the fourteen runs.
+
+Gates: `lake build Intel`; audit **4529 theorems, 2432 documented exceptions, 0 native-certificate theorems**.
+
 ## Stage 517: the second epilogue window's value error
 
 `Intel/FmhaEpilogueFirstWindowError.lean` extends the window error

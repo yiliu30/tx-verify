@@ -530,7 +530,8 @@ list.
 
 Stage 516 lifts the half-ulp law to the first epilogue window.
 
-Stage 517 extends it to the second epilogue window.
+Stage 517 extends it to the second epilogue window. Stage 518 covers the
+remaining fourteen windows (3-16), completing all 128 muls.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

@@ -34,8 +34,9 @@ fork.
   `Tools/conformance/`, plus the decoder rejection theorems.
 - Build and full axiom audit in CI, assumptions separate:
   `lake build Intel` (418 jobs) and `Tools/check_axioms.py --all`
-  (4514 theorems, 2417 documented exceptions and **0 native-certificate**
-  theorems at stage 517; the audit fails on any new native certificate).
+  (4529 theorems, 2432 documented exceptions and **0
+  native-certificate** theorems at stage 518; the audit fails on any new
+  native certificate).
 - Document the trusted base: below and in `Intel/README.md`.
 
 ## Trusted base
@@ -541,6 +542,7 @@ from `Classical.choose` in the racing-store model.
 | 515 | #522 | completing the text-check cleanup |
 | 516 | #523 | the first epilogue window's value error |
 | 517 | #524 | the second epilogue window's value error |
+| 518 | #525 | the remaining epilogue windows' value errors |
 
-The stack is intentionally one PR per stage (#64-#524), as requested. The
+The stack is intentionally one PR per stage (#64-#525), as requested. The
 review's consolidation suggestion is left as a merge/upstreaming decision.
