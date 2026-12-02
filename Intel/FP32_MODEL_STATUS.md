@@ -49,7 +49,10 @@ verification. Every theorem named here is kernel-checked and covered by
   `Intel/Fp32WeightedSum.lean`, `Intel/Fp32SignedSum.lean` -- the
   triangle inequality and product-of-approximations lemma, the rational
   sum error accumulation, the QK dot-product bound, the weighted-sum
-  bridge, and its signed PV variant.
+  bridge, and its signed PV variant. `Intel/ScAcc.lean` and
+  `Intel/ScAccError.lean` add the rolling accumulator's closed form and
+  its error-bounded machine version (`scaledAcc_closed`,
+  `runSteps_error_closed`).
 - **Softmax**: `Intel/Fp32Softmax.lean`, `Intel/Fp32ScoreExp.lean` --
   the MUFU weight and row budgets under the `MufuModel` contract, and
   the score-to-exp propagation.
@@ -83,6 +86,7 @@ axioms:
   plugged into `ExpLip`/`MufuModel`.
 - **Epilogue gluing**: the reciprocal scaling is glued to the PV row
   bound (`Intel/Fp32EpilogueGlue.lean`, `pvRow_epilogue_error`). The
-  128-multiplication normalization chain and the 16 store windows are
-  verified structurally (`Intel/FmhaEpilogue*.lean`); gluing the full
-  chain to the row-level value bounds remains future work.
+  128-multiplication normalization chain now carries per-lane half-ulp
+  bounds end to end (`fmhaNormAllRun_error`, `Intel/FmhaEpilogueFirstWindowError.lean`);
+  gluing that chain to the row-level value bounds and the store remains
+  future work.

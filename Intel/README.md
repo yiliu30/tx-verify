@@ -2846,6 +2846,18 @@ and hardware timing are not modeled.
 with their PR numbers and one-line results, and the stack range is updated to
 `#64-#166`. No Lean declarations change in this stage.
 
+## Stage 540: verification status refresh
+
+`Intel/FMHA_PREFILL_STATUS.md` and `Intel/FP32_MODEL_STATUS.md` are
+refreshed to cover stages 516-539: the epilogue error chain, the
+interleaving censuses, the P provenance and pipeline indexes, the P
+chains, the layout reconciliation, the PV rescales and the scaled
+accumulation. The open list is rewritten around the current gaps (QK
+reload windows, P-chain transport, PV schedule instantiation, epilogue
+gluing, hardware conformance, MUFU budgets).
+
+Gates: no Lean changes; the stage-539 audit stands (4690 theorems, 2553 documented exceptions, 0 native-certificate theorems).
+
 ## Stage 539: the remaining V-tile reloads
 
 `Intel/FmhaVReload.lean` extends the load-to-BF16 bridge from PC 1543 to
