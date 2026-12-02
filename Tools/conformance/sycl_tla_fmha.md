@@ -553,7 +553,8 @@ Stage 528 pins the 63 masked-score selects, the fifteen P-window entries
 and the per-select value law. Stage 529 composes the exp, half-up and
 move steps: the moved word is the half-up BF16 rounding of the
 exponential, instantiated at the recorded `r41 -> r29 -> r30 -> r14`
-chain.
+chain. Stage 530 pins all sixteen recorded chains, in program order,
+covering the P window `r14..r29`.
 
 `Intel/FmhaSummary.fmha_stage371_389_summary` conjoins the nineteen stage
 summaries as one audited entry point.

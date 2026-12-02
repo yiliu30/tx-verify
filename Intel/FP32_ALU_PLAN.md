@@ -284,6 +284,8 @@ Done:
   fifteen P-window entries and the value law.
 - `Intel/FmhaPChain.lean`: the P value chain — exp, half-up and move
   composed, with the recorded `r41 -> r29 -> r30 -> r14` instance.
+- `Intel/FmhaPChains.lean`: the sixteen recorded P chains, in program
+  order, covering the P window `r14..r29`.
 
 Remaining:
 
